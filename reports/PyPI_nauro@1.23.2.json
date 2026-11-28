@@ -1,0 +1,61 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "PyPI",
+    "name": "nauro",
+    "version": "1.23.2",
+    "download": null
+  },
+  "archive_sha256": "7e52807892649b5064559e6cfaed777f027888743bcf9a814bd43d10610e0930",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "nauro-1.23.2/PKG-INFO",
+      "line": 66,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "a1db37df49e23e9462380d69b5ed5cd9d05765b8986d9b522cce7c0be7cdde69"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nauro-1.23.2/src/nauro/agents/nauro-reviewer.md",
+      "line": 39,
+      "evidence": "p=0.93 - Meaningfully impacts accuracy, performance, security, or maintainability - Dis",
+      "file_sha256": "27dbb89c1935f6aac81ee79857ad0f2c200db3bb2c329eabd6b013474b3d3560"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nauro-1.23.2/src/nauro/agents/nauro-tech-lead.md",
+      "line": 85,
+      "evidence": "p=0.96 You SURFACE without a store write:",
+      "file_sha256": "2d848c8c913ae19c72a9a6a8ac43e85d17f04014847317db6e498612baf27ef8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "nauro-1.23.2/README.md",
+      "line": 26,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "22a13159a5463c460087444ea81c7a0df1af6aa37bb859f2abe8b7b41952bb77"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "astral.sh",
+    "cursor.com",
+    "developers.openai.com",
+    "docs.astral.sh",
+    "github.com",
+    "mcp.nauro.ai",
+    "nauro.ai",
+    "www.apache.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
