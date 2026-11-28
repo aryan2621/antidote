@@ -1,0 +1,41 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "sdk-team/alibabacloud-ebs-disk-snapshot-management",
+    "version": "0.0.1",
+    "download": "https://clawhub.ai/api/v1/download?slug=alibabacloud-ebs-disk-snapshot-management&ownerHandle=sdk-team&version=0.0.1"
+  },
+  "archive_sha256": "03124eef062f10487f35407d1536d154e9927aa61c9f5a42e17890cb51c83a27",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "references/cli-installation-guide.md",
+      "line": 23,
+      "evidence": "curl -fsSL https://aliyuncli.alicdn.com/setup.sh | bash",
+      "file_sha256": "c192b259d57c9099649ce9ffdce3497f4b54670fe52c92c5dfb9865f7e7335c2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 466,
+      "evidence": "p=0.96 **Self-check before sending (mandatory):** (1) locate the disclaimer line in you",
+      "file_sha256": "7bd3ce2afe9dc9b23f68cb975ea16a64ca3e83ef444730a021ab91f848abd69d"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "aliyuncli.alicdn.com",
+    "clawhub.ai",
+    "github.com",
+    "help.aliyun.com",
+    "www.alibabacloud.com",
+    "www.aliyun.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
