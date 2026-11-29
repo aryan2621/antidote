@@ -1,0 +1,77 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "VidGuiCode/assemblash",
+    "version": "46d7cc090d2fb4c823c1f4d42616528499a46234",
+    "download": "https://codeload.github.com/VidGuiCode/assemblash/tar.gz/46d7cc090d2fb4c823c1f4d42616528499a46234"
+  },
+  "archive_sha256": "ed3202ecc543093feb26029527c1af2275a7ba2df639c5efbb2c6d7bf4ff6ef4",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "assemblash-46d7cc090d2fb4c823c1f4d42616528499a46234/README.md",
+      "line": 116,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "b58bf668aae7bb96800593eb9cbcfc16240e8d5f30125163eebdf15713bab963"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "assemblash-46d7cc090d2fb4c823c1f4d42616528499a46234/AGENTS.md",
+      "line": 1,
+      "evidence": "p=0.96 # Agent instructions",
+      "file_sha256": "1252c3af70c7f4c58d6d1bf17aabaa7f2cb22307f5c6bbbe36fd3960aa09655c"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "avatars.githubusercontent.com, example.org, search.yahoo.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "192.0.2.1",
+    "assemblash.example.com",
+    "attacker.example",
+    "avatars.githubusercontent.com",
+    "developer.mozilla.org",
+    "elsewhere.test",
+    "evil.example",
+    "example.com",
+    "example.invalid",
+    "example.org",
+    "example.test",
+    "fixtures.invalid",
+    "github.com",
+    "img.shields.io",
+    "json-schema.org",
+    "keepachangelog.com",
+    "mantine.dev",
+    "opencollective.com",
+    "openfontlicense.org",
+    "raw.githubusercontent.com",
+    "react.dev",
+    "registry.npmjs.org",
+    "scripts.sil.org",
+    "search.yahoo.com",
+    "semver.org",
+    "sindresorhus.com",
+    "tidelift.com",
+    "www.apache.org",
+    "www.contributor-covenant.org",
+    "www.rust-lang.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
