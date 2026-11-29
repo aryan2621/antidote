@@ -1,0 +1,48 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@agentistics/mcp",
+    "version": "2.239.1",
+    "download": null
+  },
+  "archive_sha256": "89bfc2c98620bb3e6805607505e35ebf81d624cde68c56e79359953105a3d584",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-T-0003",
+      "summary": "Sends the whole process environment (every secret in it) over the network",
+      "path": "package/dist/agentistics-mcp.js",
+      "line": 5797,
+      "evidence": "fetch(`${API}/api/book/takeover`, { method: \"POST\", headers: { \"Content-Type\": \"",
+      "file_sha256": "c3bc2554bee9dc948aa999b75fb7a08e2d5d03be6e6af2e9721cd257bcd8ff36"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "antigravity.google, docs.anthropic.com, docs.github.com, goo.gle, hermes-agent.nousresearch.com, opencode.ai, www.kimi.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "antigravity.google",
+    "claude.ai",
+    "claude.com",
+    "docs.anthropic.com",
+    "docs.github.com",
+    "github.com",
+    "goo.gle",
+    "hermes-agent.nousresearch.com",
+    "openai.com",
+    "opencode.ai",
+    "same-origin.invalid",
+    "www.kimi.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

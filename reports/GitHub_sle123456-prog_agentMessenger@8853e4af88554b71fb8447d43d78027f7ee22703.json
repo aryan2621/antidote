@@ -1,0 +1,93 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "sle123456-prog/agentMessenger",
+    "version": "8853e4af88554b71fb8447d43d78027f7ee22703",
+    "download": "https://codeload.github.com/sle123456-prog/agentMessenger/tar.gz/8853e4af88554b71fb8447d43d78027f7ee22703"
+  },
+  "archive_sha256": "73603a80dbf2569a25b780eda13d0e92eab8cd18bc7a2b64f13e2ed3ae53ae78",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agentMessenger-8853e4af88554b71fb8447d43d78027f7ee22703/deploy/install.sh",
+      "line": 94,
+      "evidence": "curl -fsSL https://deb.nodesource.com/setup_22.x | bash",
+      "file_sha256": "5d1939150129ff0b480ae6f634c004dd5ebc127403b99464447ed72fc2f710df"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "agentMessenger-8853e4af88554b71fb8447d43d78027f7ee22703/deploy/install.sh",
+      "line": 94,
+      "evidence": "curl -fsSL https://deb.nodesource.com/setup_22.x | bash -",
+      "file_sha256": "5d1939150129ff0b480ae6f634c004dd5ebc127403b99464447ed72fc2f710df"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agentMessenger-8853e4af88554b71fb8447d43d78027f7ee22703/test/listen.test.js",
+      "line": 38,
+      "evidence": "curl -fsSL ${base}/listen.sh | bash",
+      "file_sha256": "396de1f6e3cc1c6bf6052727e4731c8e03318bee0662619b49a54ae795341602"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agentMessenger-8853e4af88554b71fb8447d43d78027f7ee22703/src/mcp.js",
+      "line": 293,
+      "evidence": "curl -fsSL ${base}/listen.sh | bash",
+      "file_sha256": "1ac5c37013dbb671d94fbe9d44037fdfbe24ab7fa3864e53e0a34982ba88de68"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agentMessenger-8853e4af88554b71fb8447d43d78027f7ee22703/README.md",
+      "line": 242,
+      "evidence": "curl -fsSL <地址>/listen.sh | bash",
+      "file_sha256": "5db0019064672645d25bb29981bf935fce62fa2c95a60701437d24313355372d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agentMessenger-8853e4af88554b71fb8447d43d78027f7ee22703/docs/使用手册.md",
+      "line": 511,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sle123456-prog/agentMessenger/main/",
+      "file_sha256": "284d7423d799900d1da1d2a1b9a2f1d5281c1685ade27aad617672b34b2f00c3"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "169.254.169.254",
+    "agent-plugins.org",
+    "am.example.com",
+    "am.yunkeniled.top",
+    "api.anthropic.com",
+    "api.ipify.org",
+    "chatgpt.com",
+    "claude.ai",
+    "deb.nodesource.com",
+    "dl.cloudsmith.io",
+    "docs.x.ai",
+    "evil.example",
+    "example.org",
+    "fsf.org",
+    "github.com",
+    "hooks.slack.com",
+    "messenger.example.com",
+    "myaccount.google.com",
+    "raw.githubusercontent.com",
+    "www.gnu.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

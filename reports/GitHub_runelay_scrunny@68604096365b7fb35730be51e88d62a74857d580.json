@@ -1,0 +1,62 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "runelay/scrunny",
+    "version": "68604096365b7fb35730be51e88d62a74857d580",
+    "download": "https://codeload.github.com/runelay/scrunny/tar.gz/68604096365b7fb35730be51e88d62a74857d580"
+  },
+  "archive_sha256": "b8fb2451718df80527bdfcfde692cab92a8157ed582e3e1f5b4b56975f581c4d",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "scrunny-68604096365b7fb35730be51e88d62a74857d580/README.pt-BR.md",
+      "line": 75,
+      "evidence": "curl -fsSL scrunny.runelay.com/install | sh",
+      "file_sha256": "25a4aa4d5ab479bb6178e7cc60b55668096c4744eef504f7e4dd2ee7aaebfa94"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "scrunny-68604096365b7fb35730be51e88d62a74857d580/README.pt-BR.md",
+      "line": 84,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "25a4aa4d5ab479bb6178e7cc60b55668096c4744eef504f7e4dd2ee7aaebfa94"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "scrunny-68604096365b7fb35730be51e88d62a74857d580/README.md",
+      "line": 106,
+      "evidence": "curl -fsSL scrunny.runelay.com/install | sh",
+      "file_sha256": "d42c14c75b435f9e9d35990ce6268aebeb682123c56a862a8b63d73674b1e304"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "scrunny-68604096365b7fb35730be51e88d62a74857d580/README.md",
+      "line": 115,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "d42c14c75b435f9e9d35990ce6268aebeb682123c56a862a8b63d73674b1e304"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "api.github.com",
+    "github.com",
+    "img.shields.io",
+    "runelay.com",
+    "scrunny.runelay.com",
+    "www.apple.com",
+    "www.conventionalcommits.org",
+    "www.w3.org",
+    "x.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
