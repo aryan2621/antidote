@@ -1,0 +1,73 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "sigedev01-bit/siluzan-cso",
+    "version": "1.1.49",
+    "download": "https://clawhub.ai/api/v1/download?slug=siluzan-cso&ownerHandle=sigedev01-bit&version=1.1.49"
+  },
+  "archive_sha256": "52d46456969c18574154139ea39fdb5f9c928c0070eaa1f20bc57339a1869e25",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "scripts/install.sh",
+      "line": 61,
+      "evidence": "curl -fsSL https://install-node.vercel.app/lts | bash",
+      "file_sha256": "630a3cb918109458b77652cb82dcf214ffc154e6394713ae95ff743c207e9e0f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/install.sh",
+      "line": 61,
+      "evidence": "curl -fsSL https://install-node.vercel.app/lts | bash -s -- --yes",
+      "file_sha256": "630a3cb918109458b77652cb82dcf214ffc154e6394713ae95ff743c207e9e0f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/install.sh",
+      "line": 75,
+      "evidence": "curl -fsSL https://install-node.vercel.app/lts | bash -s -- --yes",
+      "file_sha256": "630a3cb918109458b77652cb82dcf214ffc154e6394713ae95ff743c207e9e0f"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "www.w3.org",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "95152.douyin.com",
+    "accounts.google.com",
+    "api.siluzan.com",
+    "cdn.example.com",
+    "creator.douyin.com",
+    "cso.siluzan.com",
+    "deb.nodesource.com",
+    "dev.azure.com",
+    "git-scm.com",
+    "install-node.vercel.app",
+    "nodejs.org",
+    "open.douyin.com",
+    "registry.npmmirror.com",
+    "rpm.nodesource.com",
+    "school.jinritemai.com",
+    "staticpn.siluzan.com",
+    "unpkg.com",
+    "www.siluzan.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
