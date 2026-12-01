@@ -1,0 +1,103 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "rdm9x/keyhandoff",
+    "version": "cbc8ad237a0ee26283f5c56e289a936c41355e3b",
+    "download": "https://codeload.github.com/rdm9x/keyhandoff/tar.gz/cbc8ad237a0ee26283f5c56e289a936c41355e3b"
+  },
+  "archive_sha256": "4988a72bf5aee5ae2f87563a9c66cb2be6787462851660577b3619a21092fb6d",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/README.ru.md",
+      "line": 95,
+      "evidence": "curl -fsSL https://github.com/rdm9x/keyhandoff/releases/latest/download/install.",
+      "file_sha256": "897b4ee06c2d8d7a8768db4928458fed364bb2537664f677d650fee6f65d924a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/test/security.test.mjs",
+      "line": 241,
+      "evidence": "\\u{202e}",
+      "file_sha256": "8a5e6c8a4399baac2296eafa998d4e8e49ae44704f8f9cf1b2f0538a3c8e6ea7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/install.sh",
+      "line": 6,
+      "evidence": "curl -fsSL https://github.com/rdm9x/keyhandoff/releases/latest/download/install.",
+      "file_sha256": "ab88df0d9d526724ef175c5ab15cec6c020ca2723507b289978da6fcdedc7a3b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/install.sh",
+      "line": 140,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "ab88df0d9d526724ef175c5ab15cec6c020ca2723507b289978da6fcdedc7a3b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/README.md",
+      "line": 97,
+      "evidence": "curl -fsSL https://github.com/rdm9x/keyhandoff/releases/latest/download/install.",
+      "file_sha256": "89f51b082a67ba7032119627f057d98f83f9b5caa949a4fd8d76e3e01ebdb496"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/cli/install.sh",
+      "line": 21,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "2c69eebb53adb610291dbd5709b420eb6386b3279c3ca03430c9882a396d15d6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/CHANGELOG.md",
+      "line": 135,
+      "evidence": "curl … | sh",
+      "file_sha256": "177041d3fb7d79dc0b5cd4e809ed3928410fcdec402b2ad471568cf15fc55b6a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "keyhandoff-cbc8ad237a0ee26283f5c56e289a936c41355e3b/SECURITY.md",
+      "line": 31,
+      "evidence": "curl … | sh",
+      "file_sha256": "23edc648c1ec125c086a3aa07ec6c2815f491281c7224df241dd005c3bc0b9ac"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "a.example",
+    "db.example.com",
+    "ex.com",
+    "example.com",
+    "github.com",
+    "img.shields.io",
+    "mail.example.com",
+    "nodejs.org",
+    "p.example.com",
+    "panel.example.com",
+    "www.apple.com",
+    "www.example.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

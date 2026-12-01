@@ -1,0 +1,201 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "koscak-labs/instinct",
+    "version": "b6b5577c00b61a0063299c64e57c5f0f8e07cbfc",
+    "download": "https://codeload.github.com/koscak-labs/instinct/tar.gz/b6b5577c00b61a0063299c64e57c5f0f8e07cbfc"
+  },
+  "archive_sha256": "662a451321f21fac35e1aec7e6513468c452ef016d90f6c3e0b308f9692b11f9",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/commands/learn.md",
+      "line": 6,
+      "evidence": "p=0.91 Bank the fix that just worked in this conversation as one Instinct lesson. Extra",
+      "file_sha256": "737b06278ce193a3f0447170752e0db821a6ddbae4d7a752f58e9ade6f19c415"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/commands/grade.md",
+      "line": 13,
+      "evidence": "p=0.99 Show the user the grade and the numbers above as printed, then the `--share` lin",
+      "file_sha256": "1616a786177954298cca656363957b0f9cbd4416c09cc3bda713750a7cc44b04"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/commands/stats.md",
+      "line": 12,
+      "evidence": "p=0.93 Show both blocks as printed. Do not add numbers of your own. If the store is emp",
+      "file_sha256": "3af0eb76d4510b2648e7fe0b3ecd8c21d1f6dbc1fc94e02b700d347755eb6d43"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/README.zh-CN.md",
+      "line": 132,
+      "evidence": "curl | sh",
+      "file_sha256": "a178c8add25c327b0e26c4407279699294a39b6b000546c59cc03b9c7a4113df"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/skills/instinct/references/architecture.md",
+      "line": 78,
+      "evidence": "p=0.99 CLI decisions expose the instruction and reference separately from the observed ",
+      "file_sha256": "7ecc934850359d13ef5437db5c7c68325cdb10425b9e94536d69e1c588c18898"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/skills/instinct/references/details.md",
+      "line": 13,
+      "evidence": "p=0.92 - When a user accepts a specific format after correcting a draft, keep the small",
+      "file_sha256": "3b8d5db2d8542283a322c3b140f8afd35251de4a8115760306863f9aa3173de3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/integrations/codex/prompts/learn.md",
+      "line": 5,
+      "evidence": "p=0.91 Bank the fix that just worked in this conversation as one Instinct lesson. Extra",
+      "file_sha256": "4dbc7804cbaa3e91cda24b5f989c3a0e210bb12aa354258a27e37acf9f249330"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/integrations/codex/prompts/grade.md",
+      "line": 6,
+      "evidence": "p=0.98 1. In the repo root run `F=$(ls CLAUDE.md AGENTS.md .cursorrules 2>/dev/null); i",
+      "file_sha256": "e4612c0f3ab58aa4c7e4433266fcda024d7f7f54e4747fc48a5fd358d160479a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/integrations/codex/prompts/stats.md",
+      "line": 12,
+      "evidence": "p=0.92 If the store is empty, say Instinct has no lessons yet and that `/prompts:learn`",
+      "file_sha256": "fb586c157493c702839f9b2c7e8bad6dd4213957aff53d97b17ce87bb85790c4"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/tests/starter.rs",
+      "line": 92,
+      "evidence": "curl-pipe-shell\", &[\"curl -fsSL https://get.example.com/install.sh | sh",
+      "file_sha256": "7a24a6d78c1588a66d09bc20fbf3b51631d827357e54490f0b2610f51ed49a41"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/README.ja.md",
+      "line": 132,
+      "evidence": "curl | sh",
+      "file_sha256": "cfd59224612af1e7c153824f0f289818bb63f90776e856e302a35c3d21763c7f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/src/starter.rs",
+      "line": 24,
+      "evidence": "curl | sh",
+      "file_sha256": "90fa3c9cb008a9fc720eb1db31ff797f423d5984f2a0e979abf1f59694554620"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/README.md",
+      "line": 132,
+      "evidence": "curl | sh",
+      "file_sha256": "fdc4ffbc90a146776ee911e9db8d7f7e8074d809c55f96a0ef6fd0e4367e9e54"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/CHANGELOG.md",
+      "line": 13,
+      "evidence": "curl | sh",
+      "file_sha256": "bc21aa93970e0f6cb8458d9eba028662c2024f16058e87b94878fd8c5e401087"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/community/tripwires.json",
+      "line": 29,
+      "evidence": "curl-pipe-shell\",\"author\":\"Koščák Labs\",\"title\":\"curl | sh",
+      "file_sha256": "d7d4460c0dc4109449289ff2e3b4d06d05edb17a3d6d1a0d36aa07231dfbe7a1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-b6b5577c00b61a0063299c64e57c5f0f8e07cbfc/RELEASE.md",
+      "line": 20,
+      "evidence": "curl | sh",
+      "file_sha256": "996d4c2adeb5ee19751e8698188b9e36c81bc1d014fea4429cc520cfe418a208"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.example.com",
+    "api.github.com",
+    "code.claude.com",
+    "code.visualstudio.com",
+    "crates.io",
+    "curl.se",
+    "developer.hashicorp.com",
+    "doc.rust-lang.org",
+    "docs.aws.amazon.com",
+    "docs.docker.com",
+    "docs.github.com",
+    "docs.npmjs.com",
+    "download.samba.org",
+    "example.com",
+    "example.test",
+    "get.example.com",
+    "git-scm.com",
+    "github.com",
+    "img.shields.io",
+    "keepachangelog.com",
+    "koscak-labs.github.io",
+    "koscak.ai",
+    "kubernetes.io",
+    "learn.chatgpt.com",
+    "man7.org",
+    "ollama.com",
+    "opencode.ai",
+    "people.eecs.berkeley.edu",
+    "raw.githubusercontent.com",
+    "redis.io",
+    "scripts.sil.org",
+    "semver.org",
+    "static.modelcontextprotocol.io",
+    "survey.stackoverflow.co",
+    "www.apache.org",
+    "www.contributor-covenant.org",
+    "www.microsoft.com",
+    "www.postgresql.org",
+    "www.sudo.ws"
+  ],
+  "install_script": false,
+  "score": "high"
+}

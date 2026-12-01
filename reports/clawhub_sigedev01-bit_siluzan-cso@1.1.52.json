@@ -1,0 +1,63 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "sigedev01-bit/siluzan-cso",
+    "version": "1.1.52",
+    "download": "https://clawhub.ai/api/v1/download?slug=siluzan-cso&ownerHandle=sigedev01-bit&version=1.1.52"
+  },
+  "archive_sha256": "78b19a34d6b3ea0b1cfcd2806c812df81522f5a0b88b73bdfd4ce9365f7f079e",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "scripts/install.sh",
+      "line": 61,
+      "evidence": "curl -fsSL https://install-node.vercel.app/lts | bash",
+      "file_sha256": "bddd4d0db97f04e01ae53fbe91677687c43f728a11ecbe0a71484b6b9f44dc45"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/install.sh",
+      "line": 61,
+      "evidence": "curl -fsSL https://install-node.vercel.app/lts | bash -s -- --yes",
+      "file_sha256": "bddd4d0db97f04e01ae53fbe91677687c43f728a11ecbe0a71484b6b9f44dc45"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/install.sh",
+      "line": 75,
+      "evidence": "curl -fsSL https://install-node.vercel.app/lts | bash -s -- --yes",
+      "file_sha256": "bddd4d0db97f04e01ae53fbe91677687c43f728a11ecbe0a71484b6b9f44dc45"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "95152.douyin.com",
+    "accounts.google.com",
+    "api.siluzan.com",
+    "cdn.example.com",
+    "creator.douyin.com",
+    "cso.siluzan.com",
+    "deb.nodesource.com",
+    "dev.azure.com",
+    "git-scm.com",
+    "install-node.vercel.app",
+    "nodejs.org",
+    "open.douyin.com",
+    "registry.npmmirror.com",
+    "rpm.nodesource.com",
+    "school.jinritemai.com",
+    "staticpn.siluzan.com",
+    "unpkg.com",
+    "www.siluzan.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,63 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "luiscarbonel1991/nlp2sql",
+    "version": "db8bd28a3c569257b6def0f882d62a72b661bf89",
+    "download": "https://codeload.github.com/luiscarbonel1991/nlp2sql/tar.gz/db8bd28a3c569257b6def0f882d62a72b661bf89"
+  },
+  "archive_sha256": "0719d5b89c007bb946abe032fb9633bc57b6c1ce89d0b875186003945d6ff886",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "nlp2sql-db8bd28a3c569257b6def0f882d62a72b661bf89/install-dev.sh",
+      "line": 16,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "7d2b46981336a13f1a44d76a5694698e50f4b9ea0b1ac8588bcc38d6dcda7bf6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "nlp2sql-db8bd28a3c569257b6def0f882d62a72b661bf89/install-dev.sh",
+      "line": 16,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "7d2b46981336a13f1a44d76a5694698e50f4b9ea0b1ac8588bcc38d6dcda7bf6"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "astral.sh",
+    "cloud.google.com",
+    "console.anthropic.com",
+    "fastapi.tiangolo.com",
+    "files.pythonhosted.org",
+    "github.com",
+    "img.shields.io",
+    "keepachangelog.com",
+    "llm-gateway.example.com",
+    "modelcontextprotocol.io",
+    "opensource.org",
+    "pdm.fming.dev",
+    "pepy.tech",
+    "platform.openai.com",
+    "provider.test",
+    "pypi.org",
+    "python-poetry.org",
+    "raw.githubusercontent.com",
+    "redshift.amazonaws.com",
+    "semver.org",
+    "static.pepy.tech",
+    "test.pypi.org",
+    "upload.pypi.org",
+    "www.contributor-covenant.org",
+    "www.postgresql.org",
+    "www.python.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
