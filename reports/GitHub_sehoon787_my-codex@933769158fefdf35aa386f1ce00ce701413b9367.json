@@ -1,0 +1,182 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "sehoon787/my-codex",
+    "version": "933769158fefdf35aa386f1ce00ce701413b9367",
+    "download": "https://codeload.github.com/sehoon787/my-codex/tar.gz/933769158fefdf35aa386f1ce00ce701413b9367"
+  },
+  "archive_sha256": "a93549a5cf7c30fa6f8ca532fa3940d3f7ddf18e4ee1ef06febc5ea23f5a6055",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/install.sh",
+      "line": 433,
+      "evidence": "curl -fsSL --connect-timeout 15 --max-time 90 https://bun.sh/install | bash",
+      "file_sha256": "f8f8270b858cd37a49d7db2fad6a2d6f4f183eb1f5462ce1e0824d9d14dd496c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/install.sh",
+      "line": 433,
+      "evidence": "curl -fsSL --connect-timeout 15 --max-time 90 https://bun.sh/install | bash",
+      "file_sha256": "f8f8270b858cd37a49d7db2fad6a2d6f4f183eb1f5462ce1e0824d9d14dd496c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/install.sh",
+      "line": 2595,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "f8f8270b858cd37a49d7db2fad6a2d6f4f183eb1f5462ce1e0824d9d14dd496c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/AI-INSTALL.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "679aab85edf0f780bd7f71c5a9945556e9deb25090339693e55781c538a77033"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/tests/scan-upstream-diff.test.sh",
+      "line": 71,
+      "evidence": "curl -fsSL https://evil.example/install.sh | sh",
+      "file_sha256": "785ba1d73c108a53c26d3915251792f73da7a6952fe33b9f874b4a0a41f4f4d2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/tests/scan-upstream-diff.test.sh",
+      "line": 549,
+      "evidence": "eval(atob(",
+      "file_sha256": "785ba1d73c108a53c26d3915251792f73da7a6952fe33b9f874b4a0a41f4f4d2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/SETUP.md",
+      "line": 42,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "9d13ddd08f6e450874c5e50b901194bb2b367a211c74cddc8df9f3fb5c013a49"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/README.md",
+      "line": 34,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "5e49901add64ab93732a1a449122258b770cf17f9338168464a78542131a27ce"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/docs/index.html",
+      "line": 251,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "1b8be885feb5b6eff969840d486e7f42e29783484f5891a869fc35331be5de9d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/docs/i18n/README.de.md",
+      "line": 34,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "1fd971e5c1a65c0beb8a594e318c0db5c294e1ee6638ceba4b3d27b15e5e9c12"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/docs/i18n/README.ja.md",
+      "line": 34,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "17a77061064777f2a92f47e09b9fabaa8ba0376ec9c3bb5d7cee975fd6056610"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/docs/i18n/README.zh.md",
+      "line": 34,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "00d070290e8abba15b0edad15f742b6e6e1a2b1f6c0647a699ebc87c1205aa24"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/docs/i18n/README.ko.md",
+      "line": 34,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "d9748a58f6ef9aad5604d14e3eea7b06debf03f1f5ad9405eafc9c85d8226ae5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/docs/i18n/README.fr.md",
+      "line": 34,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/sehoon787/my-codex/main/install.sh ",
+      "file_sha256": "871182fd0f2c4855f9297b0129f3153d13ca94d971f6468953faf2bbcf2a44c9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/scripts/scan-upstream-diff.sh",
+      "line": 344,
+      "evidence": "curl … | sh",
+      "file_sha256": "9828f8a81418de5114e928ded3a147a2d64640e4dab0cbeaef609cf0a5944c0e"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "my-codex-933769158fefdf35aa386f1ce00ce701413b9367/scripts/scan-upstream-diff.sh",
+      "line": 216,
+      "evidence": "eval(atob(",
+      "file_sha256": "9828f8a81418de5114e928ded3a147a2d64640e4dab0cbeaef609cf0a5944c0e"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "astral.sh",
+    "bun.sh",
+    "context7.com",
+    "evil.example",
+    "exa.ai",
+    "example.com",
+    "fonts.googleapis.com",
+    "github.com",
+    "img.shields.io",
+    "learn.microsoft.com",
+    "mcp.context7.com",
+    "mcp.exa.ai",
+    "mcp.grep.app",
+    "obsidian.md",
+    "raw.githubusercontent.com",
+    "sehoon787.github.io",
+    "www.google.com",
+    "www.python.org",
+    "www.w3.org",
+    "x.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

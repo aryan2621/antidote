@@ -1,0 +1,82 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "defnotmid/onimite",
+    "version": "ef60a3a1a5e148576856a392acb55af293980e74",
+    "download": "https://codeload.github.com/defnotmid/onimite/tar.gz/ef60a3a1a5e148576856a392acb55af293980e74"
+  },
+  "archive_sha256": "8bbb91e9bf3074164c4bdf16b88b43175598a94e2ea0a3dc0a3083bc345317cb",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "onimite-ef60a3a1a5e148576856a392acb55af293980e74/tools/bench.sh",
+      "line": 566,
+      "evidence": "curl -sSfL https://registry.npmjs.org/remotion/latest | python3 -I -c 'import js",
+      "file_sha256": "e792d10660a18d4b0c8269a83a2414de6fa92ebdff525f175cbdfe75f864c3de"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "onimite-ef60a3a1a5e148576856a392acb55af293980e74/skills/onimite-video/SKILL.md",
+      "line": 49,
+      "evidence": "curl -fsSL https://defnotmid.com/install.sh | sh",
+      "file_sha256": "573b9d1b3facc4ffe45c930be51d4ceea9dca07b1e4c739badaf9e64933cdcd0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "onimite-ef60a3a1a5e148576856a392acb55af293980e74/README.md",
+      "line": 18,
+      "evidence": "curl -fsSL https://defnotmid.com/install.sh | sh",
+      "file_sha256": "d397f0b3743c32f4f6315d5092100db8d4474dff4566067303eaca3cc44f2a56"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "onimite-ef60a3a1a5e148576856a392acb55af293980e74/examples/fframes/motion_graphics/install.lua",
+      "line": 6,
+      "evidence": "curl -L https://dmtrkovalenko.dev/install-fff-mcp.sh | bash",
+      "file_sha256": "942e00c480143f0096a89cc2c3b31032325ec837e43df289a6f6ff597b1f3a3d"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "cdn.freesound.org",
+    "datatracker.ietf.org",
+    "defnotmid.com",
+    "dmtrkovalenko.dev",
+    "fframes.studio",
+    "freesound.org",
+    "github.com",
+    "glama.ai",
+    "googlefonts.github.io",
+    "kenney.nl",
+    "motioncanvas.io",
+    "nodejs.org",
+    "odin-lang.org",
+    "openfontlicense.org",
+    "opengameart.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "schemas.microsoft.com",
+    "sketchfab.com",
+    "static.modelcontextprotocol.io",
+    "static.rust-lang.org",
+    "twitter.com",
+    "www.apache.org",
+    "www.apple.com",
+    "www.lexifi.com",
+    "www.lua.org",
+    "www.remotion.dev",
+    "www.w3.org",
+    "www.xanadu.net"
+  ],
+  "install_script": false,
+  "score": "high"
+}

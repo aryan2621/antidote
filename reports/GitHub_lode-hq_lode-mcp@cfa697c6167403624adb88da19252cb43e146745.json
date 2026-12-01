@@ -1,0 +1,73 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "lode-hq/lode-mcp",
+    "version": "cfa697c6167403624adb88da19252cb43e146745",
+    "download": "https://codeload.github.com/lode-hq/lode-mcp/tar.gz/cfa697c6167403624adb88da19252cb43e146745"
+  },
+  "archive_sha256": "6e8c64d4e8998046f88089c0834e4e786fde15d2148ad1029abb09c82ed765a4",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lode-mcp-cfa697c6167403624adb88da19252cb43e146745/agents/chatgpt.md",
+      "line": 1,
+      "evidence": "p=1.00 # Lode instructions for ChatGPT",
+      "file_sha256": "1a4fd673cc8e7fd25ffb6b95f1d22a6593668b26e40a554a6c93f08f67f2a7c4"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lode-mcp-cfa697c6167403624adb88da19252cb43e146745/agents/chatgpt.md",
+      "line": 3,
+      "evidence": "p=0.99 Paste the text below into ChatGPT's custom instructions, or into the instruction",
+      "file_sha256": "1a4fd673cc8e7fd25ffb6b95f1d22a6593668b26e40a554a6c93f08f67f2a7c4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lode-mcp-cfa697c6167403624adb88da19252cb43e146745/clawhub/lode-integration-check/scripts/gate.mjs",
+      "line": 127,
+      "evidence": "wget|bash",
+      "file_sha256": "066b4aaa6e4175802b2e0be7b908d87aebe05033e04cf77677389cb2a54769f7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lode-mcp-cfa697c6167403624adb88da19252cb43e146745/skills/lode-integration-check/scripts/gate.mjs",
+      "line": 127,
+      "evidence": "wget|bash",
+      "file_sha256": "066b4aaa6e4175802b2e0be7b908d87aebe05033e04cf77677389cb2a54769f7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lode-mcp-cfa697c6167403624adb88da19252cb43e146745/grok/skills/lode-integration-check/scripts/gate.mjs",
+      "line": 127,
+      "evidence": "wget|bash",
+      "file_sha256": "066b4aaa6e4175802b2e0be7b908d87aebe05033e04cf77677389cb2a54769f7"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "agent-plugins.org",
+    "context7.com",
+    "creativecommons.org",
+    "github.com",
+    "glama.ai",
+    "img.shields.io",
+    "registry.npmjs.org",
+    "trylode.io",
+    "vscode.dev",
+    "www.skills.sh",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

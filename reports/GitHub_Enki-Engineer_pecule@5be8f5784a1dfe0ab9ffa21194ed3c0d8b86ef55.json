@@ -1,0 +1,658 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "Enki-Engineer/pecule",
+    "version": "5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55",
+    "download": "https://codeload.github.com/Enki-Engineer/pecule/tar.gz/5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55"
+  },
+  "archive_sha256": "d4618c306672b52b1362220ccd6631c7940f31033df8d771bfe5ebbb07a872d5",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/README.de.md",
+      "line": 162,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "1aa3302aa5d6da91cc51dacef9fbb74075deee54b357b729d28b44a6f94dee2d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/README.it.md",
+      "line": 158,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "4f6596f16996ff7b0d2c0332c066bda27ee26c03bcb64b736e521e400bb17476"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/skills/pecule/SKILL.md",
+      "line": 43,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "0817196cd1030f1742dc53b5d2e202cfabc4a048ea21102d4909f265a1259b79"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/README.es.md",
+      "line": 158,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "376ce8c4d6a10372565263fc46543c5fb6d50d5dd8e476c89431a579c152a875"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/AGENTS.md",
+      "line": 61,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "f1cc9bfd682fd62352240c3e25e9d4f773818ea41929e46ba56aa895dcbf416f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/.claude/skills/pecule/SKILL.md",
+      "line": 43,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "0817196cd1030f1742dc53b5d2e202cfabc4a048ea21102d4909f265a1259b79"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/fx.ts",
+      "line": 47,
+      "evidence": "exec(`INSERT INTO fx_rates (date, currency, rate) VALUES ${chunk.map(() => \"(?, ",
+      "file_sha256": "4965d1b594f5ba9cea70220024ed06e0093f5b2bcc90866e2541a9eb7396a4f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/documents.ts",
+      "line": 467,
+      "evidence": "exec(`UPDATE documents SET ${sets.map(([k]) => `${k} = ?`).join(\", \")} WHERE id ",
+      "file_sha256": "0db61fa7d33ebfbf450abc4b95d1cde2c56268263524eef49fc8f6d39a50fb75"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/bank-history.ts",
+      "line": 229,
+      "evidence": "exec( `INSERT IGNORE INTO transactions (id, account_id, date, amount, original_a",
+      "file_sha256": "a3250c8a9464bee0d9bcfe53ca0b6951f4c1910a94cd329fb006d3e8682767cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/transfers.ts",
+      "line": 38,
+      "evidence": "exec(`DELETE FROM transfer_peers WHERE transaction_id IN (${ids.map(() => \"?\").j",
+      "file_sha256": "44afd1613e4c45b505cef0089fd9c65ceff2466e81d73ac104587d590878f287"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/transfers.ts",
+      "line": 40,
+      "evidence": "exec( `INSERT INTO transfer_peers (transaction_id, peer_account_id) VALUES ${row",
+      "file_sha256": "44afd1613e4c45b505cef0089fd9c65ceff2466e81d73ac104587d590878f287"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/agenda.ts",
+      "line": 286,
+      "evidence": "exec(`UPDATE agenda_items SET ${sets.map(([k]) => `${k} = ?`).join(\", \")} WHERE ",
+      "file_sha256": "dfa5fac93c35b0600baac64313e69a7b9b06117ae3d6d8455bdcf0f9af9b8e2c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/stat-dates.ts",
+      "line": 38,
+      "evidence": "exec( `UPDATE transactions SET purchase_date = CASE id ${part.map(() => \"WHEN ? ",
+      "file_sha256": "5ea705a59885f997f6550836c5f6430b954965e9444603f2fa36a64094f3de92"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/crypto-events.ts",
+      "line": 144,
+      "evidence": "exec(`UPDATE crypto_events SET ${sets.join(\", \")} WHERE id = ? AND owner_user_id",
+      "file_sha256": "37b0c664d1c418a73df267cfe96d565db685226e98733792e8c740a8176bf2d4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/tools/edition.ts",
+      "line": 83,
+      "evidence": "exec(`UPDATE properties SET ${cols.map((c) => `${c} = ?`).join(\", \")} WHERE id =",
+      "file_sha256": "728ea96f1202e4bdbf57def983f9f963cbecf921ec880fcdf1cd4bfed4044a9a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/tools/edition.ts",
+      "line": 129,
+      "evidence": "exec(`UPDATE income_sources SET ${cols.map((c) => `${c} = ?`).join(\", \")} WHERE ",
+      "file_sha256": "728ea96f1202e4bdbf57def983f9f963cbecf921ec880fcdf1cd4bfed4044a9a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/tools/edition.ts",
+      "line": 252,
+      "evidence": "exec(`UPDATE categories SET ${cols.map((c) => `${c} = ?`).join(\", \")} WHERE id =",
+      "file_sha256": "728ea96f1202e4bdbf57def983f9f963cbecf921ec880fcdf1cd4bfed4044a9a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/enable-banking.ts",
+      "line": 534,
+      "evidence": "exec(`UPDATE transactions SET date = ?, amount = ${KEEP_CONVERTED}, original_amo",
+      "file_sha256": "e3a0db9e0c53f2317a2317c9c14e30209878535f62530a499015b19caa0c3125"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/enable-banking.ts",
+      "line": 535,
+      "evidence": "exec(`UPDATE transactions SET date = ?, amount = ${KEEP_CONVERTED}, original_amo",
+      "file_sha256": "e3a0db9e0c53f2317a2317c9c14e30209878535f62530a499015b19caa0c3125"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/enable-banking.ts",
+      "line": 552,
+      "evidence": "exec(`UPDATE transactions SET bank_ref = ?, date = ?, amount = ${KEEP_CONVERTED}",
+      "file_sha256": "e3a0db9e0c53f2317a2317c9c14e30209878535f62530a499015b19caa0c3125"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/actions.ts",
+      "line": 109,
+      "evidence": "exec(`UPDATE assets SET ${sets.join(\", \")} WHERE id = ?`, [...params, id])",
+      "file_sha256": "e3852fd332c4eca738e41981b67f338591f91298cdc52ad42841d66c44e950a1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/undo.ts",
+      "line": 62,
+      "evidence": "exec(`DELETE FROM transaction_splits WHERE transaction_id IN (${marks})`, ids)",
+      "file_sha256": "5ee4ca96ecaa7e161b3fedc06e3df5611fc3d6cd7d0e9c3566d3c4721d9956f8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/undo.ts",
+      "line": 65,
+      "evidence": "exec(`INSERT INTO transaction_splits (${cols.join(\", \")}) VALUES (${cols.map(() ",
+      "file_sha256": "5ee4ca96ecaa7e161b3fedc06e3df5611fc3d6cd7d0e9c3566d3c4721d9956f8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/ai-cost.ts",
+      "line": 73,
+      "evidence": "exec(`UPDATE ai_usage SET cost_eur = ${usd} * (CASE WHEN cost_usd > 0 THEN cost_",
+      "file_sha256": "9e749e3e62fa00fa763ccf50cf7d9ae8d452e6a7cd1bae0301e8c6d287e043c9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/assistant.ts",
+      "line": 350,
+      "evidence": "exec( `INSERT INTO assistant_actions (id, thread_id, user_id, tool_use_id, tool,",
+      "file_sha256": "2e5b0108b8c3408122e5bd27df0ba817e4c3322f377b52f97158fb76d272d307"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/assistant.ts",
+      "line": 796,
+      "evidence": "exec(`UPDATE assistant_threads SET ${sets.join(\", \")}, updated_at = updated_at W",
+      "file_sha256": "2e5b0108b8c3408122e5bd27df0ba817e4c3322f377b52f97158fb76d272d307"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-T-0003",
+      "summary": "Sends the whole process environment (every secret in it) over the network",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/routes/bank.ts",
+      "line": 109,
+      "evidence": "bankApi.post(\"/bank/enable-banking/connect\", member, async (req, res) => { // `u",
+      "file_sha256": "314609cecfaf8131f4f8b957b1e0b93db69ae1d903d8d5c25b253cb1b35d7d1d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/routes/situation.ts",
+      "line": 261,
+      "evidence": "exec( `INSERT INTO properties (id, owner_user_id, name, kind, city, surface, roo",
+      "file_sha256": "db55771f5eb263845dc8d6971920d820e839b42273640643a69606dbc29bef53"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/routes/situation.ts",
+      "line": 352,
+      "evidence": "exec( `INSERT INTO tax_returns (income_year, owner_user_id, ${TAX_COLS.map(([, c",
+      "file_sha256": "db55771f5eb263845dc8d6971920d820e839b42273640643a69606dbc29bef53"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/batches.ts",
+      "line": 319,
+      "evidence": "exec(`UPDATE import_items SET status = ?, ${names.map((c) => `${c} = ?, `).join(",
+      "file_sha256": "8b86ff74f84973b153cc85743af424a6c3b4f9e1f0f01c7061e918bfe79ef854"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 28,
+      "evidence": "exec(`INSERT INTO \\`${table}\\` (${cols(row).map((c) => `\\`${c}\\``).join(\", \")}) ",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 34,
+      "evidence": "exec(`UPDATE \\`${table}\\` SET ${changed.map(([c]) => `\\`${c}\\` = ?`).join(\", \")}",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 42,
+      "evidence": "exec(`DELETE FROM \\`${table}\\` WHERE ${whereOf(where)}`, Object.values(where))",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 52,
+      "evidence": "exec(`INSERT INTO \\`${table}\\` (${names.map((c) => `\\`${c}\\``).join(\", \")}) VALU",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 75,
+      "evidence": "exec(`DELETE FROM \\`${w.table}\\` WHERE ${whereOf(w.where)}`, Object.values(w.whe",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 77,
+      "evidence": "exec(`DELETE FROM \\`${w.table}\\` WHERE ${whereOf(w.key)}`, Object.values(w.key))",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/imports/track.ts",
+      "line": 78,
+      "evidence": "exec(`UPDATE \\`${w.table}\\` SET ${cols(w.before).map((c) => `\\`${c}\\` = ?`).join",
+      "file_sha256": "9b88217476806839465208ed603e4ea889194474e213259f5f87a238fdcd1a09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/situation.ts",
+      "line": 160,
+      "evidence": "exec(`UPDATE properties SET ${sets.map(([k]) => `${k} = ?`).join(\", \")} WHERE id",
+      "file_sha256": "b10f7ef7ecb7487132684c97dc84a836ce1e0994e3ec9bff0dcecd6cc568b34a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/situation.ts",
+      "line": 305,
+      "evidence": "exec( `INSERT INTO commitments (${all.map(([c]) => c).join(\", \")}) VALUES (${all",
+      "file_sha256": "b10f7ef7ecb7487132684c97dc84a836ce1e0994e3ec9bff0dcecd6cc568b34a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/situation.ts",
+      "line": 313,
+      "evidence": "exec(`UPDATE commitments SET ${cols.map(([c]) => `${c} = ?`).join(\", \")} WHERE i",
+      "file_sha256": "b10f7ef7ecb7487132684c97dc84a836ce1e0994e3ec9bff0dcecd6cc568b34a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/oauth.ts",
+      "line": 180,
+      "evidence": "exec(`DELETE FROM oauth_clients WHERE source = 'dcr' AND created_at < DATE_SUB(U",
+      "file_sha256": "8c6db2528e23b0b37f3b907c4d940e9f3b143ecb728e6926142614948e9c7e50"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/oauth.ts",
+      "line": 182,
+      "evidence": "exec(`DELETE FROM oauth_clients WHERE source = 'dcr' AND created_at <= ? AND NOT",
+      "file_sha256": "8c6db2528e23b0b37f3b907c4d940e9f3b143ecb728e6926142614948e9c7e50"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/oauth.ts",
+      "line": 296,
+      "evidence": "exec( `UPDATE oauth_grants SET prev_refresh_hash = ${renewedFrom ? \"refresh_hash",
+      "file_sha256": "8c6db2528e23b0b37f3b907c4d940e9f3b143ecb728e6926142614948e9c7e50"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/planning.ts",
+      "line": 109,
+      "evidence": "exec(`UPDATE envelopes SET ${sets.join(\", \")} WHERE id = ?`, [...params, id])",
+      "file_sha256": "21be1a48febd6cfc43ec1cb1af691fd223e6350b5a8c66f9ff611307dafa914a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/planning.ts",
+      "line": 198,
+      "evidence": "exec(`UPDATE goals SET ${sets.join(\", \")} WHERE id = ?`, [...params, id])",
+      "file_sha256": "21be1a48febd6cfc43ec1cb1af691fd223e6350b5a8c66f9ff611307dafa914a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/classify-ai.ts",
+      "line": 143,
+      "evidence": "exec(`UPDATE transactions SET category_id = ?, category_source = 'manuel' WHERE ",
+      "file_sha256": "39a0163b4f5add4153484e5e695ce832c1e838bdaab6c7a6925cd22d0f693721"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/data-i18n.ts",
+      "line": 63,
+      "evidence": "exec( `INSERT ${replace ? \"\" : \"IGNORE \"}INTO data_translations (source, lang, t",
+      "file_sha256": "f036aab365ad02e0161f1041b10b1a413f25da8d43b9a321641c3dbe53ec3fa3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/crypto.ts",
+      "line": 206,
+      "evidence": "exec( `UPDATE crypto_sources s SET s.last_total_eur = ( SELECT ROUND(SUM(c.quant",
+      "file_sha256": "df5afe266008097af4bce842c46765aef5907793c6c0bdad89d9fc828f03ca8b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/crypto.ts",
+      "line": 529,
+      "evidence": "exec(`DELETE FROM crypto_positions WHERE portfolio_id = ? AND owner_user_id = ? ",
+      "file_sha256": "df5afe266008097af4bce842c46765aef5907793c6c0bdad89d9fc828f03ca8b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/crypto.ts",
+      "line": 821,
+      "evidence": "exec( `INSERT IGNORE INTO crypto_file_moves (portfolio_id, owner_user_id, at, ki",
+      "file_sha256": "df5afe266008097af4bce842c46765aef5907793c6c0bdad89d9fc828f03ca8b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/bank-labels.ts",
+      "line": 50,
+      "evidence": "exec(`UPDATE transactions SET merchant = ?, label_key = ? WHERE id = ? AND ${NAM",
+      "file_sha256": "ae7236a67381f1a51062f43e8640943a409cb6efa0eccaf709618bafa5a1b27c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/server/invoices.ts",
+      "line": 512,
+      "evidence": "exec(`UPDATE invoices SET ${sets.map(([k]) => `${k} = ?`).join(\", \")} WHERE id =",
+      "file_sha256": "587c65a6ddf83b2aead0290600f947702ce2592eb1a0bccc141a0f6c584c4a62"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/lib/release-notes.ts",
+      "line": 39,
+      "evidence": "curl -fsSL ${site}/releases/download/${tag}/${MAC_FILES.installer} \\\\| sh",
+      "file_sha256": "e038bcc767c76d92b6f533e7166008eaf89745235d77bb3bef50ed62ec3defb1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/src/lib/release-notes.test.ts",
+      "line": 27,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/download/v1.33.0/${M",
+      "file_sha256": "99ba2f01eea8e3ae7ca7d689120bb4e71448a5286db0c1e3a9ef145e2dfa17c7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/README.md",
+      "line": 159,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "2a3e09e948d77163380ece49d5bd93fcc178ef675f3f5d6b533cde60a7ff0c0b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/bureau/pecule-mac.sh",
+      "line": 4,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "7387eedbe5b764849efd38c0e5a2aee5e0e6e98b3a8b9c3f79f6e0d67fe2ce30"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/docs/guide/appli-mac.md",
+      "line": 21,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "a1e3b2f862d25e8c8942f9ded30e23848b9364b88a30717fa7904f48ee31be1a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/CHANGELOG.md",
+      "line": 852,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "470f0953c93198f9c6e31173211e3a29f95b1b0e4a112faf98bcdf45e9ccff4a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "pecule-5be8f5784a1dfe0ab9ffa21194ed3c0d8b86ef55/README.fr.md",
+      "line": 159,
+      "evidence": "curl -fsSL https://github.com/Enki-Engineer/pecule/releases/latest/download/pecu",
+      "file_sha256": "788325906cf8899cd803a7236bf270df5469c24280f54c6291c4c32c98db0fc9"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "10.0.0.4, 100.64.0.5, 169.254.169.254, 192.0.2.10, 192.0.78.24, 224.0.0.251, api.exemple.com, api.mistral.ai, modele-absent.invalid, modeles.lan, ollama.com, ollama.exemple.com, openrouter.ai, service-absent.invalid",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "0.0.0.0",
+    "0x7f.0.0.1",
+    "10.0.0.4",
+    "100.64.0.5",
+    "127.0.0.1",
+    "127.0.0.2",
+    "127.1",
+    "169.254.169.254",
+    "192.0.2.10",
+    "192.0.78.24",
+    "192.168.1.10",
+    "192.168.1.20",
+    "1rpc.io",
+    "224.0.0.251",
+    "8.8.8.8",
+    "ailleurs.example",
+    "anysphere.cursor-mcp",
+    "api.avax.network",
+    "api.binance.com",
+    "api.bitfinex.com",
+    "api.bitget.com",
+    "api.bitvavo.com",
+    "api.bybit.com",
+    "api.bybit.eu",
+    "api.coingecko.com",
+    "api.crypto.com",
+    "api.enablebanking.com",
+    "api.exemple.com",
+    "api.finta.io",
+    "api.github.com",
+    "api.koios.rest",
+    "api.kraken.com",
+    "api.kucoin.com",
+    "api.mainnet-beta.solana.com",
+    "api.mistral.ai",
+    "api.multiversx.com",
+    "api.public.bitpanda.com",
+    "app.okx.com",
+    "arb1.arbitrum.io",
+    "arbitrum-one-rpc.publicnode.com",
+    "autre.example",
+    "autre.exemple.fr",
+    "avalanche-c-chain-rpc.publicnode.com",
+    "base-rpc.publicnode.com",
+    "blockchain.info",
+    "blockstream.info",
+    "bsc-dataseed.binance.org",
+    "bsc-rpc.publicnode.com",
+    "chatgpt.com",
+    "claude.ai",
+    "claude.ai.evil.example",
+    "cloudflare-eth.com",
+    "docs.docker.com",
+    "enablebanking.com",
+    "eth.blockscout.com",
+    "ethereum-beacon-api.publicnode.com",
+    "ethereum-rpc.publicnode.com",
+    "evil.example",
+    "explorer.optimism.io",
+    "fsf.org",
+    "github.com",
+    "gnosis-rpc.publicnode.com",
+    "icons.duckduckgo.com",
+    "img.shields.io",
+    "liberapay.com",
+    "linea-rpc.publicnode.com",
+    "localhost.evil.example",
+    "mainnet.base.org",
+    "mainnet.optimism.io",
+    "mainnet.vechain.org",
+    "mempool.space",
+    "modele-absent.invalid",
+    "modeles.lan",
+    "my.okx.com",
+    "ollama.com",
+    "ollama.exemple.com",
+    "openapiv1.coinstats.app",
+    "openrouter.ai",
+    "optimism-rpc.publicnode.com",
+    "owncloud.org",
+    "pecule.example",
+    "pecule.example.com",
+    "pecule.exemple.fr",
+    "pecule.org",
+    "polygon-bor.publicnode.com",
+    "query1.finance.yahoo.com",
+    "raw.githubusercontent.com",
+    "rpc.gnosischain.com",
+    "rpc.linea.build",
+    "s3.amazonaws.com",
+    "service-absent.invalid",
+    "sync-mainnet.vechain.org",
+    "vscode.dev",
+    "www.contributor-covenant.org",
+    "www.ecb.europa.eu",
+    "www.gnu.org",
+    "www.google.com",
+    "www.linkedin.com",
+    "www.okx.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

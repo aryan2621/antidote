@@ -1,0 +1,118 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "DocSpring/visualci",
+    "version": "c321416cfbfbe45a2c46b0f4f29718f6dec44420",
+    "download": "https://codeload.github.com/DocSpring/visualci/tar.gz/c321416cfbfbe45a2c46b0f4f29718f6dec44420"
+  },
+  "archive_sha256": "1320b0f3eb227914010028c0e832a494c216ce73f16e65f7edfe40c8251e1e4c",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/server/frontend/content/llms-header.md",
+      "line": 42,
+      "evidence": "curl -fsSL https://visualci.com/install.sh | sh",
+      "file_sha256": "39501a8688a3c6489dd330587151d68e921052632c185c8d865516b5cba7d7a1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/server/frontend/content/docs/reference/cli.md",
+      "line": 6,
+      "evidence": "curl -fsSL https://visualci.com/install.sh | sh",
+      "file_sha256": "0faa79de9529d6598ba0369f0246f750a83b4326e04774aba0e737433eead1b8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/server/frontend/content/docs/quick-start.md",
+      "line": 19,
+      "evidence": "curl -fsSL https://visualci.com/install.sh | sh",
+      "file_sha256": "a5e1387beb3c029c3a095d829270f2ea36409dd8fd212864058575c3ed184a85"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/server/frontend/public/install.sh",
+      "line": 2,
+      "evidence": "curl -fsSL https://visualci.com/install.sh | sh",
+      "file_sha256": "f99541cac1b8d4dc234b1610615817342c8a2f6911546a522656786faae06d61"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/server/.claude/skills/loco/recipes/auth.md",
+      "line": 52,
+      "evidence": "p=1.00 So bind it and ignore it:",
+      "file_sha256": "59cd6a697d9e7cd2499f14a171d0dc1224b962a48a30de3aa5ed87d16a3d1c6a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/server/.claude/skills/loco/starter-app.md",
+      "line": 45,
+      "evidence": "p=0.91 You need exactly three facts, and there are good defaults for all of them. Ask i",
+      "file_sha256": "94740a3ef327c5449eff18e2b95ee99b99e1b67f956b42f12a93cc884effc931"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "visualci-c321416cfbfbe45a2c46b0f4f29718f6dec44420/docs/marketing-copy.md",
+      "line": 29,
+      "evidence": "curl -fsSL https://visualci.com/install.sh \\| sh",
+      "file_sha256": "79f49af8f679291fa2c0959c3f9fe95a031ea71a6ade22fb670fafcc156b4efd"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.anthropic.com",
+    "api.github.com",
+    "api.stripe.com",
+    "api.visualci.com",
+    "api.visualci.test",
+    "app.visualci.com",
+    "app.visualci.test",
+    "ci.example.com",
+    "dev.sqlite",
+    "doc.rust-lang.org",
+    "example.com",
+    "github.com",
+    "goo.gl",
+    "json-schema.org",
+    "loco.rs",
+    "mcp.visualci.com",
+    "mcp.visualci.test",
+    "purl.org",
+    "reactjs.org",
+    "reactrouter.com",
+    "realfavicongenerator.net",
+    "repo1.maven.org",
+    "rsbuild.dev",
+    "rubygems.org",
+    "sho.rt",
+    "standardsupport.dev",
+    "static.modelcontextprotocol.io",
+    "tanstack.com",
+    "unpkg.com",
+    "visualci.com",
+    "visualci.test",
+    "vitejs.dev",
+    "web.visualci.svc",
+    "www.apache.org",
+    "www.sea-ql.org",
+    "www.typescriptlang.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
