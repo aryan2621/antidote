@@ -1,0 +1,141 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "ToSn0w/chrupio",
+    "version": "26ab24cf7728130329e8ae8a467587ba8784970b",
+    "download": "https://codeload.github.com/ToSn0w/chrupio/tar.gz/26ab24cf7728130329e8ae8a467587ba8784970b"
+  },
+  "archive_sha256": "d10f51ae0e150a2442dba5b77a74111a4a93de409dec8a8e992626fec5b4c6e1",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/Tests/ChrupioCoreTests/UntrustedTextTests.swift",
+      "line": 6,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "373020e10b6fb78bb4a77e6cdd4645c4d4c79ecc3477e217d600bc675270c9d5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/README.md",
+      "line": 46,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "5125491436d9e6ea2f8c74ddfaf18d80fcea6b480ea80cd940ec2c05482fefea"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/extension/content/common.js",
+      "line": 142,
+      "evidence": "\\u{202a}",
+      "file_sha256": "761813e260f7b95b8351ad51b1912fde2026161013e5959829166d5e1fd56b63"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/scripts/install.sh",
+      "line": 150,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "58c9b24849234eac42bd0491d8248bdd11b5bbd299041d7c5dd3aead0b452063"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/scripts/get.sh",
+      "line": 5,
+      "evidence": "curl | bash",
+      "file_sha256": "e22a659af5e609649341d876da7eaf64b562ce570fa9b825ad5d66b271ed5318"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/Sources/ChrupioCore/UserHome.swift",
+      "line": 5,
+      "evidence": "never shows the user",
+      "file_sha256": "102a6ac61822c967a17e94171afe2a4b3cff7182cacc8890a8862bc3c1ba8e80"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/Sources/ChrupioCore/UntrustedText.swift",
+      "line": 14,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "1364d534b56762417f2969f8c038a20ead71393054108e7ed007456c4ad04f56"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/Sources/Chrupio/SettingsView.swift",
+      "line": 576,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "13ff523ab031b7d30e4b322cb73dc1cef482527ff39e04b70e5e36d79fb053d2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "chrupio-26ab24cf7728130329e8ae8a467587ba8784970b/Sources/Chrupio/OnboardingView.swift",
+      "line": 182,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "dfb52ad43da72a0a0f94ccde3c1cb47c1f9ee2410a24c863efee5ba1399f8d70"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "a.slack-edge.com",
+    "api.example.com",
+    "api.github.com",
+    "app.slack.com",
+    "app.zoom.us",
+    "bank.com",
+    "bank.com.evil.com",
+    "bank.xyz",
+    "brew.sh",
+    "ca.slack-edge.com",
+    "claude.ai",
+    "code.claude.com",
+    "creativecommons.org",
+    "danifold.net",
+    "docs.example.com",
+    "drive.example.com",
+    "evil.com",
+    "evil.example",
+    "evilzoom.us",
+    "example.com",
+    "fsf.org",
+    "github.com",
+    "google.com",
+    "huggingface.co",
+    "meet.google.com",
+    "meet.google.com.evil.example",
+    "nodejs.org",
+    "raw.githubusercontent.com",
+    "scripts.sil.org",
+    "teams.cloud.microsoft",
+    "teams.live.com",
+    "teams.microsoft.com",
+    "us02web.zoom.us",
+    "useminutes.app",
+    "vuejs.org",
+    "www.apache.org",
+    "www.apple.com",
+    "www.bank.com",
+    "www.gnu.org",
+    "www.google.com",
+    "www.granola.ai",
+    "zoom.us"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,108 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "frane/grpvn",
+    "version": "a4593827d2300de6bc2a88d1ca35ffd68894b26f",
+    "download": "https://codeload.github.com/frane/grpvn/tar.gz/a4593827d2300de6bc2a88d1ca35ffd68894b26f"
+  },
+  "archive_sha256": "0696424b359ec189f108f208eddbdf38bd23c0b7a99236898b0cda11f1fd2289",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "grpvn-a4593827d2300de6bc2a88d1ca35ffd68894b26f/install.sh",
+      "line": 3,
+      "evidence": "curl -sSL https://raw.githubusercontent.com/frane/grpvn/main/install.sh | sh",
+      "file_sha256": "301ae088d96040384eb1558fc4dfb10d96ea5ba63e0cff414b18bc9f0e83dc5c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "grpvn-a4593827d2300de6bc2a88d1ca35ffd68894b26f/plugin/GEMINI.md",
+      "line": 1,
+      "evidence": "p=0.99 # grpvn technical instructions",
+      "file_sha256": "fa80b9e1ec65618b80b4063732b1f2028d1915977cc27f7c2fd8269f306547c4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "grpvn-a4593827d2300de6bc2a88d1ca35ffd68894b26f/docs/skill.md",
+      "line": 25,
+      "evidence": "curl -sSL https://raw.githubusercontent.com/frane/grpvn/main/install.sh | sh",
+      "file_sha256": "e6eb7de842fdbfcfe3e353ade692eaa83cca50867c896fc296f09f68ac5fe51d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "grpvn-a4593827d2300de6bc2a88d1ca35ffd68894b26f/GEMINI.md",
+      "line": 1,
+      "evidence": "p=0.99 # grpvn technical instructions",
+      "file_sha256": "fa80b9e1ec65618b80b4063732b1f2028d1915977cc27f7c2fd8269f306547c4"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "a2a-protocol.org, archive.ubuntu.com, attacker.invalid, azure.archive.ubuntu.com, chat.acme.test, chat.example, chat.example.test, claude.ai, client.example, example.com, example.test, foreign.invalid, grpvn.acme.test, linear.app, opencollective.com, other.example.test, react.dev, schemas.microsoft.com, support.apple.com, tidelift.com, www.agentmail.to, www.apple.com, www.w3.org, zed.dev",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "a2a-protocol.org",
+    "antigravity.google",
+    "api.chatgpt.com",
+    "api.github.com",
+    "api.openai.com",
+    "archive.ubuntu.com",
+    "attacker.invalid",
+    "azure.archive.ubuntu.com",
+    "chat.acme.test",
+    "chat.example",
+    "chat.example.com",
+    "chat.example.test",
+    "chatgpt.com",
+    "claude.ai",
+    "client.example",
+    "code.claude.com",
+    "community.example.com",
+    "developers.openai.com",
+    "docs.x.ai",
+    "example.com",
+    "example.test",
+    "foreign.invalid",
+    "github.com",
+    "grpvn.acme.test",
+    "grpvn.offbyte.com",
+    "img.shields.io",
+    "learn.chatgpt.com",
+    "linear.app",
+    "opencode.ai",
+    "opencollective.com",
+    "other.example.test",
+    "raw.githubusercontent.com",
+    "react.dev",
+    "registry.npmjs.org",
+    "schemas.microsoft.com",
+    "support.apple.com",
+    "support.claude.com",
+    "test.example",
+    "tidelift.com",
+    "www.agentmail.to",
+    "www.apache.org",
+    "www.apple.com",
+    "www.w3.org",
+    "zed.dev"
+  ],
+  "install_script": false,
+  "score": "high"
+}

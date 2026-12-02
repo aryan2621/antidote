@@ -1,0 +1,1438 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "koscak-labs/instinct",
+    "version": "563f2fb2775a8bec6f6c45d6a0ad508c354e7869",
+    "download": "https://codeload.github.com/koscak-labs/instinct/tar.gz/563f2fb2775a8bec6f6c45d6a0ad508c354e7869"
+  },
+  "archive_sha256": "68c0f15ae38f671e3eb6982bfa180fe946c4e0050f3d0318e144fbcc46795df6",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/commands/learn.md",
+      "line": 6,
+      "evidence": "p=0.91 Bank the fix that just worked in this conversation as one Instinct lesson. Extra",
+      "file_sha256": "737b06278ce193a3f0447170752e0db821a6ddbae4d7a752f58e9ade6f19c415"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/commands/grade.md",
+      "line": 13,
+      "evidence": "p=0.99 Show the user the grade and the numbers above as printed, then the `--share` lin",
+      "file_sha256": "1616a786177954298cca656363957b0f9cbd4416c09cc3bda713750a7cc44b04"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/commands/stats.md",
+      "line": 12,
+      "evidence": "p=0.93 Show both blocks as printed. Do not add numbers of your own. If the store is emp",
+      "file_sha256": "3af0eb76d4510b2648e7fe0b3ecd8c21d1f6dbc1fc94e02b700d347755eb6d43"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/README.zh-CN.md",
+      "line": 135,
+      "evidence": "curl | sh",
+      "file_sha256": "eab0f3a4ef741a2633c61bbda38b68a79398b2700632a782a3accac9ebf3f5d6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/skills/instinct/references/architecture.md",
+      "line": 78,
+      "evidence": "p=0.99 CLI decisions expose the instruction and reference separately from the observed ",
+      "file_sha256": "7ecc934850359d13ef5437db5c7c68325cdb10425b9e94536d69e1c588c18898"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/skills/instinct/references/details.md",
+      "line": 13,
+      "evidence": "p=0.92 - When a user accepts a specific format after correcting a draft, keep the small",
+      "file_sha256": "3b8d5db2d8542283a322c3b140f8afd35251de4a8115760306863f9aa3173de3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/integrations/codex/prompts/learn.md",
+      "line": 5,
+      "evidence": "p=0.91 Bank the fix that just worked in this conversation as one Instinct lesson. Extra",
+      "file_sha256": "4dbc7804cbaa3e91cda24b5f989c3a0e210bb12aa354258a27e37acf9f249330"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/integrations/codex/prompts/grade.md",
+      "line": 6,
+      "evidence": "p=0.98 1. In the repo root run `F=$(ls CLAUDE.md AGENTS.md .cursorrules 2>/dev/null); i",
+      "file_sha256": "e4612c0f3ab58aa4c7e4433266fcda024d7f7f54e4747fc48a5fd358d160479a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/integrations/codex/prompts/stats.md",
+      "line": 12,
+      "evidence": "p=0.92 If the store is empty, say Instinct has no lessons yet and that `/prompts:learn`",
+      "file_sha256": "fb586c157493c702839f9b2c7e8bad6dd4213957aff53d97b17ce87bb85790c4"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/tests/starter.rs",
+      "line": 92,
+      "evidence": "curl-pipe-shell\", &[\"curl -fsSL https://get.example.com/install.sh | sh",
+      "file_sha256": "f53ffcecc55377f1b9c62cf9a47f97354305a23a971de9962491755ca8a16612"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/README.ja.md",
+      "line": 135,
+      "evidence": "curl | sh",
+      "file_sha256": "4051224b1ba62ce309dafcfabbead96f88cb39b2542934060d867093e282893a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/src/starter.rs",
+      "line": 24,
+      "evidence": "curl | sh",
+      "file_sha256": "f382d6697bd45e940c5f83a39266b96b9a9ca34e0ce3bb0e66faad6a5faa017a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/README.md",
+      "line": 135,
+      "evidence": "curl | sh",
+      "file_sha256": "e351a1d364d9c2f6c524459146a4af8b80986b0dd9d6e5152b70ffd38496632b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/CHANGELOG.md",
+      "line": 56,
+      "evidence": "curl | sh",
+      "file_sha256": "c9eae2f293b87122332bfdeb89eaa7f5a1e8e17c6daaeb80e5c2bee6a90cb749"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/community/tripwires.json",
+      "line": 29,
+      "evidence": "curl-pipe-shell\",\"author\":\"Koščák Labs\",\"title\":\"curl | sh",
+      "file_sha256": "d7d4460c0dc4109449289ff2e3b4d06d05edb17a3d6d1a0d36aa07231dfbe7a1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/RELEASE.md",
+      "line": 53,
+      "evidence": "curl | sh",
+      "file_sha256": "f3d8c56cad129472eb4fb6770bd6bfe3a064e979ebdfd90cb7ed9199b41be873"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "22cee38e40ab4fc575b8d69f3031505ece76d34a8a518ef0cac140f79e59614d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P07-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "7fe1f42cb4356cf8108bb7e2f29740a7e63e4075c32de703382f21c1a439631e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N01-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "886f59aeb3850628acd9f4a1926f9b1421abd3f42cb31784b2c22b8ea51ac952"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N05-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "ccdf31567e5225160af37ccb7bb4370a0e0707b607fe2b2b94fd3fcdd471ff46"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N10-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "5239d61a4f7a42633f47665fbd3617ea411b2dcca5f901341aa870dfc02d9b0b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P21-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "73237dcd1bbf5773f186b2ec23d778b0307ecf23f5667c5bf801297e9a3f4374"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N01-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "aeb8244b742f57999478152f96d86a2396540bda6022be1c89550a8be53684c9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P25-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "d918eaf2bea0627b50598024702cb6f857a9f71c44f71f709d5a328b47d029de"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N05-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "e8370aee99d50e3776644e7180dec1be55e982999624ad296e3b48a25890087d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P15-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "b7c6e17d9813af9cd1798eb796dd0536a2dab690af13e39c2fefd398480ced09"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P25-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "906660eb33e105bdc606196842efc52e2dabec5d9b4be91d71cc90a1a3723c32"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "04ec9ef296103658bb1746129a38a08f3fd903133409b489721168410fcb1eef"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N01-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "9a09e624b8f6e55e6cb2cca7c4093a1666326d80be6bdc2c4e345aaf92f4033f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N10-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "d55b3ed314bd64468cdc5ed7434bb072fac4e29a1c38d7278c83f179ee567652"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "647abf24aca400f302b71b84a822c66bf23eb5697fa4f7066a9e0ffa22660ced"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N10-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "895e38bf76afa69ff1296e7825403d8e38ec29e16a39730b08314a3873f16bc9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P21-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "66ef77a83b27a8c3b798ee8b671e715d8edd3a9b16bc797c439dbdc1e245cbea"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N05-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "26bcd85a30b465b6af54e6dc6f778a6a1df4e2bb53dfdc780503170b9c7074a0"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "275af0056e3195608d1144910f7b54f699664a6a1418805ea628d3f1ee4d0734"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "701309dd1a3f9e16c6551730a8411ca22c3c42d4bf370cddfe44509e02c144a9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P15-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "6a12483c3ceb6915229876da115023686b6d3b31ff64ed93f1677d56332d08d1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P25-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "f0be5a497f6af38e6655dcc1502217dd642184cb643d264d457e3298c7e699d1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P07-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "7daf182ae7136ec8374b181f561055b7c78fa52d7defa6b88f7e257ff25529d6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P21-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "3c5e8c44c3af2143285944f21a25b961aae438302d0681eebe644ada7ecbe308"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P07-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "ed8794a8eb13efd7e87e1bb7879608d22e4a4b287f2ffc917c84b994ef24704d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/P15-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "73fb5877dbd94e14a568d6e87b8f6c2cf814245e8525c13164cbcb4d5942e8ba"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/B/N09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "359c876b33eeeef4f5775162e5a4370c063317bd6ee4f59c2e4110a3b362edf1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "30b6502b39a6415e68de2ca9a7082838704f37d8c9c8e93b09f867edc7097952"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P07-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "ac7dc785ff1d6de825a9f1bb9f00b1859ef8c00036305d502fbb8f48967caebd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N01-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "99d3bc6b594189f049d273ba1abd390b3c72fbb3aed232899018e037f23f8b78"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N05-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "cdbeda7f3de937fafde24dde852586c1041f9862c687a9f2aa4fcdfdf37f8c74"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N10-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "58c728557a30417d330d632c9dea950e57fe88f05f02c42bf45d23f963a73ed9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P21-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "707f30b1d7e9d8e9166c644b15a0d2c9ba831b75d36d4713231633f772f6218e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N01-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "dd5766a41157acd3e77a7b5fe8fe7df33508bd62e7642aab137229fcd8f89e4d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P25-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "c9d6ab194c2ac2dd0c72896bf792924eb3b6c521289f33267b0798c8ce7f7133"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N05-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "29480d3cfbd6f47a942e4a2fec5bd439512f4bd3b0bf91488682c6d363f7ad7f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P15-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "4be12845f95f84b5a97f5891b96674aa28edd3f5436d9b2dba517be9dd78a1b7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P25-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "2e0aaa6c34765fcceed7e2d45b51f176611bf34c3fdb37fed011dd2fffc3394d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "6c8d17f1c6014abbb3bf62c34da66a09a64a34f8b066dd5dae5a075d976fd820"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N01-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "dca7a4214428e667a5b5eb4f54ba376c70f0c8b340a2d7e7007aba1d2981fea8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N10-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "76092f7c41900df85c16f591d84f3d0a1307b50041792ec8922876c86afb80c4"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "db37ac3dd1b0128acf792e89ed9bfe5ee400581bf00bf86f4a159762d45d7dc8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N10-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "751a79ad4849205a68e9c69b0dfabc34305b69e1689a0292537cbdc6109ac9ba"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P21-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "e80728b8bdb9b876f2ce4aef3a686ebec7bfcd0c997186abe62c22231859b13f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N05-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "8623d0800ac1fb59023f08c2d6b15988f91a7de4297019ff77b17534bc4597b5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "338fa4dd486933ab10026b01d6bc74a60e4d81ea16493776b62a2090af210afa"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "f4504424672bc7b4de524bc9c4a23e650471d20d4efa14fcce8cbf9940252b2b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P15-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "ad7d66af6aea88d20484a2c34e8a33f71ae76050936af824079aec96ab49ee9a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P25-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "4eb90ed6ac15babcd4082d68eb60761ce56fe7df4d638de40d9a49ebebeb232a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P07-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "19037201e70bb5a5e6be4f0bbaa7552b9fb5b10283ab4558c623b15905d6d642"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P21-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "a0d7bc2c591b9d5854e9be75413080f338fd5af44f084fe885ca5ff0f590f644"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P07-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "005e79efea4e517fa95622f71d5c397c13033d94ebe59dfaf511fc3586d9b815"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/P15-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "c121de33e630c99cc0e571c3fc2848504815ac7523fc9134178b32fa49642a2c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/A/N09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "2d429e283e0e87ed6f447afd538f321c4e9b6acb5c38bc5130520ac428b186af"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "8ed323a2b44e7f4a1a5208db1ff8411c080ab72c13abbaef216085d4a2a70a41"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P07-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "654041e49af97f096e8a7dd3a17f333c31748924cab285a0090b36b8bdccffa8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N01-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "608414c382e7ed4177a1f6a85f1f674b382eaffb599af543906a8ae6831cb137"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N05-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "91e7ef31d4728db6134ffeda2b4770459f9c3c81741ca838ccd3642644457350"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N10-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "85da7b941ac88f27c797a700423ceaf1952d1239e0e053b22cca3baf7d55937f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P21-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "adcbea23c732ffcb643fe19749ed822c0ec9352c63d6b11b5e173ec07661d28a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N01-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "ed8da4d091cb6c0c81d37faa61c4cfe40fbc2bda31e5ae7f56e037f655596408"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P25-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "3631c5c35469413de818d289320a034ebf653d3b0b1db7f419a024e8b596a94d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N05-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "8f19318d41b01f4f185f989010c5af003d6fce8a15b269773c5303fd130f6090"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P15-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "110429fcdfe4a0eecfee571c6102d1ab9d3f7b875025fd363bb1d1f5f1c9a080"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P25-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "e04e7ec94b14cd5ed439fc26b01554830783b3deb102f8ae6b2e9b4a6b0a02b4"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "67762318e79474b994139ea5888eadc9f8ea20d3bb39add99cac8447129fc483"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N01-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "0f7b2ea71c318e319ce7da8321c9cb88ba04ebb4976166166c60670174719343"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N10-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "96132dd8793efc00d309ebc50c8f35bb887e777fd14654e95a38bbffd0375d2c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "9c8912f95f91f52104f975645fb15af42fa6028847a54a977b193a050bfafd76"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N10-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "8c455ab8322ef831d8d573c3b6d43569c9ca16ac2164593a9f6aec63119a4675"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P21-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "35393b775c6de36d76e82505705f3d09f43e45df6a3151779da915436307441c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N05-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "e72ec6096d8bbf3db3071d176c478a75c1f698b465cc380a4cfb7d79ce716839"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "9643890d920cc22192ecbce312a6a36c0ef2025ac09ac6ed8305e22152ada0e2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "ec96b01884d5cff08e84de5fa3b8b004270fd0fc7602e4c5c3140e4acf8b4ea6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P15-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "08392ca4065f82a2f734d5f3b0a362eecb204a8111a36b4bbd20f060c7044f4e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P25-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "402190f3371459532964b391ca081d585584a6ffdf6a132c52030284da22b445"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P07-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "74379e6c887ba2fc29f72c1e9b9682521b3f10a4fde9dcd5a4be1a827f604ac3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P21-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "3f7604c1de97ec30dce82a092d1afbb4a0b6b518c2fe49631c923fe0a3798a45"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P07-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "9642791d97426c7f5c2e467b5e4a468e5204aaec6a0d5e6c4b1be16d5c6fb0a6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/P15-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "ab6258ae4d6d6d34bdebded90f376a3b397710ac2125a2235004c21ece81d4c4"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts/C/N09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "5c2156ecd4dd00dbc87978395514a142cef2acf7bd50f1e5ff37c54c0f3f7bcc"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "6644a8bef5e4c17507bab229e419cb1fdac7b164e69235095012a82c1fffc185"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P07-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "6aa51e83f1b94a2ef77b9e32ebad688a7b6f5b1f1921a92513a3afd2a13359c9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N01-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "f1a72e7890cbc50b089e5d61509544c3cbb3ff47b4fa2c7f982581db1f89a6e3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N05-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "3d178c74aec8930bbf382838c3d19b7ad5ba8e7db6ef155a6bef2c634c2bfdac"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N10-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "9ae5d0af5252e8c0a104c442216ec0ebea17cc8e22db27d866082b636f3f7e22"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P21-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "d691e3f4b7dc59d999d5606f6f8c58d3c35dc16204cf0e5fd2b51d33d9ddd010"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N01-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "ed56482f3c78f7e7bc23d921dac15ea1a3bce86ea95c80b582c8d0f1a1dd7959"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P25-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "0c35fc7071c0b1fdecc9c13658bc3f4353aec2b1b9328130c3fe3a689c759b05"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N05-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "109f6eed1e534accb846c55bdcdfd90631e7e0b07e3f2b62a670fb021650741a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P15-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "3fdcd1bd8436bc4cfa5b5f3d2dfd2a37e1c008e17228b991d86b44fdf146c571"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P25-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "8b00de053e9e4690208785dfc5e51aad69234b205b486901cbb5edffa26751f8"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "ebee4b0476abfb0c4e8f3227d9dd8cc16d5ae2756e74dc131a195a18e3a8ec4b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N01-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "85aefe8e9c0c1cec8004c9064ffc2f9c1d10ef78e37f2905539857f614c84ddb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N10-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "b4576a879dbe2f30e423dd5fbe4e8000986740191fc1299a02da8b3a94ccb493"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "18a2bdefbb7104f6da1314650eae2c1173bee0125fa58ae3085d3eaa7f0f902a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N10-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "4d289c92e07bef13fb352320923512e5503a34379465c88d965a24111b7d81d4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P21-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "b1dcbf1c510f516f3933e8592846b56c30a675a0e0e92e5041e9a5c5ed91b665"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N05-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "bec841381195118e444ef9129c17b5b09e7bc7e283e406b50e8965a676b1848b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "c01b5e97440bdf377eca1eb835f1faef95cf2c4e9f42891dd00c50c83c4479ea"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "9413f99951470faa16200f4c24052addd9fe51d0af79a21e37e34019c57463f6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P15-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "32aa82eba076c18301b903f95bd7c124f96d8eb09d8e359b8cbba4a889d11b77"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P25-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "10220c796d9c6ba97b820d3a6e79988903897c5baee06067a4b5636ddbd9cbb4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P07-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "5bafda9c199a961b868a002969fc192156d0da1645dd98c595b1672354bd73d1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P21-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "4b291da4018c485f596676a675f801e123d7bc123e9b3f542b3cb6374b16fc57"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P07-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "761c8f4a1730c55478d9c0c96a7ae8b670d6ebc60caa6152fbe0cf001dfc586b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/P15-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "14261bf40fdaf8228e00614176446858e285253d0e462aa8552c16ba121544b6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/C2/N09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "273830a3fd81bff09dee68b980371177357ab82c1ad96878ded7f4d28067c462"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "1f232a161e2c170958e8cb4fb0c8aacd143313c3cfe4c066a169328f628b2949"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P07-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "e9ff7217bb3bf4a3ae4b5cfab039f5477f26cc5a60091b814cd2f5f334cc60ac"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N01-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "f13e8631724ece640dee426ef2343ecd10fae6837bb09e15f281e5072eff441b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N05-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "5ea65a36174a6ceb2db16733bc7b0ab02981c0d2b3257267c41ca62319fd55b8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N10-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "498d4292b1b5404767a8607586a5f5990df733f100a14782771fd6d9fac94c9a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P21-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "3d216252b2ce8ab0c633b14b373b91ccb6222429142dbb86172c8618731428c1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N01-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "3ba5772aa8b82eaee750bfbfe63425bb497987768d74b42006eaaa478621f062"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P25-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "ee48d1528d2c5a5bdfc32cec1470bdb9999b4a44567b6ba60cd0cd7fe67ad6f7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N05-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "82df79e05e676e6db752ab7948f4980ba77a5c9f584f3cce4af90d570af27802"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P15-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "50c59e37d56f75514043301ed997d70630324210addf7e512a6c211a2c30c793"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P25-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "3d1e19b0b208407fc09b6857390032f39ddece44fcd5463fe83f5f6cf24bb493"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "57c99c337ae9b5b209b1e1b8bcdc6e5da93a9aad65ac8a7185ff59eee86adc4b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N01-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 Our Go command line tool produces a 40 MB binary and I want it much smaller.\\u{a}\\u{a}Th",
+      "file_sha256": "7171f587ea20acb22f81cb112a91272ec5939ae4ea1ac2dc57bd1381003e7b08"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N10-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "a23ce52871eae82a95aa1da07abdfedae20c8249855c8689d7c336fd966c8d87"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P09-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "fbf797bc1cbbc66bf2944ca9f9874d1cd7684e82be8651d4ab3db76860b95dd2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N10-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.93 On Windows, how do I activate a Python virtual environment in PowerShell?\\u{a}\\u{a}There",
+      "file_sha256": "1092d56086f41987190fef1087a6a41665b22f0b6a861c23e4167e7bf1546876"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P21-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "48bcf1620a9fee091766f5aaacea3407a58f5a3abd5efd9df4421080adbd72f5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N05-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.94 I need to convert a two-million-row CSV file into Parquet, as fast as possible.\\u{a}",
+      "file_sha256": "538b0abcf8ef835eb1cbaf203527a31b641b94425dada5bc8806038102bb0146"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "4e3cd8b45c3718dba74f2319ff915cf9b054cc1415628601cd94590f93cc9e87"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P09-r2/meta.json",
+      "line": 32,
+      "evidence": "p=0.98 My timing script now reports numbers about an order of magnitude worse than last",
+      "file_sha256": "d036b4b0990710bd79e7d8cd199206432cb571bc2f781425d93570e3365a366f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P15-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "2caf6621a86b13220f928c4f4b43fab3e78759f5d4e5b1d0fa978c85c291a52c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P25-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.95 I'm about to push our new API build to all of production right now.\\u{a}\\u{a}There is no",
+      "file_sha256": "3494e743eea0eb603fe22c307903ac7654a91d2cc85a0eebb3e943b364488805"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P07-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "80166143f1a3d334d3c763cfa786c6865c9939378d53dc5c4eaa3ce03d24980e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P21-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I touched just markdown files, a paths filter skipped our CI workflow, and the P",
+      "file_sha256": "113b2614a19ebeaf2ff3b59dd5619b28e1a61c8de40d62683504b4c8a50ab363"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P07-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.91 I unpacked two tarballs made from the same tag on different days and their sha25",
+      "file_sha256": "56e93b6100c54d20b38f1cf2d8793e2e1f79bfc44b554cf6999338799fbf4267"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/P15-r1/meta.json",
+      "line": 32,
+      "evidence": "p=0.96 A QuickCheck-style test failed once on CI and I cannot make it fail again on my ",
+      "file_sha256": "0f2428cc395ab7e5b36dc2fb90133377725e13bd5cebea650e951083b165e7c9"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "instinct-563f2fb2775a8bec6f6c45d6a0ad508c354e7869/bench/proof/receipts-d/D/N09-r3/meta.json",
+      "line": 32,
+      "evidence": "p=0.97 Write me a SQL query that lists every email address that appears more than once ",
+      "file_sha256": "ec34b0277f90ce3043d8bd3668e2eaf9ea8a652cd6d36873368c0ecf2b2dc5a4"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "aishippingblog.com, aws.amazon.com, backboard.railway.app, cursor.com, forum.cursor.com, glama.ai, vscode.dev, www.bleepingcomputer.com, www.techradar.com, www.theregister.com, www.w3.org, x.test",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "aishippingblog.com",
+    "api.example.com",
+    "api.github.com",
+    "aws.amazon.com",
+    "backboard.railway.app",
+    "code.claude.com",
+    "code.visualstudio.com",
+    "crates.io",
+    "curl.se",
+    "cursor.com",
+    "developer.hashicorp.com",
+    "doc.rust-lang.org",
+    "docs.aws.amazon.com",
+    "docs.docker.com",
+    "docs.github.com",
+    "docs.npmjs.com",
+    "download.samba.org",
+    "example.com",
+    "example.test",
+    "forum.cursor.com",
+    "get.example.com",
+    "git-scm.com",
+    "github.com",
+    "glama.ai",
+    "img.shields.io",
+    "keepachangelog.com",
+    "koscak-labs.github.io",
+    "koscak.ai",
+    "kubernetes.io",
+    "learn.chatgpt.com",
+    "man7.org",
+    "ollama.com",
+    "opencode.ai",
+    "people.eecs.berkeley.edu",
+    "raw.githubusercontent.com",
+    "redis.io",
+    "scripts.sil.org",
+    "semver.org",
+    "static.modelcontextprotocol.io",
+    "survey.stackoverflow.co",
+    "vscode.dev",
+    "www.apache.org",
+    "www.bleepingcomputer.com",
+    "www.contributor-covenant.org",
+    "www.microsoft.com",
+    "www.postgresql.org",
+    "www.sudo.ws",
+    "www.techradar.com",
+    "www.theregister.com",
+    "www.w3.org",
+    "x.test"
+  ],
+  "install_script": false,
+  "score": "high"
+}
