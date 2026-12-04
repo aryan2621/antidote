@@ -1,0 +1,70 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "Jayfraggs/obsidian-mcp",
+    "version": "00a9f419079dda7f7a75c757689d8e32d5f88bf3",
+    "download": "https://codeload.github.com/Jayfraggs/obsidian-mcp/tar.gz/00a9f419079dda7f7a75c757689d8e32d5f88bf3"
+  },
+  "archive_sha256": "78006da2711ac5b673fb7372a54d73856b67dd507d5f0e52e4e3f3208797eb24",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "obsidian-mcp-00a9f419079dda7f7a75c757689d8e32d5f88bf3/install.sh",
+      "line": 26,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "98228fe996f40b3b8ffa728ebfe9b9362c6732784b6ca80ca71bf5cfb56f8654"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "obsidian-mcp-00a9f419079dda7f7a75c757689d8e32d5f88bf3/install.sh",
+      "line": 26,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "98228fe996f40b3b8ffa728ebfe9b9362c6732784b6ca80ca71bf5cfb56f8654"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "obsidian-mcp-00a9f419079dda7f7a75c757689d8e32d5f88bf3/DOCS/setup-wizard.md",
+      "line": 143,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "b32392d10d65718eb2979b1cd3f8648d4b4d3b846530b313e95394cc1142f922"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "obsidian-mcp-00a9f419079dda7f7a75c757689d8e32d5f88bf3/setup_wizard.py",
+      "line": 355,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "acaa57ae8176dd82472fb015f79b65b83987bbad465f0e25aedf57f708ef4029"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "astral.sh",
+    "cdn.jsdelivr.net",
+    "docs.astral.sh",
+    "files.pythonhosted.org",
+    "github.com",
+    "i.ytimg.com",
+    "ko-fi.com",
+    "modelcontextprotocol.io",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "test.pypi.org",
+    "www.eclipse.org",
+    "www.visual-thinking-workshop.com",
+    "www.youtube.com",
+    "youtu.be",
+    "zsviczian.github.io"
+  ],
+  "install_script": false,
+  "score": "high"
+}
