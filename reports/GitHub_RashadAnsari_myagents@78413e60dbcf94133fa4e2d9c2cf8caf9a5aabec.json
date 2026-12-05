@@ -1,0 +1,84 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "RashadAnsari/myagents",
+    "version": "78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec",
+    "download": "https://codeload.github.com/RashadAnsari/myagents/tar.gz/78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec"
+  },
+  "archive_sha256": "25de2d0a9dff320ae33697fa37a6bf264a517da340ac2bc2dc95d301eed79d38",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "myagents-78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec/plugins/albino/skills/audit/SKILL.md",
+      "line": 63,
+      "evidence": "p=0.92 Reviewers start with fresh context and cannot see this conversation, so everythi",
+      "file_sha256": "c0870cc198f9b2748124f06963009a95f380cdec9d5a930775e999ab1d981144"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "myagents-78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec/plugins/albino/skills/commit/SKILL.md",
+      "line": 10,
+      "evidence": "p=0.91 The `!` prefix on each line below runs the shell command inline and injects its ",
+      "file_sha256": "60d8e20f10ef26c09cf4bc4b6b8f9a5b80180b773b61ca35d406b0d913b32709"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "myagents-78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec/plugins/albino/skills/pr-review/SKILL.md",
+      "line": 266,
+      "evidence": "p=0.98 If the user types in Other, interpret it as a natural language instruction again",
+      "file_sha256": "641482cb0ebf76207a3d6847fb579ce77637185541fb1bc2b1e5196922266e7f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "myagents-78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec/plugins/albino/skills/commit-pr/SKILL.md",
+      "line": 10,
+      "evidence": "p=0.91 The `!` prefix on each line below runs the shell command inline and injects its ",
+      "file_sha256": "98379f5030d35acb543c3b5343fb68bcad742c39f59b4850159810665dfcb7a8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "myagents-78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec/README.md",
+      "line": 23,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/instal",
+      "file_sha256": "b00a5e15149cb44e6a9033339fcddf8290b59188d63cefb149d1fa89d0126771"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "myagents-78413e60dbcf94133fa4e2d9c2cf8caf9a5aabec/docs/architecture.json",
+      "line": 16,
+      "evidence": "curl | bash",
+      "file_sha256": "d3c2bf2be09a3527d7599864faca96e6cdd63312cb5e78b90ed63e48669b15cc"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "brew.sh",
+    "crates.io",
+    "en.wikipedia.org",
+    "forum.cursor.com",
+    "github.com",
+    "hyperframes.heygen.com",
+    "img.shields.io",
+    "pkg.go.dev",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "skills.sh"
+  ],
+  "install_script": false,
+  "score": "high"
+}

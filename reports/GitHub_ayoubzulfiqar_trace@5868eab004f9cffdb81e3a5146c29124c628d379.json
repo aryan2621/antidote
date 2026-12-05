@@ -1,0 +1,74 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "ayoubzulfiqar/trace",
+    "version": "5868eab004f9cffdb81e3a5146c29124c628d379",
+    "download": "https://codeload.github.com/ayoubzulfiqar/trace/tar.gz/5868eab004f9cffdb81e3a5146c29124c628d379"
+  },
+  "archive_sha256": "b2ab2f55ee2ab7e85effb9c962c1cdb72ef2909b6a5eef5cc48166686dd1f631",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "trace-5868eab004f9cffdb81e3a5146c29124c628d379/packaging/build-package.sh",
+      "line": 56,
+      "evidence": "curl -fsSL https://sh.rustup.rs | sh",
+      "file_sha256": "9b4c2558da99c4c2a3ca5a562a7d407b8e37503f876177dbc0a9592ce47e2b12"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "trace-5868eab004f9cffdb81e3a5146c29124c628d379/packaging/build-package.sh",
+      "line": 56,
+      "evidence": "curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --no-modify-path",
+      "file_sha256": "9b4c2558da99c4c2a3ca5a562a7d407b8e37503f876177dbc0a9592ce47e2b12"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "trace-5868eab004f9cffdb81e3a5146c29124c628d379/install.sh",
+      "line": 5,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/ayoubzulfiqar/trace/main/install.sh",
+      "file_sha256": "f9270b3053258b3ee8845a836c20badfca84e01636f3e43454299a02f000abac"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "trace-5868eab004f9cffdb81e3a5146c29124c628d379/README.md",
+      "line": 35,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/ayoubzulfiqar/trace/main/install.sh",
+      "file_sha256": "f60a72d09a132df8dae84d1ad60ac6bea6a82c66957b952e278f45a7de73b507"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "trace-5868eab004f9cffdb81e3a5146c29124c628d379/docs/USAGE.md",
+      "line": 39,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/ayoubzulfiqar/trace/main/install.sh",
+      "file_sha256": "c39a349c08b4661cd2b2e6db224070ad960a4241c52c1bb9f7adc1aa0ba49c4e"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "adr.github.io",
+    "api.github.com",
+    "github.com",
+    "keepachangelog.com",
+    "pre-commit.com",
+    "raw.githubusercontent.com",
+    "semver.org",
+    "sh.rustup.rs",
+    "tree-sitter.github.io",
+    "www.apple.com",
+    "www.contributor-covenant.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

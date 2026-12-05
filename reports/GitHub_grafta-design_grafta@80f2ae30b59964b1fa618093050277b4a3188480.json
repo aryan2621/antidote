@@ -1,0 +1,62 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "grafta-design/grafta",
+    "version": "80f2ae30b59964b1fa618093050277b4a3188480",
+    "download": "https://codeload.github.com/grafta-design/grafta/tar.gz/80f2ae30b59964b1fa618093050277b4a3188480"
+  },
+  "archive_sha256": "b9b6eaf6072092492eb6be5516edc5ac0ecd16cf0c50cd4cc1d23350e3f46a3f",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "grafta-80f2ae30b59964b1fa618093050277b4a3188480/install.sh",
+      "line": 4,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/n0ss4/grafta/main/install.sh | sh",
+      "file_sha256": "70d91aafcbf5f0c877de08887f89cfb650c721fcb308d39dafcc3be490289262"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "grafta-80f2ae30b59964b1fa618093050277b4a3188480/docs/INSTALL.md",
+      "line": 16,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/n0ss4/grafta/main/install.sh \\| sh",
+      "file_sha256": "74c07951c5eb48f5c0cb5b81c842fcbd3b179585ff8476612e685157f13341d8"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "grafta-80f2ae30b59964b1fa618093050277b4a3188480/docs/TROUBLESHOOTING.md",
+      "line": 42,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "4c82ff9c695f0034bd17ebc7d10efa37ff3c7445859a8dffd9f7872c93bc6122"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "agent-plugins.org",
+    "crates.io",
+    "developers.figma.com",
+    "example.com",
+    "fonts.google.com",
+    "github.com",
+    "grafta.design",
+    "keepachangelog.com",
+    "nodejs.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "semver.org",
+    "static.modelcontextprotocol.io",
+    "ui.shadcn.com",
+    "www.conventionalcommits.org",
+    "www.designtokens.org",
+    "www.npmjs.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

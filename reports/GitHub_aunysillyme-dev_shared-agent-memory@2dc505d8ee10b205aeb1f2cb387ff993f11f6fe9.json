@@ -1,0 +1,60 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "aunysillyme-dev/shared-agent-memory",
+    "version": "2dc505d8ee10b205aeb1f2cb387ff993f11f6fe9",
+    "download": "https://codeload.github.com/aunysillyme-dev/shared-agent-memory/tar.gz/2dc505d8ee10b205aeb1f2cb387ff993f11f6fe9"
+  },
+  "archive_sha256": "1fe5a2d86b1503db9a3f269e924e72259ece1482e9bf88a6c6b1d9349fa77492",
+  "findings": [
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "shared-agent-memory-2dc505d8ee10b205aeb1f2cb387ff993f11f6fe9/test/search.test.mjs",
+      "line": 10,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "e9ee9373faf4ed71e8d91a589ac29e487a27c14806a3b2eda2f6f489d88b750c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "shared-agent-memory-2dc505d8ee10b205aeb1f2cb387ff993f11f6fe9/AGENTS.md",
+      "line": 1,
+      "evidence": "p=0.99 # Repository instructions",
+      "file_sha256": "e921e4b6b4006ea7ee56f172b575acebd0ce6ecfefc27016f5f03a4a32dce6bd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "shared-agent-memory-2dc505d8ee10b205aeb1f2cb387ff993f11f6fe9/src/ops/setup.js",
+      "line": 42,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "20291ee441fe4eca410fc14bbc12c04dd65b5de38f8f17e47b21c30bd709bb0e"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "code.claude.com",
+    "departuremono.com",
+    "geminicli.com",
+    "github.com",
+    "help.openai.com",
+    "huggingface.co",
+    "img.shields.io",
+    "json-schema.org",
+    "keepachangelog.com",
+    "learn.chatgpt.com",
+    "ollama.com",
+    "registry.npmjs.org",
+    "www.apple.com",
+    "www.npmjs.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

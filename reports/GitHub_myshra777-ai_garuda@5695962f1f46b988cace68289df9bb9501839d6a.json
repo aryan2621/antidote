@@ -1,0 +1,163 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "myshra777-ai/garuda",
+    "version": "5695962f1f46b988cace68289df9bb9501839d6a",
+    "download": "https://codeload.github.com/myshra777-ai/garuda/tar.gz/5695962f1f46b988cace68289df9bb9501839d6a"
+  },
+  "archive_sha256": "c3538404002d2e39948d2e35577cffaac2f23c135376ae814d0d7e70b283cb14",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/INSTALL.md",
+      "line": 24,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "131df56070483cf7dd33bc3135d96b00a78cebbeed4624ba8721a993c4bcb35c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/INSTALL.md",
+      "line": 113,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "131df56070483cf7dd33bc3135d96b00a78cebbeed4624ba8721a993c4bcb35c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/PLAYBOOK.md",
+      "line": 71,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "30dd6bd15a2ab50fa445e2703b5bd8f93b9aa6ad641a469f026b64aef66288e9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/install.sh",
+      "line": 13,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "7fb16f68675c7c5b82edb114b60a63774fdc9d5f84dc0f8de9aca34ca1e7437d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/README.md",
+      "line": 88,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "dc96ab918d9aeeec0f9ed7fab547a26966bc415cca79253646a97e177ef40d8c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/docs/INSTALL_WITH_AI.md",
+      "line": 57,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "dabb14d4170adcd474327f6e6ab2d7cf25c6104c30d100a412ededd359862844"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/docs/history/RELEASE_NOTES_v1.9.9.md",
+      "line": 39,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "27cc7254733ecb05b932290697ae1b17f256fa7d5a574d95177792be0bca3233"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/docs/WALKTHROUGH.md",
+      "line": 13,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/myshra777-ai/garuda/main/install.sh",
+      "file_sha256": "603350bbde18c7ec6a4e6723064b2d8263a9802a88c680fbb17c4fb2fe706fd1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/vscode-extension/out/extension.js",
+      "line": 95,
+      "evidence": "cp.exec(`${execPath} analyze . --workspace uuid-ws -s`, { cwd: vscode.workspace.",
+      "file_sha256": "4fae3e6efd9d497f4d3fd80f571d6319a006796fc2df78121b4a46579cb9c392"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "garuda-5695962f1f46b988cace68289df9bb9501839d6a/vscode-extension/src/extension.ts",
+      "line": 77,
+      "evidence": "cp.exec(`${execPath} analyze . --workspace uuid-ws -s`, { cwd: vscode.workspace.",
+      "file_sha256": "2540ab30a96d563ef244cd1f91f570d123ccb873b5546b1343ffb7398a7acbcb"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "dora.dev, outlook.office.com, uptimeinstitute.com, www.it-cisq.org, www.splunk.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "aka.ms",
+    "api.deepmap.com",
+    "api.deepseek.com",
+    "api.garuda.dev",
+    "api.openai.com",
+    "api.telegram.org",
+    "app.example",
+    "cdn.jsdelivr.net",
+    "claude.ai",
+    "cloud.google.com",
+    "cyberscoop.com",
+    "d3js.org",
+    "developercertificate.org",
+    "docs.garuda.dev",
+    "dora.dev",
+    "evil.example",
+    "garuda.example.com",
+    "gemini.example",
+    "generativelanguage.googleapis.com",
+    "get.enterprisedb.com",
+    "getgaruda.in",
+    "github.com",
+    "glama.ai",
+    "go.dev",
+    "h.example",
+    "hooks.slack.com",
+    "img.shields.io",
+    "opensource.org",
+    "outlook.office.com",
+    "raw.githubusercontent.com",
+    "repo1.maven.org",
+    "schema.org",
+    "schemas.microsoft.com",
+    "schemas.openxmlformats.org",
+    "simonwillison.net",
+    "slack.com",
+    "smithery.ai",
+    "stackoverflow.blog",
+    "static.modelcontextprotocol.io",
+    "uptimeinstitute.com",
+    "www.apache.org",
+    "www.it-cisq.org",
+    "www.npmjs.com",
+    "www.splunk.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
