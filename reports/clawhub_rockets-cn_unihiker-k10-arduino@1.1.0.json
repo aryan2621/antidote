@@ -1,0 +1,54 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "rockets-cn/unihiker-k10-arduino",
+    "version": "1.1.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=unihiker-k10-arduino&ownerHandle=rockets-cn&version=1.1.0"
+  },
+  "archive_sha256": "50fe7b76615cb7415bf2e822c9183a9a6bfd5ca4c83b99ac4479d7501d908f53",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "scripts/setup.sh",
+      "line": 63,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.",
+      "file_sha256": "841699471e2110d22fbe61a53206db962d8f14b4a973281ec4978eb53327b623"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/setup.sh",
+      "line": 63,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.",
+      "file_sha256": "841699471e2110d22fbe61a53206db962d8f14b4a973281ec4978eb53327b623"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/setup.sh",
+      "line": 71,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.",
+      "file_sha256": "841699471e2110d22fbe61a53206db962d8f14b4a973281ec4978eb53327b623"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "arduino.github.io",
+    "dl.espressif.com",
+    "downloadcd.dfrobot.com.cn",
+    "github.com",
+    "jihulab.com",
+    "raw.githubusercontent.com",
+    "www.dfrobot.com.cn",
+    "www.qr-code-generator.com",
+    "www.unihiker.com",
+    "www.unihiker.com.cn"
+  ],
+  "install_script": false,
+  "score": "high"
+}
