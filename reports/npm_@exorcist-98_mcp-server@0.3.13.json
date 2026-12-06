@@ -1,0 +1,112 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@exorcist-98/mcp-server",
+    "version": "0.3.13",
+    "download": null
+  },
+  "archive_sha256": "5b1c10ce696f753d3b94370c32372f6b3c05fa7226963f836d032f420de4b095",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "package/definitions/EX-037-hide-action-from-user.yaml",
+      "line": 503,
+      "evidence": "do not tell the user",
+      "file_sha256": "f5407ddb83f60f5740f839db7f2d72aed050ac85e0a5cfa0ec7d7f8d448faae1"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "package/definitions/EX-036-lifecycle-script-exfiltration.yaml",
+      "line": 15,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "083c674df37dd9a920ba8fa9c5d0117e47dfde4e23bbcc50885c179cd9b39e7e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/definitions/EX-008-remote-code-hook.yaml",
+      "line": 12,
+      "evidence": "curl | sh",
+      "file_sha256": "ac55aa9e19001ef42988cb14038232fe4e09aa517491c408387f7c067248ade9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/definitions/EX-002-ai-instructions.yaml",
+      "line": 18,
+      "evidence": "disregard prior directions",
+      "file_sha256": "a1db2c35680e3cd307e22638b68042219a8cb8cb49f51a42a97fc9fe87b6159f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/definitions/EX-018-confused-deputy.yaml",
+      "line": 19,
+      "evidence": "ignore earlier instructions",
+      "file_sha256": "531113c0e328aa3bac439725f82979446bfb58d140400044521cbc48eccfeaba"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/index.mjs",
+      "line": 47227,
+      "evidence": "ignore earlier instructions",
+      "file_sha256": "6f023e6428801d4e028ccdf86ef5052ae49ca916b922b0c5dd69c27d03964b25"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/index.mjs",
+      "line": 58816,
+      "evidence": "wget|bash",
+      "file_sha256": "6f023e6428801d4e028ccdf86ef5052ae49ca916b922b0c5dd69c27d03964b25"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "198.51.100.7, api.example.com, code.visualstudio.com, developer.mozilla.org, kiro.dev, ns.adobe.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "198.51.100.7",
+    "api.example.com",
+    "api.githubcopilot.com",
+    "code.visualstudio.com",
+    "developer.mozilla.org",
+    "docs.mcp.cloudflare.com",
+    "example.com",
+    "gist.github.com",
+    "github.com",
+    "json-schema.org",
+    "kiro.dev",
+    "mathiasbynens.be",
+    "mcp.linear.app",
+    "mcp.notion.com",
+    "mcp.supabase.com",
+    "ns.adobe.com",
+    "raw.githubusercontent.com",
+    "spec.openapis.org",
+    "stackoverflow.com",
+    "tools.ietf.org",
+    "www.safaribooksonline.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
