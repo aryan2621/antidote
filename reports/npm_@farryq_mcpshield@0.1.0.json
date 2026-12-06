@@ -1,0 +1,85 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@farryq/mcpshield",
+    "version": "0.1.0",
+    "download": null
+  },
+  "archive_sha256": "ae80cdd81c2017d53e3df1c76678d318a15c3edcc62683b9806255a97aeffa10",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/chunk-JOS3LYIA.js",
+      "line": 173,
+      "evidence": "curl | sh",
+      "file_sha256": "305dab6b9a0616dc4ddeba69b832b0915a04231307fbd7cd65e7e4b2ee01741a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/chunk-JOS3LYIA.js",
+      "line": 234,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "305dab6b9a0616dc4ddeba69b832b0915a04231307fbd7cd65e7e4b2ee01741a"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/dist/chunk-JOS3LYIA.js",
+      "line": 234,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "305dab6b9a0616dc4ddeba69b832b0915a04231307fbd7cd65e7e4b2ee01741a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/chunk-JOS3LYIA.js.map",
+      "line": 1,
+      "evidence": "curl-pipe-sh',\\n      severity: 'high',\\n      file: filePath,\\n      subject: '",
+      "file_sha256": "bd3d2f14083a4734d576d9572851da6a90a5d81a1097df935c2f79f6ff7788bc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/chunk-JOS3LYIA.js.map",
+      "line": 1,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "bd3d2f14083a4734d576d9572851da6a90a5d81a1097df935c2f79f6ff7788bc"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/dist/chunk-JOS3LYIA.js.map",
+      "line": 1,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "bd3d2f14083a4734d576d9572851da6a90a5d81a1097df935c2f79f6ff7788bc"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-PACKAGE",
+      "summary": "Package first published 0 day(s) ago",
+      "path": null,
+      "line": null,
+      "evidence": "2026-12-06T17:41:00.318Z",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "github.com",
+    "img.shields.io",
+    "mcp.untrusted-example.internal",
+    "nodejs.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

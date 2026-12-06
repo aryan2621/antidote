@@ -1,0 +1,90 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "vzakusylo/victron",
+    "version": "0445f1b12c452d5297e1dbec3bcefd41265ed8f7",
+    "download": "https://codeload.github.com/vzakusylo/victron/tar.gz/0445f1b12c452d5297e1dbec3bcefd41265ed8f7"
+  },
+  "archive_sha256": "f8527875b33724cfd0dfee7ae3b38f98dd48e8c7b9b72a19542b5a8ffe03bc38",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "victron-0445f1b12c452d5297e1dbec3bcefd41265ed8f7/tools/tuya-devices-setup.js",
+      "line": 49,
+      "evidence": "execSync('for i in $(seq 1 254); do ping -c 1 -W 1 ' + m[1] + '.$i >/dev/null 2>",
+      "file_sha256": "0fb06d1d8934055747c2a75692252c9bf213ebc312cd7ccc384acaa74056a860"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "victron-0445f1b12c452d5297e1dbec3bcefd41265ed8f7/tools/tuya-devices-setup.js",
+      "line": 99,
+      "evidence": "execSync('chown nodered:nodered ' + DIR + 'tuya-devices.json ' + DIR + 'tuya-dev",
+      "file_sha256": "0fb06d1d8934055747c2a75692252c9bf213ebc312cd7ccc384acaa74056a860"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "victron-0445f1b12c452d5297e1dbec3bcefd41265ed8f7/tools/set-mail-password.js",
+      "line": 26,
+      "evidence": "execSync('chown nodered:nodered ' + F + ' && chmod 600 ' + F)",
+      "file_sha256": "03d60ad397980680ece1d6791be7c25b776d531f50244b83dbd94dd8e618e945"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "victron-0445f1b12c452d5297e1dbec3bcefd41265ed8f7/tools/test-gx/entrypoint.sh",
+      "line": 4,
+      "evidence": "cp /tmp/test_key.pub /root/.ssh/authorized_keys",
+      "file_sha256": "ad72c6fb3d2d59e3b181e20aebfeaf68443c190bdf606ea1781781e132735a6a"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "100.x.y.z",
+    "127.0.0.1",
+    "192.168.0.146",
+    "192.168.0.165",
+    "903245-nodered.proxyrelay10.victronenergy.com",
+    "api.forecast.solar",
+    "archive.ubuntu.com",
+    "azure.archive.ubuntu.com",
+    "dashboard.example",
+    "doc.forecast.solar",
+    "docs.oasis-open.org",
+    "evil.example",
+    "example.com",
+    "example.invalid",
+    "example.test",
+    "flows.nodered.org",
+    "forecast.example.invalid",
+    "forecast.solar",
+    "github.com",
+    "joint-research-centre.ec.europa.eu",
+    "login.tailscale.com",
+    "media.githubusercontent.com",
+    "modelcontextprotocol.io",
+    "nett.elvenett.no",
+    "nodered.org",
+    "openapi.tuyaeu.com",
+    "other-test-source.invalid",
+    "peer.test",
+    "pkgs.tailscale.com",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "security.ubuntu.com",
+    "socket.example.invalid",
+    "venus.local",
+    "www.onvif.org",
+    "www.utcp.io",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

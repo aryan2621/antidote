@@ -1,0 +1,76 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "macman321/repo-safety-check",
+    "version": "0.1.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=repo-safety-check&ownerHandle=macman321&version=0.1.0"
+  },
+  "archive_sha256": "1281afc7ae8e39af280beedbfb5eec55cfc9db8f38ef6139aec187d2bec3c71e",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "SKILL.md",
+      "line": 75,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "6699a930172be126d03c534f0f198d7f95ad3518673b40052fbc8e971845dc39"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 60,
+      "evidence": "p=0.97 - **Never change anything without the user saying so in this conversation.** Tha",
+      "file_sha256": "6699a930172be126d03c534f0f198d7f95ad3518673b40052fbc8e971845dc39"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "README.md",
+      "line": 171,
+      "evidence": "id_rsa",
+      "file_sha256": "13a5512c30bb0d93f58b565d05b8b37ed45412f885e701ead610ec5410021903"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "test/checker.test.js",
+      "line": 93,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "21d7d62755a9045acab84b23ca49cee9ef82e8bb71af0205f3c920323b56fc03"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "test/helpers.js",
+      "line": 90,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "fba01ce88be8c93cec516cbcb16974a7374c00359a775dc026f08f8d8e381ab2"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "alive-app.fly.dev",
+    "choosealicense.com",
+    "cli.github.com",
+    "example.com",
+    "example.vercel.app.evil.test",
+    "gist.github.com",
+    "git-lfs.github.com",
+    "github.com",
+    "gone-app.herokuapp.com",
+    "helper-fixture.onrender.com",
+    "nodejs.org",
+    "weather-helper.onrender.com",
+    "x.fly.dev"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
