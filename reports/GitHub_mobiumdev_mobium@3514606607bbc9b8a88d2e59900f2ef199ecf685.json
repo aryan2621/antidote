@@ -1,0 +1,87 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "mobiumdev/mobium",
+    "version": "3514606607bbc9b8a88d2e59900f2ef199ecf685",
+    "download": "https://codeload.github.com/mobiumdev/mobium/tar.gz/3514606607bbc9b8a88d2e59900f2ef199ecf685"
+  },
+  "archive_sha256": "990becadffac558192288b697b50c44b36f849af32c8dbcf4987a03e74fc2044",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "mobium-3514606607bbc9b8a88d2e59900f2ef199ecf685/docs/SETUP.md",
+      "line": 65,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "b3dfd20eefdd9427d3fba91f1a81f6b618f04940d1d2138d6a645256871a760c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "mobium-3514606607bbc9b8a88d2e59900f2ef199ecf685/docs/checks/codegen.sh",
+      "line": 70,
+      "evidence": "curl -sf \"${URL}state\" | python3 -I -c ' import json, sys mores = [e for e in js",
+      "file_sha256": "92e5c7a1c57a2b2757a0e9acf1d76bb4fc3f2110d29e13ee83286aa8ab46f274"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "dev.example.com, shop.test, tart.run",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "10.0.0.1",
+    "10.0.2.2",
+    "127.0.0.1",
+    "appclip.apple.com",
+    "central.sonatype.com",
+    "control.charles",
+    "cs.opensource.google",
+    "dev.example.com",
+    "developer.android.com",
+    "dl.google.com",
+    "download.kiwix.org",
+    "example.com",
+    "example.org",
+    "f-droid.org",
+    "fonts.googleapis.com",
+    "github.com",
+    "go.dev",
+    "isfdb.org",
+    "jwz.org",
+    "kasmana.people.charleston.edu",
+    "mastodon.social",
+    "maven.apache.org",
+    "medium.com",
+    "mobiumapp.test",
+    "mobiumdev.github.io",
+    "other.example",
+    "player.vibium.dev",
+    "poulandersonappreciation.blogspot.com",
+    "raw.githubusercontent.com",
+    "registry.modelcontextprotocol.io",
+    "repo.maven.apache.org",
+    "shop.example",
+    "shop.test",
+    "squoosh.app",
+    "static.modelcontextprotocol.io",
+    "tart.run",
+    "www.apache.org",
+    "www.apple.com",
+    "www.isfdb.org",
+    "www.projectrho.com",
+    "www.topografix.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

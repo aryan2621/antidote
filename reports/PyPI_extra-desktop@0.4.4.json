@@ -1,0 +1,113 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "PyPI",
+    "name": "extra-desktop",
+    "version": "0.4.4",
+    "download": null
+  },
+  "archive_sha256": "4bb31448e2afba838822837ea2ed5196d058f3228892e98c203c38a419801c0c",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "extra_desktop-0.4.4/PKG-INFO",
+      "line": 162,
+      "evidence": "curl -sSL https://extra.yantraos.com/install.sh | bash",
+      "file_sha256": "cf03e45b89c71ea2e15dc0138e11574290141a4ce9a612ca51c86472fa39c8bd"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "extra_desktop-0.4.4/tests/test_evolution.py",
+      "line": 212,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "534ceb14f565fd93404f8a819626f384df842a406bac556b57808639f62ab3ea"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "extra_desktop-0.4.4/src/extra/fastpath/cdp_attach.py",
+      "line": 19,
+      "evidence": "without telling the user",
+      "file_sha256": "8d2ed7f1c2e49e7f83fd3947ee0686e3e99e1e1a2c1b0000a2cec3c188e19153"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "extra_desktop-0.4.4/src/extra_desktop.egg-info/PKG-INFO",
+      "line": 162,
+      "evidence": "curl -sSL https://extra.yantraos.com/install.sh | bash",
+      "file_sha256": "cf03e45b89c71ea2e15dc0138e11574290141a4ce9a612ca51c86472fa39c8bd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "extra_desktop-0.4.4/README.md",
+      "line": 87,
+      "evidence": "curl -sSL https://extra.yantraos.com/install.sh | bash",
+      "file_sha256": "dc09686a5cfb0ced74c3ce035a73c226d3100a1b9acb505d51ae5ad0bd331bf9"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "127.0.0.1, anthropic.com, anysphere.cursor-deeplink, bold-tiger-extra.trycloudflare.com, business.facebook.com, cdn.tailwindcss.com, chatgpt.com, customcloud.io, deepwiki.com, developers.cloudflare.com, docs.google.com, duckduckgo.com, example.com, example.invalid, fonts.googleapis.com, fonts.gstatic.com, glama.ai, hackmd.io, hkuds.github.io, pepy.tech, query1.finance.yahoo.com, rf4v1b6vul.execute-api.ap-south-1.amazonaws.com, s3.ap-south-1.amazonaws.com, site.com, static.pepy.tech, tauri.localhost, unpkg.com, www.bing.com, www.google-analytics.com, www.w3.org, www.youtube.com, yantra.os",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "anthropic.com",
+    "anysphere.cursor-deeplink",
+    "bold-tiger-extra.trycloudflare.com",
+    "business.facebook.com",
+    "cdn.tailwindcss.com",
+    "chatgpt.com",
+    "customcloud.io",
+    "deepwiki.com",
+    "developers.cloudflare.com",
+    "docs.google.com",
+    "duckduckgo.com",
+    "example.com",
+    "example.invalid",
+    "extra.yantraos.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "github.com",
+    "glama.ai",
+    "google.com",
+    "hackmd.io",
+    "hkuds.github.io",
+    "html.duckduckgo.com",
+    "img.shields.io",
+    "modelcontextprotocol.io",
+    "pepy.tech",
+    "query1.finance.yahoo.com",
+    "raw.githubusercontent.com",
+    "rf4v1b6vul.execute-api.ap-south-1.amazonaws.com",
+    "s3.ap-south-1.amazonaws.com",
+    "site.com",
+    "static.pepy.tech",
+    "tauri.localhost",
+    "unpkg.com",
+    "www.bing.com",
+    "www.google-analytics.com",
+    "www.google.com",
+    "www.w3.org",
+    "www.youtube.com",
+    "yantra.os",
+    "yantraos.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

