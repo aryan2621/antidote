@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0262",
+  "modified": "2026-12-03T02:45:05.630967491Z",
+  "published": "2026-12-03T02:28:48Z",
+  "aliases": [
+    "GHSA-wfmg-598x-58c5",
+    "CVE-2026-141546"
+  ],
+  "summary": "kicad-mcp-pro: KiCad MCP Pro: Variant export tools write outside KICAD_MCP_WORKSPACE_ROOT via unvalidated variant and output_name arguments",
+  "details": "## Summary\n\nThe three variant export tools build their output path by joining an unvalidated tool argument onto the output directory, so the write lands wherever that argument points. `KICAD_MCP_WORKSPACE_ROOT` does not contain it.\n\nBoth `variant` and `output_name` work. `variant` has a suffix appended (`_bom.csv`, `_gerber`), while `output_name` has none, so with `output_name` the caller controls the entire final path component.\n\nIt overwrote a pre-existing file outside the workspace root, wrote to an absolute path outside it, and created directories outside it with no KiCad installed at all.\n\nThis is the same class as GHSA-h93v-ccrj-58fw, which was fixed in 4.15.1, in a module that fix did not touch. PR #1720 changed only `src/kicad_mcp/project/creation.py` and two test files, and added no shared guard, so the pattern survives in 4.20.0.\n\n## Affected versions\n\nTested on:\n\n- Repository: https://github.com/oaslananka/kicad-mcp-pro\n- Commit: 70ae5a77b644f039f83e82caa6d4b6b54e54c044 (main, 2026-11-18)\n- Package version: `kicad-mcp-pro` 4.20.0 from PyPI (latest). Everything below ran against the installed wheel; the checkout only supplied line numbers, which match.\n- Python version: 3.13.18\n- OS: Linux (Debian, in Docker)\n\n## Impact\n\nAnyone who can call these MCP tools can write and overwrite files outside the configured workspace root. That is the attacker model your own advisory for GHSA-h93v-ccrj-58fw describes, including an agent steered by prompt injection from a datasheet, a component description or a project file.\n\nAttacker requirements:\n\n- One MCP tool call with chosen arguments.\n- A schematic-capable profile. The tools are **not** in the `default` profile. I enumerated `tools_for_profile` at runtime: they appear in `agent_full`, `builder`, `critic`, `expert`, `full`, `high_speed`, `power`, `schematic`, `schematic_authoring`, `schematic_only` and `simulation`. Your `.env.example:48` documents `KICAD_MCP_PROFILE=full`, and `server.py:2388-2399` materialises the `full` catalog for programmatic hosts.\n- An active project. No KiCad GUI, no IPC connection, no second user, and no authentication step.\n\n## What the documentation promises\n\n`docs/configuration.md:221-226`, \"Workspace Safety\":\n\n> When `KICAD_MCP_WORKSPACE_ROOT` is set, project artifact reads and writes must stay under that root.\n\nAlso `docs/errors.md:34` describes `UNSAFE_PATH` as \"A requested path escapes the workspace\", `docs/integration/kicad-studio.md:95` says the variable \"constrains project artifact reads and writes\", and the tool's own docstring at `tools/variants.py:343` says the BOM goes \"into the project output directory\".\n\n## Reproduction\n\nThe PoC is local and non-destructive: everything is written inside a container, and `/work/outside` stands in for a location outside the configured root.\n\n```bash\npython -m venv .venv && .venv/bin/pip install kicad-mcp-pro==4.20.0\n# /work/ws is KICAD_MCP_WORKSPACE_ROOT, /work/ws/proj is the active project\n# (a copy of tests/fixtures/benchmark_projects/pass_minimal_mcu_board),\n# /work/outside is outside the root\n.venv/bin/python -I poc_variants.py\n```\n\nFirst, the controls. The documented resolver and your own `pcb_export_stats` both refuse the same strings:\n\n```text\nresolve_within_project('../../../outside/control.csv') REFUSED: UnsafePathError: The requested path '/outside/control.csv' escapes workspace root '/work/ws/proj'.\nresolve_within_project('/work/outside/control.csv')    REFUSED: UnsafePathError: The requested path '/work/outside/control.csv' escapes workspace root '/work/ws/proj'.\nensure_output_dir('../../outside')                     REFUSED: UnsafePathError: Output subdirectories cannot contain parent traversal.\nexport_board_stats('../../../outside/stats.json')      REFUSED: ValueError: Output name must be a single file name, not a path.\nvariant_export_bom('prod')                             -> /work/ws/proj/output/variants/prod_bom.csv\n```\n\nOverwriting a file outside the root. `/work/outside/victim_bom.csv` \n\nImported from OSV GHSA-wfmg-598x-58c5.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-wfmg-598x-58c5"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/oaslananka/kicad-mcp-pro/security/advisories/GHSA-wfmg-598x-58c5"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141546"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/oaslananka/kicad-mcp-pro/pull/1806"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/oaslananka/kicad-mcp-pro/commit/1ddb8ce1d3a8a67d4670f947a582d07c9ba29130"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/oaslananka/kicad-mcp-pro"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/oaslananka/kicad-mcp-pro/releases/tag/mcp-server-v4.20.1"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "kicad-mcp-pro"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.20.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "mcp_server",
+    "classification": "vulnerable",
+    "verification": "verified",
+    "reporter": "osv-import",
+    "severity": "medium"
+  }
+}

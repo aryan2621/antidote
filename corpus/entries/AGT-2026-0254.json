@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0254",
+  "modified": "2026-11-30T20:15:11.152498743Z",
+  "published": "2026-11-30T20:02:31Z",
+  "aliases": [
+    "GHSA-qwwm-vrm9-4mw8",
+    "CVE-2026-129995"
+  ],
+  "summary": "mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem",
+  "details": "## Summary\n\n`src/backup-manager.js` builds shell command strings for the `ssh_backup_*` tools by concatenating **caller-controlled tool arguments** (`database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude`, …) directly into the string with **no shell escaping**. The resulting string is passed to `ssh.execCommand()`, which runs it through the remote server's login shell. An argument that contains shell metacharacters (`;`, `$(...)`, backticks, `|`) therefore executes arbitrary commands on the target server. **This is a remote code execution (RCE) vulnerability**: an attacker who controls the tool arguments gains arbitrary command execution on every remote server the MCP instance manages, running as the configured SSH user.\n\nThis is the **same vulnerability class** that was fixed for the database helpers in **CVE-2026-77383 / GHSA-4jx9-2fwj-pg4j**. That fix added a centralized `shellQuote()` and was applied to `src/database-manager.js` (the `ssh_db_*` tools) **only**. The parallel builders in `src/backup-manager.js` (the `ssh_backup_*` tools) were not covered and remain vulnerable in the current release, **v3.8.0**.\n\n```\n$ grep -c shellQuote src/database-manager.js src/backup-manager.js\nsrc/database-manager.js:95        <- fixed (CVE-2026-77383)\nsrc/backup-manager.js:0           <- NOT fixed\n```\n\n## Affected component\n\n- Package: `mcp-ssh-manager` (npm), repository `bvisible/mcp-ssh-manager`\n- Affected versions: **<= 3.8.0** (latest at time of report)\n- File: `src/backup-manager.js` (all builders); reached from the tool handlers in `src/index.js`\n- CWE-78: Improper Neutralization of Special Elements used in an OS Command (OS command injection)\n- Impact: **Remote Code Execution (RCE)** on managed remote servers — arbitrary OS command execution as the configured SSH user\n\n## Details\n\nEvery builder in `src/backup-manager.js` interpolates arguments without escaping. Example — `buildMySQLDumpCommand`:\n\n```js\nlet command = 'mysqldump';\nif (user)     command += ` -u${user}`;\nif (password) command += ` -p'${password}'`;   // single-quote only -> breakable with '\nif (host)     command += ` -h ${host}`;\ncommand += ` ${database}`;                      // fully unquoted\nif (compress) command += ` | gzip > \"${outputFile}\"`;\n```\n\nThe tool handler passes tool arguments straight into the builder (no validation beyond `z.string()` type checking), and the returned string is executed on the remote host:\n\n```js\n// src/index.js  (ssh_backup_create, mysql branch)\nbackupCommand = buildMySQLDumpCommand({ database, user: dbUser, password: dbPassword, host: dbHost, ... });\nconst result = await ssh.execCommand(backupCommand);   // remote login shell\n```\n\n`SSHManager.execCommand()` runs the string with `this.client.exec(fullCommand, …)` (ssh2), i.e. the remote `sshd` executes it via the user's shell, so `;`, `$(...)`, backticks and `|` are interpreted.\n\n### Reachable sinks (all confirmed)\n\n| Tool | Attacker-controlled argument(s) | Builder / sink |\n|------|--------------------------------|----------------|\n| `ssh_backup_create` | `database`, `dbUser`, `dbPassword`, `dbHost`, `backupDir`, `paths`, `exclude` | `buildMySQL/PostgreSQL/MongoDB/FilesBackupCommand`, plus inline `mkdir -p \"${backupDir}\"`, `stat … \"${backupFile}\"`, `buildSaveMetadataCommand`, `buildCleanupCommand` |\n| `ssh_backup_restore` | `database`, `targetPath`, connection params | `buildRestoreCommand` → MySQL/PG/Mongo/Files restore builders |\n| `ssh_backup_schedule` | `schedule`, `database`, `paths`, `cronComment` | script written to the remote host + `buildCronScheduleCommand` (persistent, runs from cron) |\n| `ssh_backup_list` | `backupDir` | `buildListBackupsCommand` → `find \"${backupDir}\" …` |\n\n### Security-mode bypass (most critical)\n\n`ssh_backup_list` is **not** listed in `READONLY_BLOCKED_TOOLS` and is not a `COMMAND_BEARING_TOOLS`, and its handler does not call `applyServerPolicy` at all. In `src/policy.js`, `evaluatePolicy` therefore returns `{ allowed: true }` fo\n\nImported from OSV GHSA-qwwm-vrm9-4mw8.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-qwwm-vrm9-4mw8"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/bvisible/mcp-ssh-manager/security/advisories/GHSA-qwwm-vrm9-4mw8"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129995"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/bvisible/mcp-ssh-manager/commit/d40daa8a43388dfaedf593bff18f0064d50f9633"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/bvisible/mcp-ssh-manager"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/bvisible/mcp-ssh-manager/releases/tag/v3.8.5"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "mcp-ssh-manager"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.8.5"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "mcp_server",
+    "classification": "vulnerable",
+    "verification": "verified",
+    "reporter": "osv-import",
+    "severity": "high"
+  }
+}
