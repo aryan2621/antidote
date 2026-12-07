@@ -1,0 +1,588 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "DamienDrash/sayglyph",
+    "version": "1a65456d062d436d116f5cddaece6ce01328c563",
+    "download": "https://codeload.github.com/DamienDrash/sayglyph/tar.gz/1a65456d062d436d116f5cddaece6ce01328c563"
+  },
+  "archive_sha256": "f01feb781362c7ed4785ff940496bc40f3c8c37d6377de1a9847fc8329c3a817",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/crates/core/src/hints.rs",
+      "line": 249,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "d0b4ecee67bd6e6c7f42eb7f58cc8523abc0eaafcdf818a53ccb42526ec228d7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/crates/core/src/pipeline.rs",
+      "line": 446,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "cd678c7f217c8951ad50036e6d46f48da84f7725c0ddd1bdc9daab1d42350e91"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/docs/VERIFYING.md",
+      "line": 102,
+      "evidence": "curl https://sh.rustup.rs -sSf | sh",
+      "file_sha256": "92b9044c91d24f6e5aa2afd133a1edbd51e3b7dbb82aa95e1569e934ca92fa3f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/scripts/release-macos.sh",
+      "line": 34,
+      "evidence": "security find-generic-password -a sayglyph-updater -s \"$1\" -w",
+      "file_sha256": "a4c8a33e61853324037e023f351f410324bf4f43c33639d7482893dd03b0b5c4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1242,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1314,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1242,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1350,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1422,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1596,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1242,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 1926,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 2436,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 2910,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 3072,
+      "evidence": "p=0.97 Enables the ask command without any pre-configured scope. (**DEPRECATED**: This ",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 3078,
+      "evidence": "p=0.95 Enables the confirm command without any pre-configured scope. (**DEPRECATED**: T",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 3084,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 3102,
+      "evidence": "p=0.96 Denies the ask command without any pre-configured scope. (**DEPRECATED**: This i",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 3108,
+      "evidence": "p=0.93 Denies the confirm command without any pre-configured scope. (**DEPRECATED**: Th",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/macOS-schema.json",
+      "line": 3204,
+      "evidence": "p=0.93 Enables the install command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.97 Enables the ask command without any pre-configured scope. (**DEPRECATED**: This ",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.95 Enables the confirm command without any pre-configured scope. (**DEPRECATED**: T",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Denies the ask command without any pre-configured scope. (**DEPRECATED**: This i",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Denies the confirm command without any pre-configured scope. (**DEPRECATED**: Th",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Enables the install command without any pre-configured scope.",
+      "file_sha256": "80facc9ee2743411d2bf614b09c6b1f62c0b757764085714947417051acc7ccf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1242,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1314,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1242,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1350,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1422,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1596,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1242,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1926,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2436,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2910,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3072,
+      "evidence": "p=0.97 Enables the ask command without any pre-configured scope. (**DEPRECATED**: This ",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3078,
+      "evidence": "p=0.95 Enables the confirm command without any pre-configured scope. (**DEPRECATED**: T",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3084,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3102,
+      "evidence": "p=0.96 Denies the ask command without any pre-configured scope. (**DEPRECATED**: This i",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3108,
+      "evidence": "p=0.93 Denies the confirm command without any pre-configured scope. (**DEPRECATED**: Th",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "sayglyph-1a65456d062d436d116f5cddaece6ce01328c563/app/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3204,
+      "evidence": "p=0.93 Enables the install command without any pre-configured scope.",
+      "file_sha256": "63d63bdf1410bd5b00d2e3fbeddb39ea57303a596a549c87c1801507fedeb9cd"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "192.0.2.1, cli.github.com, creativecommons.org, cwe.mitre.org, developer.nvidia.com, developercertificate.org, doc.rust-lang.org, docs.github.com, example.com, ghcr.io, hf-mirror.com, jedisct1.github.io, m.example, m.example.com, mcp-index.tensorblock.co, mirror.example.com, models.corp.example, models.example.com, modelscope.cn, owasp.org, restofworld.org, rust-lang.github.io, sh.rustup.rs, tensorblock.co, vulkan.lunarg.com, www.bestpractices.dev, www.first.org",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "127.0.0.1.nip.io",
+    "192.0.2.1",
+    "192.168.1.2",
+    "aka.ms",
+    "api.example.com",
+    "api.openai.com",
+    "api.scorecard.dev",
+    "apps.apple.com",
+    "aquavoice.com",
+    "aur.archlinux.org",
+    "awesome.re",
+    "cal.example.org",
+    "cli.github.com",
+    "creativecommons.org",
+    "cwe.mitre.org",
+    "developer.nvidia.com",
+    "developercertificate.org",
+    "doc.rust-lang.org",
+    "docs.github.com",
+    "docs.wisprflow.ai",
+    "dragon.nuance.com",
+    "example.com",
+    "get.scoop.sh",
+    "ghcr.io",
+    "github.com",
+    "glama.ai",
+    "google.github.io",
+    "hf-mirror.com",
+    "huggingface.co",
+    "img.shields.io",
+    "ipc.localhost",
+    "jedisct1.github.io",
+    "json-schema.org",
+    "keepachangelog.com",
+    "learn.microsoft.com",
+    "lobehub.com",
+    "localhost.evil.com",
+    "m.example",
+    "m.example.com",
+    "macwhisper.com",
+    "mcp-index.tensorblock.co",
+    "mcpservers.org",
+    "mirror.example.com",
+    "modelcontextprotocol.io",
+    "models.corp.example",
+    "models.example.com",
+    "modelscope.cn",
+    "myapi.service.com",
+    "mydomain.dev",
+    "nspasteboard.org",
+    "opencollective.com",
+    "openwhispr.com",
+    "owasp.org",
+    "paulmillr.com",
+    "raw.githubusercontent.com",
+    "registry.modelcontextprotocol.io",
+    "registry.npmjs.org",
+    "restofworld.org",
+    "reuse.software",
+    "rust-lang.github.io",
+    "schema.tauri.app",
+    "schemas.microsoft.com",
+    "scorecard.dev",
+    "semver.org",
+    "sh.rustup.rs",
+    "static.modelcontextprotocol.io",
+    "stigviewer.com",
+    "superwhisper.com",
+    "support.apple.com",
+    "support.microsoft.com",
+    "talk.macpowerusers.com",
+    "talonvoice.com",
+    "tensorblock.co",
+    "tidelift.com",
+    "token.actions.githubusercontent.com",
+    "tryvoiceink.com",
+    "urlpattern.spec.whatwg.org",
+    "vulkan.lunarg.com",
+    "willowvoice.com",
+    "wisprflow.ai",
+    "www.apache.org",
+    "www.apple.com",
+    "www.bestpractices.dev",
+    "www.cdw.com",
+    "www.contributor-covenant.org",
+    "www.first.org",
+    "www.getvoibe.com",
+    "www.macrumors.com",
+    "www.newegg.com",
+    "www.staples.com",
+    "www.w3.org",
+    "www.windowscentral.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
