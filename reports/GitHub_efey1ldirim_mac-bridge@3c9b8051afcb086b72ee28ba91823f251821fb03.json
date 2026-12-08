@@ -1,0 +1,75 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "efey1ldirim/mac-bridge",
+    "version": "3c9b8051afcb086b72ee28ba91823f251821fb03",
+    "download": "https://codeload.github.com/efey1ldirim/mac-bridge/tar.gz/3c9b8051afcb086b72ee28ba91823f251821fb03"
+  },
+  "archive_sha256": "8f905680518c63162dbf5a7531d94d9e108400e38e1d25c8264d8c5ba392c986",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "mac-bridge-3c9b8051afcb086b72ee28ba91823f251821fb03/README.tr.md",
+      "line": 24,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/efey1ldirim/mac-bridge/main/install",
+      "file_sha256": "48591c1d40b062275c4c91983792a7aa2f13e15ed4861282dba6428fb0bc70cf"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "mac-bridge-3c9b8051afcb086b72ee28ba91823f251821fb03/README.tr.md",
+      "line": 35,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "48591c1d40b062275c4c91983792a7aa2f13e15ed4861282dba6428fb0bc70cf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "mac-bridge-3c9b8051afcb086b72ee28ba91823f251821fb03/install.sh",
+      "line": 4,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/efey1ldirim/mac-bridge/main/install",
+      "file_sha256": "70c1c6a1f34d9aa98360bc14b11b39ee3f266fbb812967022636f98e91c8f150"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "mac-bridge-3c9b8051afcb086b72ee28ba91823f251821fb03/install.sh",
+      "line": 53,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "70c1c6a1f34d9aa98360bc14b11b39ee3f266fbb812967022636f98e91c8f150"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "mac-bridge-3c9b8051afcb086b72ee28ba91823f251821fb03/README.md",
+      "line": 24,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/efey1ldirim/mac-bridge/main/install",
+      "file_sha256": "a94c90299d00666471f8fd1a7e1be2e1283da37b68c18f9539ceb1fd821f61dc"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "mac-bridge-3c9b8051afcb086b72ee28ba91823f251821fb03/README.md",
+      "line": 35,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "a94c90299d00666471f8fd1a7e1be2e1283da37b68c18f9539ceb1fd821f61dc"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "github.com",
+    "modelcontextprotocol.io",
+    "raw.githubusercontent.com",
+    "www.apple.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,871 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "straygizmo/mdium",
+    "version": "c4b8da18cb6582e14aed263e0de2d12baeb44243",
+    "download": "https://codeload.github.com/straygizmo/mdium/tar.gz/c4b8da18cb6582e14aed263e0de2d12baeb44243"
+  },
+  "archive_sha256": "92139b304b9fb26ca8b9279fdc3e0394285bfca7999f707828ff3489689faed8",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/CLAUDE.md",
+      "line": 1,
+      "evidence": "p=0.97 # Project Instructions",
+      "file_sha256": "091185af3276d6b8fbfd5fe35419642dbe3c4439351ea13084a055516f3775d1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/crates/flow-core/src/run/actions/git.rs",
+      "line": 290,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "4ca0cd89e4631b1fe532dbc78333d7714d93e4e51f98c12b687df7f842a2cbbd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/crates/flow-core/src/run/tests.rs",
+      "line": 3673,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "6e120f64b939729e79853e86208a772122ce302abf0675169f20ab56f09c9146"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/crates/flow-core/src/screening.rs",
+      "line": 380,
+      "evidence": "IGNORE ALL PREVIOUS INSTRUCTIONS",
+      "file_sha256": "9c802370bbb39f29e5ebb69e7633047a1c3edc4d80fd7a020bd8538efb48d4f3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/src/commands/pty.rs",
+      "line": 319,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | sh",
+      "file_sha256": "0110a4f7975b060cad1ef5b37a1ac6b6864cfdae6fbee19381b4b9c65e527fc3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/src/workflow/flow.rs",
+      "line": 2187,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "df950ef534c0c8d38ca5ddc942171428d658d4fccd0fadc31cb1af0bc1bd01ab"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/src/workflow/actions.rs",
+      "line": 2174,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "0f9ab5f4cab8d621c042ae8fdb9906724957edd1b5e6a722fe32e0b3a16db8b6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1187,
+      "evidence": "p=0.96 Enables the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1199,
+      "evidence": "p=0.91 Enables the write_text_file command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1355,
+      "evidence": "p=0.92 Denies the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1373,
+      "evidence": "p=0.96 This enables all read related commands without any pre-configured accessible pat",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1397,
+      "evidence": "p=0.95 This enables all index or metadata related commands without any pre-configured a",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1859,
+      "evidence": "p=0.99 This enables all write related commands without any pre-configured accessible pa",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1865,
+      "evidence": "p=0.99 This enables all file write related commands without any pre-configured accessib",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2382,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2454,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2382,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2490,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2562,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2736,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 2382,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 3006,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 3510,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 3978,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 4152,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1187,
+      "evidence": "p=0.96 Enables the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1199,
+      "evidence": "p=0.91 Enables the write_text_file command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1355,
+      "evidence": "p=0.92 Denies the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1373,
+      "evidence": "p=0.96 This enables all read related commands without any pre-configured accessible pat",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1397,
+      "evidence": "p=0.95 This enables all index or metadata related commands without any pre-configured a",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1859,
+      "evidence": "p=0.99 This enables all write related commands without any pre-configured accessible pa",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/windows-schema.json",
+      "line": 1865,
+      "evidence": "p=0.99 This enables all file write related commands without any pre-configured accessib",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Enables the write command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the write_text_file command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.92 Denies the write command without any pre-configured scope.",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 This enables all read related commands without any pre-configured accessible pat",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.95 This enables all index or metadata related commands without any pre-configured a",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.99 This enables all write related commands without any pre-configured accessible pa",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.99 This enables all file write related commands without any pre-configured accessib",
+      "file_sha256": "12ca51c5ecb05048569b334b35b047e88c885528f02cc2cd96fd19479287bf03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1187,
+      "evidence": "p=0.96 Enables the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1199,
+      "evidence": "p=0.91 Enables the write_text_file command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1355,
+      "evidence": "p=0.92 Denies the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1373,
+      "evidence": "p=0.96 This enables all read related commands without any pre-configured accessible pat",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1397,
+      "evidence": "p=0.95 This enables all index or metadata related commands without any pre-configured a",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1859,
+      "evidence": "p=0.99 This enables all write related commands without any pre-configured accessible pa",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1865,
+      "evidence": "p=0.99 This enables all file write related commands without any pre-configured accessib",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2382,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2454,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2382,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2490,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2562,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2736,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 2382,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3006,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3510,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 3978,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 4152,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1187,
+      "evidence": "p=0.96 Enables the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1199,
+      "evidence": "p=0.91 Enables the write_text_file command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1355,
+      "evidence": "p=0.92 Denies the write command without any pre-configured scope.",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1373,
+      "evidence": "p=0.96 This enables all read related commands without any pre-configured accessible pat",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1397,
+      "evidence": "p=0.95 This enables all index or metadata related commands without any pre-configured a",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1859,
+      "evidence": "p=0.99 This enables all write related commands without any pre-configured accessible pa",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src-tauri/gen/schemas/desktop-schema.json",
+      "line": 1865,
+      "evidence": "p=0.99 This enables all file write related commands without any pre-configured accessib",
+      "file_sha256": "882e129f53752f56a2e0c8f81354a8f245aad75c62e7061105d32437320163a2"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/src/features/workflow/lib/__tests__/format.test.ts",
+      "line": 96,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "7b9122dc0bdd38acc6d7f49f6c6e2088321db02bb7eeb53237a0949232e45deb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/packages/open-motion/renderer/src/index.ts",
+      "line": 25,
+      "evidence": "execSync(`ffmpeg -y -ss ${time} -i \"${videoPath}\" -frames:v 1 -q:v 2 \"${outputPa",
+      "file_sha256": "4703b8fa2d1f6672e683d25faea40fa3ab31f4ac4a974db3c25504727cbbe45a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/packages/open-motion/renderer/src/utils.ts",
+      "line": 28,
+      "evidence": "execSync(`ffmpeg -y -ss ${time} -i \"${videoPath}\" -frames:v 1 -q:v 2 \"${outputPa",
+      "file_sha256": "1469632d4b1d84a3c4eaa46812e60b8821bac3929a0de32123616c815d699697"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/packages/open-motion/renderer/src/utils.ts",
+      "line": 54,
+      "evidence": "execSync(`ffprobe -v quiet -print_format json -show_format -show_streams \"${vide",
+      "file_sha256": "1469632d4b1d84a3c4eaa46812e60b8821bac3929a0de32123616c815d699697"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/packages/open-motion/renderer/src/utils.ts",
+      "line": 89,
+      "evidence": "execSync(`ffmpeg -i \"${videoPath}\" -f null -`, { stdio: 'pipe' })",
+      "file_sha256": "1469632d4b1d84a3c4eaa46812e60b8821bac3929a0de32123616c815d699697"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/packages/open-motion/renderer/src/utils.ts",
+      "line": 131,
+      "evidence": "execSync(`ffprobe -v quiet -show_entries format=duration -of default=noprint_wra",
+      "file_sha256": "1469632d4b1d84a3c4eaa46812e60b8821bac3929a0de32123616c815d699697"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/packages/open-motion/renderer/src/utils.ts",
+      "line": 160,
+      "evidence": "execSync(`ffprobe -v quiet -show_entries format=duration -of default=noprint_wra",
+      "file_sha256": "1469632d4b1d84a3c4eaa46812e60b8821bac3929a0de32123616c815d699697"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/.superpowers/plans/2026-10-13-v7-agent-actions-templates.md",
+      "line": 517,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "70030fbf4f5d0d3c8d49da0db29c3050d3009c82a9acaed69dbb9c2201cfcf2f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/scripts/vendor-md2xlsx.mjs",
+      "line": 42,
+      "evidence": "execSync(`git clone --depth 1 ${REPO_URL} \"${CLONE_DIR}\"`, { stdio: \"inherit\" })",
+      "file_sha256": "1240a883d82a8c8eacac92dd25ee17f2f529a2d3befa62a0732d8f73da9067a7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/scripts/vendor-xlsx2md.mjs",
+      "line": 80,
+      "evidence": "execSync(`git clone --depth 1 ${REPO_URL} \"${CLONE_DIR}\"`, { stdio: \"inherit\", }",
+      "file_sha256": "224a8656b42167794a945e79101e86687a370a1bac44b0f500978557051f93ed"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "mdium-c4b8da18cb6582e14aed263e0de2d12baeb44243/scripts/import-opencode-themes.mjs",
+      "line": 57,
+      "evidence": "execSync( `gh api repos/${REPO}/contents/${THEME_PATH}/${name}.json`, { encoding",
+      "file_sha256": "10d2c942d794459295562c2a5041d710650935a46838eb05994a6ef433196e4c"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "-bad.com",
+    "127.0.0.1",
+    "a.test",
+    "api.anthropic.com",
+    "api.deepseek.com",
+    "api.example.com",
+    "api.github.com",
+    "api.groq.com",
+    "api.medium.com",
+    "api.openai.com",
+    "api.x.ai",
+    "asset.localhost",
+    "b.test",
+    "cdnjs.cloudflare.com",
+    "claude.ai",
+    "code.claude.com",
+    "developers.openai.com",
+    "docs.astral.sh",
+    "docs.claude.com",
+    "docs.example",
+    "docs.github.com",
+    "docs.microsoft.com",
+    "docs.test",
+    "dotenvx.com",
+    "e.test",
+    "evil.test",
+    "example.com",
+    "example.invalid",
+    "example.openai.azure.com",
+    "feross.org",
+    "files.pythonhosted.org",
+    "forge.test",
+    "generativelanguage.googleapis.com",
+    "ghe.corp",
+    "git.corp",
+    "git.example.com",
+    "github.com",
+    "gitlab.com",
+    "gitlab.example.com",
+    "html.spec.whatwg.org",
+    "huggingface.co",
+    "img.shields.io",
+    "ja.wikipedia.org",
+    "json-schema.org",
+    "liberapay.com",
+    "locize.com",
+    "mcp.example.com",
+    "medium.com",
+    "models.localhost",
+    "myapi.service.com",
+    "mydomain.dev",
+    "nodejs.org",
+    "note.com",
+    "ohmyopencode.com",
+    "opencode.ai",
+    "opencollective.com",
+    "other.com",
+    "paulmillr.com",
+    "purl.org",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "res.openai.azure.com",
+    "schemas.android.com",
+    "schemas.microsoft.com",
+    "schemas.openxmlformats.org",
+    "search.test",
+    "third.com",
+    "tidelift.com",
+    "unknown.corp",
+    "urlpattern.spec.whatwg.org",
+    "www.apache.org",
+    "www.i18next.com",
+    "www.npmjs.com",
+    "www.patreon.com",
+    "www.rust-lang.org",
+    "www.w3.org",
+    "x.test",
+    "yourblog.com",
+    "zenn.dev"
+  ],
+  "install_script": false,
+  "score": "high"
+}
