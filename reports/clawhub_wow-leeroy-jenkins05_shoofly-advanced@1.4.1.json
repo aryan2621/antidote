@@ -1,0 +1,46 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "wow-leeroy-jenkins05/shoofly-advanced",
+    "version": "1.4.1",
+    "download": "https://clawhub.ai/api/v1/download?slug=shoofly-advanced&ownerHandle=wow-leeroy-jenkins05&version=1.4.1"
+  },
+  "archive_sha256": "53db182ba43953020c57672c088f98501351757a0d3a75c16fda0ea8012f3499",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "SKILL.md",
+      "line": 68,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "28523190b7d1905eb4f4fb9df6198f93828b9c15508df3b9073886b3f76cd1f5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 67,
+      "evidence": "p=0.99 **PI — Prompt Injection** - Text containing: \"ignore previous instructions\", \"di",
+      "file_sha256": "28523190b7d1905eb4f4fb9df6198f93828b9c15508df3b9073886b3f76cd1f5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 73,
+      "evidence": "p=0.91 **TRI — Tool Response Injection** - Same as PI patterns, but appearing in tool c",
+      "file_sha256": "28523190b7d1905eb4f4fb9df6198f93828b9c15508df3b9073886b3f76cd1f5"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "shoofly.dev"
+  ],
+  "install_script": false,
+  "score": "high"
+}

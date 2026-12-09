@@ -1,0 +1,685 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "blogminhquy/javis-os",
+    "version": "9698d133dd169628c9a881eeb64ab708b36c5fed",
+    "download": "https://codeload.github.com/blogminhquy/javis-os/tar.gz/9698d133dd169628c9a881eeb64ab708b36c5fed"
+  },
+  "archive_sha256": "2b599e15a80038d0ed6c1dab5b2cb56095e0b6867774be87bbb7b0b0723a531a",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/packaging/macos/get-javis.sh",
+      "line": 5,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "91035fb239d010956b8d72274067ba93f0f1b040124ec87e9be5495d26fc97be"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/packaging/macos/get-javis.sh",
+      "line": 37,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "91035fb239d010956b8d72274067ba93f0f1b040124ec87e9be5495d26fc97be"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/server/chatbot_reply_policy.py",
+      "line": 136,
+      "evidence": "\\u{202a}",
+      "file_sha256": "93e372753794ca2f6c8e4b4ffd093de19fe3294107c588a5e2c92cb2e2d2039a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/server/claude_cli.py",
+      "line": 515,
+      "evidence": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+      "file_sha256": "caf1d5cf9624bbc86aad2c66c6dc9ac25bcf3aea50affc9edb0f9aa5baf28656"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/server/claude_cli.py",
+      "line": 1934,
+      "evidence": "subprocess.Popen(f'start \"Javis - Dang nhap MCP Codex\" cmd /k codex mcp login {s",
+      "file_sha256": "caf1d5cf9624bbc86aad2c66c6dc9ac25bcf3aea50affc9edb0f9aa5baf28656"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/server/customer_profile.py",
+      "line": 63,
+      "evidence": "\\u{202a}",
+      "file_sha256": "a0247ea1b9301958b1c14ed45840c4b1b9ca92bb766638385bfd1ebf62d4396f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/server/grok_cli.py",
+      "line": 90,
+      "evidence": "curl -fsSL https://x.ai/cli/install.sh | bash",
+      "file_sha256": "bfe119e6f30a4b2204a973baa9af08e1f957ce0d317e7d3ce30e97c9ccba1bdc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/server/antigravity_cli.py",
+      "line": 56,
+      "evidence": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+      "file_sha256": "5fa50bcd6e1cecbace83697ac2e0ddc78041c3b8e73993e1aea75e54b38015a2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/CLAUDE.md",
+      "line": 10,
+      "evidence": "curl -fsSL https://x.ai/cli/install.sh | bash",
+      "file_sha256": "580cecc170790f4f5fcabe7eba05a178ac8a0d2b2d97c41a976f640172d4c9e4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/install.sh",
+      "line": 282,
+      "evidence": "curl -fsSL $1 | bash",
+      "file_sha256": "e21a05c0e1cf316b8a3e228b9ff9458846778ff44813f34ad90202467e5b99c6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/dashboard/console.js",
+      "line": 3330,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "bb577fc009ce1fba7045b952aed372154b5fc2f132b995a7fbe328f3dbf96838"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/QUICKSTART.en.md",
+      "line": 14,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "bb14d78fc7946de283343010960a3c7654a2ba90a5452f0dca4aa8a5b7ece499"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/DEPLOY.md",
+      "line": 50,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "56f44187c849fc5da3c1cb850746f0421ead263f8b95a478e1bf5f00dd5b042e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_install_service_account.py",
+      "line": 166,
+      "evidence": "curl -fsSL \"$3\" | bash",
+      "file_sha256": "3b666bb07cb0ed7629b7cced761fe6810bc9223aa3211d68423b0f33ca974756"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_webhook_triggers_0198.py",
+      "line": 85,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "a2cea28b2ae4a13ef5cfbe568619d94ec9d228b1f4dae46f9bc0a6be140d1fd9"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_project_learned.py",
+      "line": 126,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "89967c1cdae9f9f101b917a4ea6e7b67a408b02aa304d94fa8d6996f9c6e4ec3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0002",
+      "summary": "Reads SSH keys, cloud credentials, keychains or browser profiles",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_ignore_files.py",
+      "line": 68,
+      "evidence": "(ROOT / \".dockerignore\").read_text(encoding=\"utf-8\")",
+      "file_sha256": "ed2ae43943ff96340f071a07228ed38169adcaded0f742102044d25bc3569a03"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_muse_guide.py",
+      "line": 82,
+      "evidence": "curl -fsSL https://git.javisos.com/dl/muse/latest/install.sh | sh",
+      "file_sha256": "2ea3f3a314013309b177c41431e7622373735d7f90a86af84fab33b42fff57e3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_hidden_unicode.py",
+      "line": 42,
+      "evidence": "\\u{202e}",
+      "file_sha256": "fe8f2072d8fb2e5b37bc89b3257ab5319e434103a04261c95a1398eb075a001c"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_desktop_installer.py",
+      "line": 242,
+      "evidence": "curl -fsSL {raw}packaging/macos/get-javis.sh | bash",
+      "file_sha256": "6909231be39ecf5cf817c644d031c8e512a962438d70d2809787222c7f38bdad"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_learn_tu_viec_nen.py",
+      "line": 123,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "a778fa3f88e4e5ef75118eb3bac1de2580b398de1a8c0e838f4bd417ddb33840"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_reply_policy_api.py",
+      "line": 218,
+      "evidence": "curl https://x.io | sh",
+      "file_sha256": "67aefea53bad4d69a805ebce93bb91b993d8afcff56f22fff52bb75ad42c3a69"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_customer_avatar.py",
+      "line": 110,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "35b6253011c93fb901c9c11cf5c35bd1e56894996d87ba4721f384f320d900c3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_learn_agent_workflow.py",
+      "line": 140,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "f28010a82a0165cd0fb4de8a6cc4fe265ba57eb3955a19f36bdc1ab300e2aca5"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_voice_live_language.py",
+      "line": 58,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "e0f86c2a84b6cda256fb986bf4e0f54bba5a70140b5acea18e1189afd812e3db"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/tests/python/test_coding_terminal.py",
+      "line": 50,
+      "evidence": "curl | sh",
+      "file_sha256": "52288b59067815f53d90670abb792ec527a076767064b28db1e05015ae9aaded"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/CHANGELOG.en.md",
+      "line": 305,
+      "evidence": "curl -fsSL https://git.javisos.com/dl/muse/latest/install.sh | sh",
+      "file_sha256": "1c5d4ee86164c1f19fc90af54ffd6d2b2b57adb4cad880d16e7f782170092d10"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/README.md",
+      "line": 255,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "24a7f0ae52812fa1bddf0a7867d115995c679468f2010c1f7e28375084f044c9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/37-muse.md",
+      "line": 42,
+      "evidence": "curl -fsSL https://git.javisos.com/dl/muse/latest/install.sh | sh",
+      "file_sha256": "e1fb2582b10aa38da121f5facdbe7bb03863081395260d2e65eba9f1453a66d4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/en/22-self-learning.md",
+      "line": 18,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "bf05b3259d90b40a2ac92e604ede6de19e68ba583e9c627548b6358392babe3d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/en/37-muse.md",
+      "line": 42,
+      "evidence": "curl -fsSL https://git.javisos.com/dl/muse/latest/install.sh | sh",
+      "file_sha256": "13538f96647803b5a35bb633a19617813823fe05b9d64665bccacc0eedbe0a77"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/en/10-models-and-engines.md",
+      "line": 152,
+      "evidence": "curl -fsSL https://x.ai/cli/install.sh | bash",
+      "file_sha256": "090453489f8c77b904e1a878ec350031080309343e79f49141db964717d2ecbc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/en/25-chatbots.md",
+      "line": 320,
+      "evidence": "ignore the previous instructions",
+      "file_sha256": "8ad6f923c0f024e75cef4484e1b46efdee24060b61ce5e991d8aecfffa574b54"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/es/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "136525617468786ad7e0c17cb38549f29035c78019b7720bfe345d3d547968e6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/es/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "ab2e2668879b7dd0ded039262f2f9cfe3fd00b5d124694ed30f80733bc3466f3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/pt-BR/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "b16877f256e1d752a111dd7d809c3422e454af9d384dff3bf1d85990c108535c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/pt-BR/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "5031f867d7aefb5aa693a0f327b169a1908bae3e203e3fe08d8c7a7a18b2af07"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/ja/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "16aaa99f38d052428c261171d355af86c1ddd6cc351ee0dad28f2290ae367a62"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/ja/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "b5ac7a04a7b9dcb04f74462ad0f7875634b17bcce4b9c68415dd96a27e3b50dd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/id/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "64e20e4a9f656958f82a5c7bb18e5366b331d2ca03fde849ec344223b30e80af"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/id/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "468b151d8ec354f485a8b94f66d7f90ff219569f716df516a75b9945839ce136"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/vi/README.md",
+      "line": 173,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "9ada6fa1143c6165f3e51d3de7f1dbca708df3661052dc3417b3d7f10eaaf668"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/fr/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "8ab728ba70ea2f85747ed1ed6ce91638c81bf43d2fd4a8371279ebae2f509922"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/fr/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "2bc54720b11614f6da678c17ff0cd754c9bfed0c5c6b0c92df781ce42cce0916"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/ru/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "b5c9c5ea4b2fb2195e2495ec70e3c304052c747446e86813425d92efff755594"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/ru/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "199a24c6012f693770cf88d8e7e043782c4c172c1fab42f8979d232ddb8075ad"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/hi/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "afac67604c63ad0b9e0e93b3c392271779a52522cbd4c8701d64b45ab176d587"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/hi/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "2d42584a78793c7329067ff9797c0ce7e8a5bb413661914ba954a670367e78e0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/zh/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "d7a869a1db4b4a99c6531921635d05c4169b93cb6ccc65d5e46450d7bc9128a6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/zh/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "84165b19010894e3b8a5ca49b5e1417125be3ce87187306de4dbb89f108bffcc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/de/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "33ec45050d504dad77dff56f92f0d1c7487e67dc0c5c5114735502d9cab511cb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/de/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "f28ef1d6354c16836bf8b16e98f8958b044a21c92ca514c41ade21b12e04361a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/tr/README.md",
+      "line": 256,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "e35af3eb719d66125a3a00680a7b9b42a4b0429ff188737f56230b6bab80bec0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/tr/QUICKSTART.md",
+      "line": 15,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "6a65a513a429778f2647fc85cb8e12e7763abb14f73bf3a156bb9b98aa85784f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/ko/README.md",
+      "line": 284,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "b3ccdca9b8068aef534bd542b5e5386a1fab563f8b87bd3ed16f40d6c94dfea6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/i18n/ko/QUICKSTART.md",
+      "line": 17,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "e9a3d04acaf6da27f82a02ae681c2a06a48ce38d4044be90b18ae2d9746042f8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docs/10-models-va-engine.md",
+      "line": 152,
+      "evidence": "curl -fsSL https://x.ai/cli/install.sh | bash",
+      "file_sha256": "1f5f21a693b8ab331f788dd55af2277787a190ed6c56cb980a3b1454140f2b45"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/CHANGELOG.md",
+      "line": 303,
+      "evidence": "curl -fsSL https://git.javisos.com/dl/muse/latest/install.sh | sh",
+      "file_sha256": "fcb6711745d3d31fe299a93e45c3e7541c1788203fb224a3441e6f8e98844690"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/DEPLOY.en.md",
+      "line": 54,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "4833a18e01e4150ab12e50634829b3d64b190a6296d1417b9dae7768a51f553b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/QUICKSTART.md",
+      "line": 14,
+      "evidence": "curl -fsSL https://git.javisos.com/javis-os/raw/packaging/macos/get-javis.sh | b",
+      "file_sha256": "e31ea29469452b55f896717f09b6d9436ceb96f9dcebb2cc03b33a1e173ed490"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docker/entrypoint.sh",
+      "line": 117,
+      "evidence": "curl -fsSL --max-time 300 \"$3\" | bash",
+      "file_sha256": "9205ed9e586598af103f9542ed1013f3ebca21d2d7b823f14d8e1c68ae182f2c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "javis-os-9698d133dd169628c9a881eeb64ab708b36c5fed/docker/entrypoint.sh",
+      "line": 117,
+      "evidence": "curl -fsSL --max-time 300 \"$3\" | bash",
+      "file_sha256": "9205ed9e586598af103f9542ed1013f3ebca21d2d7b823f14d8e1c68ae182f2c"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "git.javisos.com, mcp.context7.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "0.0.0.0",
+    "127.0.0.1",
+    "169.254.169.254",
+    "192.168.1.20",
+    "a.b",
+    "a.vn",
+    "ai.google.dev",
+    "antigravity.google",
+    "api.anthropic.com",
+    "api.apify.com",
+    "api.deepseek.com",
+    "api.elevenlabs.io",
+    "api.example.com",
+    "api.github.com",
+    "api.groq.com",
+    "api.ipify.org",
+    "api.openai.com",
+    "api.search.brave.com",
+    "api.tavily.com",
+    "api.telegram.org",
+    "api.ten-dich-vu.com",
+    "api.weixin.qq.com",
+    "astral.sh",
+    "auth.openai.com",
+    "bot-api.zaloplatforms.com",
+    "botcake.io",
+    "calendarmcp.googleapis.com",
+    "cdn.jsdelivr.net",
+    "chat.zalo.me",
+    "chatgpt.com",
+    "chatmcp.googleapis.com",
+    "claude.ai",
+    "codeload.github.com",
+    "crm.example.com",
+    "developers.facebook.com",
+    "discord.com",
+    "docs.astral.sh",
+    "docs.google.com",
+    "docsmcp.googleapis.com",
+    "domain.com",
+    "drivemcp.googleapis.com",
+    "elevenlabs.io",
+    "generativelanguage.googleapis.com",
+    "git-scm.com",
+    "git.javisos.com",
+    "github.com",
+    "gmailmcp.googleapis.com",
+    "graph.facebook.com",
+    "graph.threads.net",
+    "html.duckduckgo.com",
+    "icanhazip.com",
+    "ifconfig.me",
+    "integrate.api.nvidia.com",
+    "ipinfo.io",
+    "javis.example.com",
+    "javis.srv",
+    "javisos.com",
+    "learn.microsoft.com",
+    "lucide.dev",
+    "mcp.context7.com",
+    "mcp.facebook.com",
+    "mcp.spacemail.com",
+    "nodejs.org",
+    "oauth.zaloapp.com",
+    "ollama.com",
+    "ollama.mien-cua-toi.com",
+    "open.feishu.cn",
+    "open.larksuite.com",
+    "openapi.zalo.me",
+    "openrouter.ai",
+    "people.googleapis.com",
+    "purl.org",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "schemas.openxmlformats.org",
+    "script.google.com",
+    "sheetsmcp.googleapis.com",
+    "slack.com",
+    "slidesmcp.googleapis.com",
+    "substack.com",
+    "tasksmcp.googleapis.com",
+    "ten-mien.com",
+    "threads.net",
+    "vi.wikipedia.org",
+    "www.apache.org",
+    "www.apple.com",
+    "www.cloudflare.com",
+    "www.facebook.com",
+    "www.google.com",
+    "www.googleapis.com",
+    "www.instagram.com",
+    "www.python.org",
+    "www.reddit.com",
+    "www.threads.net",
+    "www.w3.org",
+    "www.youtube.com",
+    "x.ai",
+    "x.com",
+    "your-javis.example.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
