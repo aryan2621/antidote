@@ -1,0 +1,792 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "abasis-ltd/gtfs.guru",
+    "version": "b864508cc542745b0976f9c736f58f4d8732096a",
+    "download": "https://codeload.github.com/abasis-ltd/gtfs.guru/tar.gz/b864508cc542745b0976f9c736f58f4d8732096a"
+  },
+  "archive_sha256": "3493415691f03572a0612906481fc6b7816d316883b1d410d2378ffb45defd3c",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/deploy/HETZNER.md",
+      "line": 51,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "6c18e67710de61cd7d2aec71aa5a63151e173f70fddb3352961e547bc2ec6ffd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/deploy/hetzner-setup.sh",
+      "line": 5,
+      "evidence": "curl -sSL https://raw.githubusercontent.com/YOUR_REPO/deploy/hetzner-setup.sh | ",
+      "file_sha256": "81c8a75ce935b16d6a808c68e08ddcefbf2b5e6c0ec84433b4a0fb54ceeae441"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/deploy/hetzner-setup.sh",
+      "line": 40,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "81c8a75ce935b16d6a808c68e08ddcefbf2b5e6c0ec84433b4a0fb54ceeae441"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 714,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 750,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 822,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 996,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 1254,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 1746,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 2202,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/windows-schema.json",
+      "line": 2376,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "f8effcbe275c2ddfb87a9e7ccfa97426965902e33aca06d446ab9b6e54d501f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 714,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 750,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 822,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 996,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 1254,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 1746,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 2202,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 2376,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/macOS-schema.json",
+      "line": 2514,
+      "evidence": "p=0.93 Enables the install command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Enables the install command without any pre-configured scope.",
+      "file_sha256": "996acfe9421f83bfe806e87d3ebd4df74b79cead378ea512db2d125861b81ce0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 239,
+      "evidence": "p=0.93 The name for this allowed shell command configuration.\\u{a}\\u{a}This name will be used i",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 714,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 750,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 822,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 996,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 642,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 1254,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 1746,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 2202,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 2376,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_gui/gen/schemas/desktop-schema.json",
+      "line": 2514,
+      "evidence": "p=0.93 Enables the install command without any pre-configured scope.",
+      "file_sha256": "a3014a27fa9f249c0a4351bddade80b929f2c07049259c92eeaba6e511623c9b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/crates/gtfs_validator_core/notice_metadata.json",
+      "line": 6328,
+      "evidence": "p=0.99 For in-seat transfers, we expect the stop to be the last stop-time in the trip s",
+      "file_sha256": "3541624f73f8cb32e4270408e10842e94c939b7978c1acc8bd0f48227337a0f6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/README.md",
+      "line": 74,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/abasis-ltd/gtfs.guru/main/scripts/i",
+      "file_sha256": "35032e9642cdda78468e809768c58805a6eb183d599ba30505b22e6941b99cd4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/docs/wasm.md",
+      "line": 282,
+      "evidence": "curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh",
+      "file_sha256": "1b9dd464d35047884feb2efa8977f8954bf7216c5ec1b8f53427234b19353ca6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/docs/index.md",
+      "line": 39,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/abasis-ltd/gtfs.guru/main/scripts/i",
+      "file_sha256": "506ca4afeee958621019cfc3ff8320d00eaa04fbe811dd870a0304c67e19b088"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/docs/usage.md",
+      "line": 237,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/abasis-ltd/gtfs.guru/main/scripts/i",
+      "file_sha256": "94033f413714597e907adfb1aad84e81de11c63d973347e89e63a0f1b6cfeeb1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/docs/installation.md",
+      "line": 42,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/abasis-ltd/gtfs.guru/main/scripts/i",
+      "file_sha256": "62bd7c0e6ba400958fcae2024fda6fde3fb341a9778742e171ba6dd22d5a35d5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/website/gtfs-validation-ci.html",
+      "line": 150,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/abasis-ltd/gtfs.guru/main/scripts/i",
+      "file_sha256": "39f5d2ddd1a30b3d097dc16f1ac44255a58c982af821164f883f68dfac61d976"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/website/llms.txt",
+      "line": 74,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/abasis-ltd/gtfs.guru/main/scripts/i",
+      "file_sha256": "36c57e41fc88cc248a0a9c961e87c2b148ac5b0e062fbf1a49755317de8ee6cd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/scripts/build-wasm.sh",
+      "line": 17,
+      "evidence": "curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh",
+      "file_sha256": "d7b0ef201b3c4b887a41291f89ea1395b6645f2b32d2758b3b484a13339830f5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/scripts/build-wasm.sh",
+      "line": 17,
+      "evidence": "curl https://rustwasm.github.io/wasm-pack/installer/init.sh -sSf | sh",
+      "file_sha256": "d7b0ef201b3c4b887a41291f89ea1395b6645f2b32d2758b3b484a13339830f5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "gtfs.guru-b864508cc542745b0976f9c736f58f4d8732096a/scripts/deploy-to-hetzner.sh",
+      "line": 70,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "340595dd52e0f33e8b76580438831f44ed4cd07a17d9ba6f473923440f5bc9f4"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "169.254.169.254",
+    "abasis-ltd.github.io",
+    "abasis.ai",
+    "agent-plugins.org",
+    "already-fixed.com",
+    "analytics.gtfs.guru",
+    "another.com",
+    "api.indexnow.org",
+    "api.linear.app",
+    "bugs.chromium.org",
+    "bugzilla.mozilla.org",
+    "cdn.jsdelivr.net",
+    "cdn.mbta.com",
+    "commons.apache.org",
+    "console.hetzner.cloud",
+    "crates.io",
+    "data.pid.cz",
+    "developer.scmetro.org",
+    "developers.google.com",
+    "docs.oracle.com",
+    "docs.rs",
+    "earth.google.com",
+    "en.wikipedia.org",
+    "es.wikipedia.org",
+    "example.com",
+    "example.org",
+    "example1.com",
+    "example2.com",
+    "files.mobilitydatabase.org",
+    "fonts.googleapis.com",
+    "gateway.carris.pt",
+    "get.docker.com",
+    "github.com",
+    "google.com",
+    "gtfs-validator.mobilitydata.org",
+    "gtfs.guru",
+    "gtfs.org",
+    "gtfs.ovapi.nl",
+    "gtfs.yourdomain.com",
+    "gtfsscorecard.org",
+    "help.openai.com",
+    "html.spec.whatwg.org",
+    "img.shields.io",
+    "json-schema.org",
+    "kingcounty.gov",
+    "leafletjs.com",
+    "linear.app",
+    "mobilitydata.org",
+    "mobilitydatabase.org",
+    "modelcontextprotocol.io",
+    "mybus.com",
+    "mydomain.dev",
+    "nycferry.connexionz.net",
+    "oregon-gtfs.trilliumtransit.com",
+    "pid.cz",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "routes.com",
+    "rustup.rs",
+    "rustwasm.github.io",
+    "schema.org",
+    "schema.tauri.app",
+    "schemas.android.com",
+    "scripts.sil.org",
+    "shields.io",
+    "site.com",
+    "spdx.org",
+    "stops.com",
+    "support.claude.com",
+    "tauri.app",
+    "tiles.openfreemap.org",
+    "time.certum.pl",
+    "transportnsw.info",
+    "trimet.org",
+    "unpkg.com",
+    "urlpattern.spec.whatwg.org",
+    "vbb.de",
+    "www.a.com",
+    "www.apache.org",
+    "www.apple.com",
+    "www.b.com",
+    "www.c.com",
+    "www.contributor-covenant.org",
+    "www.example-transit.org",
+    "www.example.com",
+    "www.iana.org",
+    "www.javadoc.io",
+    "www.mass.gov",
+    "www.metroinfo.co.nz",
+    "www.opengis.net",
+    "www.openstreetmap.org",
+    "www.rfc-editor.org",
+    "www.sfmta.com",
+    "www.sitemaps.org",
+    "www.stm.info",
+    "www.w3.org",
+    "your-org.github.io",
+    "yourdomain.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

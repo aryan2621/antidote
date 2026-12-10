@@ -1,0 +1,107 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@asitis/mcp",
+    "version": "0.4.9",
+    "download": null
+  },
+  "archive_sha256": "4fec507d38ccb566537273fb54842a5567329a591aa84d09f04495de02c9dc8b",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "package/dist/asitis.mjs",
+      "line": 170,
+      "evidence": "~/.ssh",
+      "file_sha256": "1287460e9dda5b1357f230af40ea72eb371ee9be4c4f9433eacb77b25f97a254"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/asitis.mjs",
+      "line": 170,
+      "evidence": "wget|bash",
+      "file_sha256": "1287460e9dda5b1357f230af40ea72eb371ee9be4c4f9433eacb77b25f97a254"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "package/dist/asitis-mcp.mjs",
+      "line": 245,
+      "evidence": "~/.ssh",
+      "file_sha256": "3ab4e93277857f6dc57a5f00a4d7b7596a060c0bddf0b45c58d02e1688b9f6f5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/asitis-mcp.mjs",
+      "line": 245,
+      "evidence": "wget|bash",
+      "file_sha256": "3ab4e93277857f6dc57a5f00a4d7b7596a060c0bddf0b45c58d02e1688b9f6f5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/CHANGELOG.md",
+      "line": 121,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "1504bd32dc841c4b91a80f119ceb49681d1484bc08dbbb5c19516bc9ea0bec74"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "kiro.dev",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "agents.md",
+    "agentskills.io",
+    "antigravity.google",
+    "apiiro.com",
+    "arxiv.org",
+    "asitis.app",
+    "code.claude.com",
+    "code.visualstudio.com",
+    "cursor.com",
+    "docs.cline.bot",
+    "docs.devin.ai",
+    "docs.github.com",
+    "git-scm.com",
+    "github.blog",
+    "github.com",
+    "img.shields.io",
+    "invariantlabs.ai",
+    "json-schema.org",
+    "json.schemastore.org",
+    "keepachangelog.com",
+    "kiro.dev",
+    "learn.chatgpt.com",
+    "nvd.nist.gov",
+    "platform.claude.com",
+    "pubs.opengroup.org",
+    "raw.githubusercontent.com",
+    "semver.org",
+    "snyk.io",
+    "spec.commonmark.org",
+    "trojansource.codes",
+    "www.aikido.dev",
+    "www.pillar.security",
+    "www.rfc-editor.org",
+    "www.unicode.org",
+    "yaml.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
