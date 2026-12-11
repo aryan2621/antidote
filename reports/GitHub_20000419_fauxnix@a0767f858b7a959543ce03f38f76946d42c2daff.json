@@ -1,0 +1,44 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "20000419/fauxnix",
+    "version": "a0767f858b7a959543ce03f38f76946d42c2daff",
+    "download": "https://codeload.github.com/20000419/fauxnix/tar.gz/a0767f858b7a959543ce03f38f76946d42c2daff"
+  },
+  "archive_sha256": "0dcda2f77fe043d6c182274d1690d99e799bcffd23486c17cb1dcaaa3c3ba161",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "fauxnix-a0767f858b7a959543ce03f38f76946d42c2daff/src/commands/gzip-node.ts",
+      "line": 89,
+      "evidence": "eval(Buffer.from(",
+      "file_sha256": "9a27a26e10828afd14d0c32b146810462364748df95495c22ae697e6dc328558"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "169.254.169.254",
+    "api.github.com",
+    "example.com",
+    "files.example",
+    "github.com",
+    "glama.ai",
+    "host.example",
+    "img.shields.io",
+    "learn.microsoft.com",
+    "nodejs.org",
+    "opencode.ai",
+    "opencollective.com",
+    "registry.npmjs.org",
+    "tidelift.com",
+    "www.gnu.org",
+    "www.npmjs.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

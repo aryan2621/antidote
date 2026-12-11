@@ -1,0 +1,45 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "nadrojlabs/samekit",
+    "version": "adea9bce0b0ef01847b908886595608dd998143b",
+    "download": "https://codeload.github.com/nadrojlabs/samekit/tar.gz/adea9bce0b0ef01847b908886595608dd998143b"
+  },
+  "archive_sha256": "b6e6addb1b07315792153f5a755b008c190b054a68c338dff9b9db0c0d3a36f7",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "samekit-adea9bce0b0ef01847b908886595608dd998143b/install.sh",
+      "line": 135,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "f7983f8e03d1b7db3163a1c957d08b46aa4a473dfd515cf0e85b7687ec86175d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "samekit-adea9bce0b0ef01847b908886595608dd998143b/README.md",
+      "line": 50,
+      "evidence": "curl -fsSL https://samekit.dev/install.sh | sh",
+      "file_sha256": "5349518068d3758776280352f094e70438fb3393f1fde27dbeb77827b6d57a6b"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "app.localhost",
+    "docs.livekit.io",
+    "github.com",
+    "github.com.helper",
+    "img.shields.io",
+    "mcp.atlassian.com",
+    "mcp.linear.app",
+    "samekit.dev",
+    "www.apple.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

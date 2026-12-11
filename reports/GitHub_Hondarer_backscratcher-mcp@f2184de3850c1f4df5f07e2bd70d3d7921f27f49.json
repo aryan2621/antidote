@@ -1,0 +1,76 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "Hondarer/backscratcher-mcp",
+    "version": "f2184de3850c1f4df5f07e2bd70d3d7921f27f49",
+    "download": "https://codeload.github.com/Hondarer/backscratcher-mcp/tar.gz/f2184de3850c1f4df5f07e2bd70d3d7921f27f49"
+  },
+  "archive_sha256": "48110a2872f2e628246ff6263ccfaf9b3770df0a9738db8a5c20e7b8dafddcb3",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "backscratcher-mcp-f2184de3850c1f4df5f07e2bd70d3d7921f27f49/docs/prompts/past/261105-wsl-connection-validation.md",
+      "line": 19,
+      "evidence": "base64 -d \\| sh",
+      "file_sha256": "2a1596b17eb109ad7d1e56786c2466c48fde36049e4190be321a160ed4c39262"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "antigravity.google, other.internal, svc.internal, www.example.com, x.ai",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "10.0.0.5",
+    "10.1.2.3",
+    "127.0.0.1",
+    "allowed.example",
+    "antigravity.google",
+    "api.github.com",
+    "api.internal",
+    "api.x.ai",
+    "automatic.proxy",
+    "changed.example",
+    "code.claude.com",
+    "code.visualstudio.com",
+    "denied.example",
+    "devblogs.microsoft.com",
+    "docs.github.com",
+    "encoding.spec.whatwg.org",
+    "example.com",
+    "github.com",
+    "go.dev",
+    "hondarer-soft.com",
+    "intranet.internal.example",
+    "kaweah.freedombox.rocks",
+    "learn.chatgpt.com",
+    "learn.microsoft.com",
+    "main.vscode-cdn.net",
+    "man7.org",
+    "open-vsx.org",
+    "other.internal",
+    "proxy-a.example.com",
+    "proxy.example",
+    "proxy.golang.org",
+    "public.example",
+    "secret-destination.example",
+    "secure-proxy.example",
+    "svc.internal",
+    "update.code.visualstudio.com",
+    "www.example.com",
+    "www.openssh.org",
+    "x.ai",
+    "x.internal.example"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

@@ -1,0 +1,95 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "Lynrando/Mote",
+    "version": "c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b",
+    "download": "https://codeload.github.com/Lynrando/Mote/tar.gz/c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b"
+  },
+  "archive_sha256": "f42c9834e8f70b8bdb53da794b3927c44c3b9d8fcc02ed1792c9fe476ab5143c",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/skills/mote/SKILL.md",
+      "line": 15,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/Lynrando/Mote/main/scripts/install_",
+      "file_sha256": "8298be337c16faef9857e20ff6184d7c196bb3ea13cd8ec5e7b3e02038671ce1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/README.md",
+      "line": 157,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/Lynrando/Mote/main/scripts/install_",
+      "file_sha256": "5c4218c8b6ba1d1480fb63cb10c94ba19f67de62e2b7a17a2f3988060592e9e7"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/README.md",
+      "line": 172,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "5c4218c8b6ba1d1480fb63cb10c94ba19f67de62e2b7a17a2f3988060592e9e7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/scripts/install_cli.sh",
+      "line": 10,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/Lynrando/Mote/main/scripts/install_",
+      "file_sha256": "146ee36b5b6772fd5774422a8e7f371a1a190b28b3702f5437ac62b4b4a6de5c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/scripts/install_macos.sh",
+      "line": 12,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/Lynrando/Mote/main/scripts/install_",
+      "file_sha256": "fbef81e0d53294de570aab17949a6b52458e46c5f7f57f38c7f5ad0c54b49573"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/scripts/install_macos.sh",
+      "line": 250,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "fbef81e0d53294de570aab17949a6b52458e46c5f7f57f38c7f5ad0c54b49573"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "Mote-c3a442a78fd93ad46a2fcf428f1c3e9176b4af0b/internal/ui/shell/settings_view.go",
+      "line": 3232,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/Lynrando/Mote/main/scripts/install_",
+      "file_sha256": "f08e654fc7a619251223925a04c485210ef601c92602efa3c9ee44ca5b30ae2b"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "acme.example",
+    "api.github.com",
+    "docs.mote.app",
+    "en.wikipedia.org",
+    "evil.example",
+    "example.com",
+    "example.org",
+    "github.com",
+    "go.dev",
+    "img.shields.io",
+    "mote.dev",
+    "raw.githubusercontent.com",
+    "www.apple.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

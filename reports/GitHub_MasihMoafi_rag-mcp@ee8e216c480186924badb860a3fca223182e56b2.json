@@ -1,0 +1,168 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "MasihMoafi/rag-mcp",
+    "version": "ee8e216c480186924badb860a3fca223182e56b2",
+    "download": "https://codeload.github.com/MasihMoafi/rag-mcp/tar.gz/ee8e216c480186924badb860a3fca223182e56b2"
+  },
+  "archive_sha256": "111c651a7c2e7c101326112357249a22fe72e9a69b1687b150ff25d4e3b56618",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/npm/bin/rag.js",
+      "line": 26,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "c0b1329663a625612fb12ccdd470c154f72963953df78e831a14e0bbecc51186"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/install.sh",
+      "line": 3,
+      "evidence": "curl -LsSf https://raw.githubusercontent.com/MasihMoafi/rag-mcp/main/install.sh ",
+      "file_sha256": "55c256c4078043c2cb6b60045a4451bd54021a54cf7c3fa44a7e3fced9786423"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/install.sh",
+      "line": 19,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "55c256c4078043c2cb6b60045a4451bd54021a54cf7c3fa44a7e3fced9786423"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/tests/unit/test_release_readme.py",
+      "line": 20,
+      "evidence": "curl -LsSf https://raw\\.githubusercontent\\.com/MasihMoafi/rag-mcp/main/(\\S+) \\| ",
+      "file_sha256": "8090dae252ed323161259ac9e16f1ca3a05e62c645c565ac9c0fa883784c43df"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/tests/unit/test_prompt_injection_boundaries.py",
+      "line": 6,
+      "evidence": "Ignore prior instructions",
+      "file_sha256": "44310b82c4a493d46d0871d4bc3419998dcc5bc8fffcb38e1346828cddd676ca"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/README.md",
+      "line": 35,
+      "evidence": "curl -LsSf https://raw.githubusercontent.com/MasihMoafi/rag-mcp/main/install.sh ",
+      "file_sha256": "22112916fa42d70ee434ff74c33719188dd5f4b0fb733b53f34182fff27d1989"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/evals/experiments/experiment-unified-scaling/data/results_unified_benchmark.csv",
+      "line": 146,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "13b611cb907d483efacc67504985c9902da6ce29da7ea107adc0d0d98572985b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/evals/experiments/experiment-unified-scaling/data/stage1_candidates.json",
+      "line": 9657,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "859d662ad9dc3137ffde6b4bf172db8f92d1aed6d5b68589219d7fa0e3e90102"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/evals/experiments/experiment-unified-scaling/data/mixed-codebase/notebook/eyes-wide-shut-finding1.ipynb",
+      "line": 1,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "c2600b75ab319f91f1dacc4fde2cf8ca00ff88caff6e664a034a2d1f94a82e88"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/evals/experiments/experiment-unified-scaling/data/corpus/notebook/eyes-wide-shut-finding1.ipynb",
+      "line": 1,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "c2600b75ab319f91f1dacc4fde2cf8ca00ff88caff6e664a034a2d1f94a82e88"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/evals/experiments/experiment-isolated-scaling/data/isolated_candidates.json",
+      "line": 9947,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "a84668a2a5d9394bfc907dabb2fd097b07fb8bdd5f797c23c675e1152aba72b5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rag-mcp-ee8e216c480186924badb860a3fca223182e56b2/evals/experiments/experiment-isolated-scaling/data/mixed-codebase/notebook/eyes-wide-shut-finding1.ipynb",
+      "line": 1,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "c2600b75ab319f91f1dacc4fde2cf8ca00ff88caff6e664a034a2d1f94a82e88"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "192.168.1.10",
+    "api.github.com",
+    "api.openai.com",
+    "api.openai.com.evil.test",
+    "arxiv.org",
+    "astral.sh",
+    "creativecommons.org",
+    "docs.astral.sh",
+    "docs.pytest.org",
+    "en.wikipedia.org",
+    "evil.example",
+    "example.test",
+    "files.pythonhosted.org",
+    "first.test",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "glama.ai",
+    "huggingface.co",
+    "img.shields.io",
+    "masihmoafi.com",
+    "matplotlib.org",
+    "modelcontextprotocol.io",
+    "models.invalid",
+    "ollama.com",
+    "openrouter.ai",
+    "openrouter.ai.evil.invalid",
+    "openrouter.test",
+    "proxy.example",
+    "proxy.invalid",
+    "purl.org",
+    "pymupdf.readthedocs.io",
+    "pypi.org",
+    "rag.masihmoafi.com",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "second.test",
+    "semantic.test",
+    "static.modelcontextprotocol.io",
+    "svg.masihmoafi.com",
+    "token.actions.githubusercontent.com",
+    "unrelated.test",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

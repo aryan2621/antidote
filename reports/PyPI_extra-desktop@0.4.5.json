@@ -1,0 +1,116 @@
+{
+  "item": {
+    "source": "pypi",
+    "ecosystem": "PyPI",
+    "name": "extra-desktop",
+    "version": "0.4.5",
+    "download": null
+  },
+  "archive_sha256": "a8068092e654cc2732edcd323465baa02b21c81a07efb7a2131a3dab9064894a",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "extra_desktop-0.4.5/PKG-INFO",
+      "line": 168,
+      "evidence": "curl -sSL https://extra.yantraos.com/install.sh | bash",
+      "file_sha256": "d5d63526f38cc72a8e5f289c224a9b570f8256e3c99eb18128db61cf6aaf17b8"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "extra_desktop-0.4.5/tests/test_evolution.py",
+      "line": 212,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "534ceb14f565fd93404f8a819626f384df842a406bac556b57808639f62ab3ea"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "extra_desktop-0.4.5/src/extra/fastpath/cdp_attach.py",
+      "line": 19,
+      "evidence": "without telling the user",
+      "file_sha256": "907421abe0633b41164cc5cadec3af69b656e4f18cead53c2a746a842870d0f5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "extra_desktop-0.4.5/src/extra_desktop.egg-info/PKG-INFO",
+      "line": 168,
+      "evidence": "curl -sSL https://extra.yantraos.com/install.sh | bash",
+      "file_sha256": "d5d63526f38cc72a8e5f289c224a9b570f8256e3c99eb18128db61cf6aaf17b8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "extra_desktop-0.4.5/README.md",
+      "line": 87,
+      "evidence": "curl -sSL https://extra.yantraos.com/install.sh | bash",
+      "file_sha256": "b011df19d792e7cb7636a20282d10ecab58c73448effe0a4be874665da876a67"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "api.anthropic.com, api.openai.com, generativelanguage.googleapis.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "anthropic.com",
+    "anysphere.cursor-deeplink",
+    "api.anthropic.com",
+    "api.openai.com",
+    "bold-tiger-extra.trycloudflare.com",
+    "business.facebook.com",
+    "cdn.tailwindcss.com",
+    "chatgpt.com",
+    "customcloud.io",
+    "deepwiki.com",
+    "developers.cloudflare.com",
+    "docs.google.com",
+    "duckduckgo.com",
+    "example.com",
+    "example.invalid",
+    "extra.yantraos.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "glama.ai",
+    "google.com",
+    "hackmd.io",
+    "hkuds.github.io",
+    "html.duckduckgo.com",
+    "img.shields.io",
+    "modelcontextprotocol.io",
+    "pepy.tech",
+    "query1.finance.yahoo.com",
+    "raw.githubusercontent.com",
+    "rf4v1b6vul.execute-api.ap-south-1.amazonaws.com",
+    "s3.ap-south-1.amazonaws.com",
+    "site.com",
+    "static.pepy.tech",
+    "tauri.localhost",
+    "unpkg.com",
+    "www.bing.com",
+    "www.google-analytics.com",
+    "www.google.com",
+    "www.w3.org",
+    "www.youtube.com",
+    "yantra.os",
+    "yantraos.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
