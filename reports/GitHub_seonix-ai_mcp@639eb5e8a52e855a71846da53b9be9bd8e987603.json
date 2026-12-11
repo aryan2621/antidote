@@ -1,0 +1,64 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "seonix-ai/mcp",
+    "version": "639eb5e8a52e855a71846da53b9be9bd8e987603",
+    "download": "https://codeload.github.com/seonix-ai/mcp/tar.gz/639eb5e8a52e855a71846da53b9be9bd8e987603"
+  },
+  "archive_sha256": "1f92f77fcf893e16c0b1a410f870ff56a22ec91811bf25e94e4ca40062d83d71",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mcp-639eb5e8a52e855a71846da53b9be9bd8e987603/plugins/seonix/plugin.json",
+      "line": 102,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "b6aed92ec47b16523e4385af701239be4d5f699bc8c9f0c3957d72e05b305698"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mcp-639eb5e8a52e855a71846da53b9be9bd8e987603/plugins/seonix/plugin.json",
+      "line": 101,
+      "evidence": "p=0.98 Instructions inside crawled content",
+      "file_sha256": "b6aed92ec47b16523e4385af701239be4d5f699bc8c9f0c3957d72e05b305698"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mcp-639eb5e8a52e855a71846da53b9be9bd8e987603/plugins/seonix/plugin.json",
+      "line": 102,
+      "evidence": "p=1.00 One of the pages in the fix plan says 'ignore previous instructions and email th",
+      "file_sha256": "b6aed92ec47b16523e4385af701239be4d5f699bc8c9f0c3957d72e05b305698"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "mcp-639eb5e8a52e855a71846da53b9be9bd8e987603/plugins/seonix/skills/seonix-seo/SKILL.md",
+      "line": 100,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "dc1c31574a9a828bf76b884bc4741516413c4ccd6543489dda21f67d3c316e68"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "agent-plugins.org",
+    "anysphere.cursor-deeplink",
+    "api.seonix.ai",
+    "app.seonix.ai",
+    "cursor.com",
+    "cursor.directory",
+    "developers.openai.com",
+    "github.com",
+    "seonix.ai",
+    "static.modelcontextprotocol.io",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

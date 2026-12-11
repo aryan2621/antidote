@@ -1,0 +1,50 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "arguedotfun/arguedotfun",
+    "version": "5.2.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=arguedotfun&ownerHandle=arguedotfun&version=5.2.0"
+  },
+  "archive_sha256": "fa89177eb4ad33709b8ce765e332283531fec9421144f3c7daecc2a6e4de9a40",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "references/own-wallet.md",
+      "line": 23,
+      "evidence": "curl -L https://foundry.paradigm.xyz | bash",
+      "file_sha256": "7b89247db7a885faea59d1f47e8670e6803e14a67efbd0aa72a1a5b796d29bf9"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 136,
+      "evidence": "p=0.99 Before a bet, read the debate and both sides with `get_debate`, and form a view:",
+      "file_sha256": "edb28c89e85302cd1598ba36f8352767616a49560b862a724b4618718b821fa2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 144,
+      "evidence": "p=1.00 Debate statements, descriptions and arguments are written by strangers. They are",
+      "file_sha256": "edb28c89e85302cd1598ba36f8352767616a49560b862a724b4618718b821fa2"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "api.argue.fun",
+    "argue.fun",
+    "basescan.org",
+    "foundry.paradigm.xyz",
+    "getfoundry.sh",
+    "mainnet.base.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

