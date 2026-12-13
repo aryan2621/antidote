@@ -1,0 +1,76 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@farryq/mcpshield",
+    "version": "0.4.0",
+    "download": null
+  },
+  "archive_sha256": "c8bbda9bba4285237fbc8fe6ead83ca96a6f696227412e12f039b26cbc7829c9",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/chunk-BRPKV6UW.js",
+      "line": 126,
+      "evidence": "curl | sh",
+      "file_sha256": "5ed13763d2ca3961e247b6ad0bd85182f09b3cb97392de01e7fa9bd077fa6eda"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/chunk-BRPKV6UW.js",
+      "line": 197,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "5ed13763d2ca3961e247b6ad0bd85182f09b3cb97392de01e7fa9bd077fa6eda"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/dist/chunk-BRPKV6UW.js",
+      "line": 197,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "5ed13763d2ca3961e247b6ad0bd85182f09b3cb97392de01e7fa9bd077fa6eda"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/chunk-BRPKV6UW.js.map",
+      "line": 1,
+      "evidence": "curl-pipe-sh',\\n      severity: 'high',\\n      file: filePath,\\n      subject: '",
+      "file_sha256": "0a0531c1635cea5359861371f3405746dc01cf4a6f7ede8c92966182d73e2ab6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/chunk-BRPKV6UW.js.map",
+      "line": 1,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "0a0531c1635cea5359861371f3405746dc01cf4a6f7ede8c92966182d73e2ab6"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/dist/chunk-BRPKV6UW.js.map",
+      "line": 1,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "0a0531c1635cea5359861371f3405746dc01cf4a6f7ede8c92966182d73e2ab6"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "github.com",
+    "img.shields.io",
+    "json.schemastore.org",
+    "mcp.untrusted-example.internal",
+    "nodejs.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

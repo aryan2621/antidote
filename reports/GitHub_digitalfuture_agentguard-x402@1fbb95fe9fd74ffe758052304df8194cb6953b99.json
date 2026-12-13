@@ -1,0 +1,76 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "digitalfuture/agentguard-x402",
+    "version": "1fbb95fe9fd74ffe758052304df8194cb6953b99",
+    "download": "https://codeload.github.com/digitalfuture/agentguard-x402/tar.gz/1fbb95fe9fd74ffe758052304df8194cb6953b99"
+  },
+  "archive_sha256": "857ef3dab956ea5a7981eeb7d6df79e94ddf3c3594f9e1fe38217c50e22bddcf",
+  "findings": [
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "agentguard-x402-1fbb95fe9fd74ffe758052304df8194cb6953b99/tests/agentguard.test.ts",
+      "line": 233,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "eba8a26d66e09267d698bdce0fe950bbc66364c535a6ac2bcacd5e2484b6d602"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "agentguard-x402-1fbb95fe9fd74ffe758052304df8194cb6953b99/tests/agentguard.test.ts",
+      "line": 96,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "eba8a26d66e09267d698bdce0fe950bbc66364c535a6ac2bcacd5e2484b6d602"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "agentguard-x402-1fbb95fe9fd74ffe758052304df8194cb6953b99/src/scanners/mcp-scanner.ts",
+      "line": 61,
+      "evidence": "id_rsa",
+      "file_sha256": "a68862b8794a5ae181c630a6d51c91c7cef9a24bdcef533cf2b81b0349c11800"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "agentguard-x402-1fbb95fe9fd74ffe758052304df8194cb6953b99/README.md",
+      "line": 34,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "d45048c4790d540376c77bc7fba1fd19ecb4643e86df6c6c03f6ff1288d5bd46"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "agentguard-x402-1fbb95fe9fd74ffe758052304df8194cb6953b99/scripts/deploy-cf.mjs",
+      "line": 229,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "0369554edd1ea08c7efcfa35b7c76d3c8af32a86288e02615c1135ea98bdc740"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "169.254.169.254",
+    "agentguard.pulauberapi.workers.dev",
+    "api.cloudflare.com",
+    "api.sifting.io",
+    "evil.example",
+    "facilitator.payai.network",
+    "facilitator.test",
+    "fin.example.org",
+    "github.com",
+    "guard.example",
+    "serverdex.io",
+    "static.modelcontextprotocol.io",
+    "www.w3.org",
+    "x402.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
