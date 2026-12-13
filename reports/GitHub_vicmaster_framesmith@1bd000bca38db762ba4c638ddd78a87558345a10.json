@@ -1,0 +1,73 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "vicmaster/framesmith",
+    "version": "1bd000bca38db762ba4c638ddd78a87558345a10",
+    "download": "https://codeload.github.com/vicmaster/framesmith/tar.gz/1bd000bca38db762ba4c638ddd78a87558345a10"
+  },
+  "archive_sha256": "d0e4abc7a6e06b8f18887b91e0f4839b8da1b39c2bec36f1b0aac007e5380e63",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "framesmith-1bd000bca38db762ba4c638ddd78a87558345a10/src/screenshot.ts",
+      "line": 38,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "05d791c0505f286d49143aa851205c02382e700826863231205691821e2e02e4"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "api.example.com, api.nuget.org, code.claude.com, cursor.com, docker.io, example.test, gitlab.com, json-schema.org, mcp-fs.example.com, nodejs.org, pypi.org, static.modelcontextprotocol.io, vscode.dev, www.google.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "api.example.com",
+    "api.nuget.org",
+    "app.local",
+    "cdn.example.com",
+    "code.claude.com",
+    "cursor.com",
+    "docker.io",
+    "evil.example",
+    "example.com",
+    "example.test",
+    "fonts.bunny.net",
+    "fonts.google.com",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "github.com",
+    "gitlab.com",
+    "img.shields.io",
+    "json-schema.org",
+    "leanpub.com",
+    "lucide.dev",
+    "mcp-fs.example.com",
+    "modelcontextprotocol.io",
+    "nodejs.org",
+    "opencollective.com",
+    "opensource.org",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "staging.example.com",
+    "static.modelcontextprotocol.io",
+    "victorvelazquez.dev",
+    "vscode.dev",
+    "www.google.com",
+    "www.magmalabs.io",
+    "www.w3.org",
+    "x.test"
+  ],
+  "install_script": false,
+  "score": "high"
+}
