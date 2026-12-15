@@ -1,0 +1,87 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "piin-dev/piin",
+    "version": "01aa50372b62b2ac501df4b0ff7c663180eed4d3",
+    "download": "https://codeload.github.com/piin-dev/piin/tar.gz/01aa50372b62b2ac501df4b0ff7c663180eed4d3"
+  },
+  "archive_sha256": "174596932f07b8e23218c2ab8e62d25dda88c29d456f7c554797568d9ab772a0",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "piin-01aa50372b62b2ac501df4b0ff7c663180eed4d3/README.zh-CN.md",
+      "line": 26,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/piin-dev/piin/main/scripts/install.",
+      "file_sha256": "b92e057cce335b8af89d3857085d2a5acb32624298b5cb54fc932632eb7e4083"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "piin-01aa50372b62b2ac501df4b0ff7c663180eed4d3/setup.go",
+      "line": 258,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/piin-dev/piin/main/scripts/install.",
+      "file_sha256": "65a9fd0323846240267be6b11cf491987d903ca9b9adb2b4756d52123112ffc5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "piin-01aa50372b62b2ac501df4b0ff7c663180eed4d3/AGENTS.md",
+      "line": 95,
+      "evidence": "p=0.99 Read an applicable skill completely before using it, and reuse that understandin",
+      "file_sha256": "56a944f6905d9b5262138043c21bb78e9be119d74d92fc6df989a6619cd33d0d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "piin-01aa50372b62b2ac501df4b0ff7c663180eed4d3/README.md",
+      "line": 26,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/piin-dev/piin/main/scripts/install.",
+      "file_sha256": "bbe1ef0fd0881a6cf36fe5ef030238aec303f278a4b48607d68044b1a29fe24f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "piin-01aa50372b62b2ac501df4b0ff7c663180eed4d3/docs/deployment.md",
+      "line": 97,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/piin-dev/piin/main/scripts/install.",
+      "file_sha256": "795ff1deb8a304fc7f95cc6d08f436deb1c7d26af72e1c653834823934c69cbd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "piin-01aa50372b62b2ac501df4b0ff7c663180eed4d3/llms.txt",
+      "line": 23,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/piin-dev/piin/main/scripts/install.",
+      "file_sha256": "20a95603eb2a72c9aea3995c1ed31a740a835aa38838ad1de253fabb4d927dac"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.github.com",
+    "attacker.example",
+    "creativecommons.org",
+    "example.test",
+    "github.com",
+    "heydamir.design",
+    "my-host.tailnet.ts.net",
+    "nssm.cc",
+    "piin.dev",
+    "piin.example.com",
+    "raw.githubusercontent.com",
+    "render.com",
+    "www.apache.org",
+    "www.w3.org",
+    "x.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

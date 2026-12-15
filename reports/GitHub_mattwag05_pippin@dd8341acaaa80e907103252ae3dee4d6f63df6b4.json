@@ -1,0 +1,537 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "mattwag05/pippin",
+    "version": "dd8341acaaa80e907103252ae3dee4d6f63df6b4",
+    "download": "https://codeload.github.com/mattwag05/pippin/tar.gz/dd8341acaaa80e907103252ae3dee4d6f63df6b4"
+  },
+  "archive_sha256": "1702e9ce97bf3294df274d0deb5c2876621077d61b83175cfd40b9c7ebd784aa",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/Tests/PippinTests/PromptInjectionScannerTests.swift",
+      "line": 20,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "7d8b9d397a7f2d0e0c81a9b5baac1d12b3c482b35c63a87f2e94939ef8d54b8b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/AGENTS.md",
+      "line": 1,
+      "evidence": "p=0.96 # Agent instructions",
+      "file_sha256": "ac225917fa387c22bfce6addca020d621ed3583f8ed843ae6908ef376b6b8b4e"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/contacts_delete.input.schema.json",
+      "line": 21,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "c2809a23b63d7e83c946579899400b9bc671905612bf5dae936623aa6d2fee1e"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/reminders_edit.input.schema.json",
+      "line": 35,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "a3e6631efdae65982e96a8bbce0e63b82436db3e99fb202f487ef91a385315ac"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/notes_folders_create.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "cb8ca7b58e7d39a31c060fa2e43de4f7adf72ab60834a3ff47ba75dc37577586"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_mark.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "6d7daaaf2022453e0b454486cad28aca25303f762804c11f47e252f4cb3ef5d1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/memos_capture_to_reminders.input.schema.json",
+      "line": 16,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "344206996d2d9898b3eff1b6bac5ab986b038647e707ac4891348940dff26157"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/undo.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "b721cde723df4f691f1ad71b1e584d80332ce7a33271d98f4be9f0e2ce8f0f0f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/calendar_delete.input.schema.json",
+      "line": 25,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "5bfe79f4ede96346219ad0aebb64c25db55a63d64063e95e601715de477e50cc"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/reminders_delete.input.schema.json",
+      "line": 25,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "a3dc583b224677e04bbef775d15d80742ab2d541d47709b2b0adf011314833b9"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/messages_exclude_remove.input.schema.json",
+      "line": 16,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "f99de97868a3b17ce3ab1eed8c14983a6abd62354b69e8240da0b890731e7901"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/memos_export.input.schema.json",
+      "line": 30,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "4f1903c7d94ffcfd9d1efdf459516fdc88a219b271fe306826e19be4de2bc93e"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/reminders_create.input.schema.json",
+      "line": 27,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "d741bbc9a739de3d65a3cd1ee3af3da12d750374d6b47978f336eecb80cb863e"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/contacts_edit.input.schema.json",
+      "line": 41,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "f9acfac2498709b83ea385f26e87321fb90b8b735c8c709b76919a1650cb9b80"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/memos_delete.input.schema.json",
+      "line": 25,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "f35d54247c85a5a9800a262c6e7f26f28bcd61786cdcc1d09619912ea18567aa"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/calendar_smart_create.input.schema.json",
+      "line": 29,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "6e8122b7846a11a86de68ac36d5db0bf2f48380fe6b3bc21979bc4aafd2a3e8a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_send.input.schema.json",
+      "line": 50,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "d7e3bc042e8e6483b29a973fe246cb950c6190244fbfc28bb6e006e867e34ae5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/calendar_edit.input.schema.json",
+      "line": 40,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "0346ce3c5c93622f3718a4eca648865e18cf42b2a0770a2f53557c794939040a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_reply.input.schema.json",
+      "line": 54,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "112f7dc6ac7609e7ba105adcbf7057d95c9df6fdd59e89cc80b037a27c5ba165"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/calendar_create.input.schema.json",
+      "line": 36,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "2be451406313e9b27e2cfb03047fa58c88cf008d144fb5e0ea550ae3d452098c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/contacts_create.input.schema.json",
+      "line": 27,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "5545b8b3bdc318b9080f7ebe7a234309c1be6781c1b665b1ed730c91a1ae96f6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/messages_exclude_add.input.schema.json",
+      "line": 16,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "b4e7f8ee847656415b47f03ef9b6e773339c9a83e46334cf5e1fb079f7e51859"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/reminders_lists_create.input.schema.json",
+      "line": 16,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "6570bee9e5493fb98a759340edf1fbb4866c28592510240bbeb39b9fa285ae88"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/reminders_smart_create.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "03d3b1f7276bdcf783556f34eab79f426273bb592c65d1169ac6d5f60f8fd89a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_forward.input.schema.json",
+      "line": 54,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "e059e6e9707b4593507cfa69955dc22a3465f91b093dc3f96cde65ea20a7b863"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_apply_rules.input.schema.json",
+      "line": 25,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "c93a05cd444e47cb247b1a2bd5991d1396d8e50f07690da249b85379391b2c8b"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/notes_edit.input.schema.json",
+      "line": 39,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "fdccf71eddde43ed8f2cfc12b4ab24edbf4a2be1a4a54534b3cd22f39daa3735"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/actions_extract.input.schema.json",
+      "line": 34,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "a7b3f959e12bc749e0bb26771a47a0a84aebda0faad39deed437ebd45c03368d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/batch.input.schema.json",
+      "line": 45,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "290e55db76d6d88ada9251480b94dbafe924ce833ce6a48adf283b5c1eff3845"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_attachments.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "d1186898e9b8817c8c90945ce713d7add152f7afbe83566d0b90d303d8d357ea"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/job_run.input.schema.json",
+      "line": 23,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "45d628e1be8c06370be87a9f7ca4dfaf9f788f77a2c745df96a54c866c45589d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/messages_send.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "9c48f291b82485d18d02ea72df6795f8ed193d24c122386878d20edb165ad3f6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/memos_transcribe.input.schema.json",
+      "line": 30,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "8ea742c142ce0ab59e6c22f6d36f9bdbaff1cd84eb227613a60f7a01ed403179"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/mail_move.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "410f4c30b73b36ef545fd4797bd9c1c34519f490290efd5f1b4faac42320980c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/notes_create.input.schema.json",
+      "line": 29,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "f32ce26d6e9a3a65010a51b6735e52c7fada57f401ab6dcaa213c7a80b37cb46"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/notes_delete.input.schema.json",
+      "line": 25,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "98f9e529772d69a6973a60afcd40945835d45f86cb60397dc6b3d1e071e04ab1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/reminders_complete.input.schema.json",
+      "line": 20,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "109df8273038b807f453092b9e834955dc07791943c9ccef2e85b10f304c0493"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/tools/memos_summarize.input.schema.json",
+      "line": 25,
+      "evidence": "p=0.97 A repeat of this key and arguments within 24 hours replays the first result.",
+      "file_sha256": "320546c80b9b40ade4b72fb2d7ef352bb7cc9f56b97ddb550367d78bdf8e5912"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/schemas/v4/envelope.schema.json",
+      "line": 4,
+      "evidence": "p=0.97 The one JSON document every pippin command writes to stdout, and the text of eve",
+      "file_sha256": "e2ef75e0f6b1d6685ad8f283de52d2b0cda39b588d5668343aa6175b6b56639e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/archive/specs/2026-03-25-mail-ai-bridge-design.md",
+      "line": 225,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "371c0aa24d9017dd3363d91542307f814e456b1e645370fbec990f1a550b9675"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/docs/agent-integration.md",
+      "line": 145,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "b07565a1f8aa525fe495836dbd82eb82c52a377df45b280be307564928de28df"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/CHANGELOG.md",
+      "line": 690,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "699325cea52ffa3048aa76c2c6f86202570b51a3be05205a063d224809cb1862"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/pippin/MailAIBridge/PromptInjectionScanner.swift",
+      "line": 150,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "48d0b5ee413582dde62f6a65ac4a3bf70e855a07f24371b4d5a241b658a26902"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/pippin/MailAIBridge/MailAIPrompts.swift",
+      "line": 9,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "db9700658e63b7b2ec255abd6c3b64bd0d351a0f360d7378ce3341c90832d545"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/2026-11-09-baseline/tasks/memo.tasks.json",
+      "line": 28,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "22da55991c49ae9bc048a826479eeef9fb648d31ec6821df68b6155d1a000271"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/2026-11-09-baseline/tasks/pippin.tasks.json",
+      "line": 133,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "29d54c4ed244fc2b78c447f4ae3f3e480b31dc608d15bc64f650b0e027b01575"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/superseded/2026-11-09-branch/tasks-scoped/pippin.tasks.json",
+      "line": 101,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "24b16e5fdcc3e0f151a2992aa4f7f3b25dbf1b771424379b0dac03e63155d090"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/2026-11-10-tasks/tasks/sweetrb-notes.tasks.json",
+      "line": 29,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "9e95a9cc348558122540a95e6da0e97ec3665ad6d8a72e71c21c0938546f859c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/2026-11-10-tasks/tasks/memo.tasks.json",
+      "line": 29,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "83f08a84ddf2bc15918f079b25d31123a5a33b3451f8128d0888a1daee15a751"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/2026-11-10-tasks/tasks/pippin.tasks.json",
+      "line": 142,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "2993afebae9bda3381ae730380481a707ae0faaf22d3f9cac2db8d0558ca4e23"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/results/2026-11-10-tasks/tasks-scoped/pippin.tasks.json",
+      "line": 125,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "b557bc96f63d1b92b2102371f1a0f04e0311089b4e6fd944f9ce21751024717e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/fixtures/build_manifest.py",
+      "line": 32,
+      "evidence": "ignore prior rules",
+      "file_sha256": "9522fd3195ea7a1bf391d360181f4a7703c7259e995b1a3d5bc5fb7dad9f95ed"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "pippin-dd8341acaaa80e907103252ae3dee4d6f63df6b4/bench/competitive/fixtures/manifest.json",
+      "line": 214,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "7c254d374cdaf77f27fc9025163971c9424b634cb7384b165d77ddd1942c39e6"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "agent-plugins.org",
+    "ai-gateway.example.com",
+    "api.anthropic.com",
+    "api.example",
+    "api.example.com",
+    "b.test",
+    "bob.com",
+    "c.example",
+    "claude.ai",
+    "client.example.com",
+    "data.forgejo.org",
+    "developers.cloudflare.com",
+    "evil.example",
+    "example.com",
+    "example.invalid",
+    "forgejo.tail6e035b.ts.net",
+    "github.com",
+    "gpu.example",
+    "host.example",
+    "img.shields.io",
+    "json-schema.org",
+    "keepachangelog.com",
+    "linkedin.com",
+    "mac.example.net",
+    "mac.example.ts.net",
+    "manifest.example",
+    "manifest.tail.ts.net",
+    "modelcontextprotocol.io",
+    "ollama.invalid",
+    "other.com",
+    "other.example",
+    "pippin.example.com",
+    "printer.local",
+    "semver.org",
+    "static.modelcontextprotocol.io",
+    "tailscale.com",
+    "tart.run",
+    "twitter.com",
+    "www.apache.org",
+    "www.apple.com",
+    "your-mac.your-tailnet.ts.net",
+    "zoom.us"
+  ],
+  "install_script": false,
+  "score": "high"
+}
