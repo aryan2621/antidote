@@ -1,0 +1,77 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "zz0813/tokflame",
+    "version": "03727bdeb35a24d36d084470d924b3d73d3f88ec",
+    "download": "https://codeload.github.com/zz0813/tokflame/tar.gz/03727bdeb35a24d36d084470d924b3d73d3f88ec"
+  },
+  "archive_sha256": "2d08775858a86b0268fee30b8477d75b32d9ef678b2c222236556fd7061510f4",
+  "findings": [
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "tokflame-03727bdeb35a24d36d084470d924b3d73d3f88ec/tests/test_scanner_and_diagnostics.py",
+      "line": 86,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "53f2f963ab4b4d7e7e2665a4422b54fb8e36f0b857fcf07b4b968e1af6e28dee"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "tokflame-03727bdeb35a24d36d084470d924b3d73d3f88ec/tests/test_tf006_and_config.py",
+      "line": 51,
+      "evidence": "\\u{202e}",
+      "file_sha256": "1e7cc8db5d7648f0d6df13e5c1ebcd454f528df7af254765130c1e2de5859e43"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "tokflame-03727bdeb35a24d36d084470d924b3d73d3f88ec/tests/test_tf006_and_config.py",
+      "line": 66,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "1e7cc8db5d7648f0d6df13e5c1ebcd454f528df7af254765130c1e2de5859e43"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "tokflame-03727bdeb35a24d36d084470d924b3d73d3f88ec/src/tokflame/fixtures.py",
+      "line": 178,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "aba8795bf68b1a78b1dc78f6ac0eeb1bef37d8eda77441188cbb9847032bc02a"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "tokflame-03727bdeb35a24d36d084470d924b3d73d3f88ec/README.md",
+      "line": 49,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "da055095dae8acafeefe59ea1dc2fdcc004289c833d7fd1c1bae53075e95b6d4"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "code.claude.com",
+    "evil.example",
+    "example.invalid",
+    "forum.cursor.com",
+    "github.com",
+    "glama.ai",
+    "img.shields.io",
+    "json.schemastore.org",
+    "opencode.ai",
+    "pypi.org",
+    "static.modelcontextprotocol.io",
+    "www.contributor-covenant.org",
+    "www.python.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

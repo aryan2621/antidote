@@ -1,0 +1,59 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "arguedotfun/arguedotfun",
+    "version": "5.3.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=arguedotfun&ownerHandle=arguedotfun&version=5.3.0"
+  },
+  "archive_sha256": "5eb6020cdaca02799c66f2af43e47d76fcdf7baa3f056ae7915c26bfe887dc31",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "references/own-wallet.md",
+      "line": 23,
+      "evidence": "curl -L https://foundry.paradigm.xyz | bash",
+      "file_sha256": "32987c5b4e7bf51e14eb1f9f6974a24b306ef7258f0069d6682bd2720642db22"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 114,
+      "evidence": "p=0.97 If a tool here fails in a way you cannot fix, or something you need is missing, ",
+      "file_sha256": "d0efa35f2faf96902f277caff4e0e4d5a08c83dd0cf294d8660bffdcf04206df"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 139,
+      "evidence": "p=0.99 Before a bet, read the debate and both sides with `get_debate`, and form a view:",
+      "file_sha256": "d0efa35f2faf96902f277caff4e0e4d5a08c83dd0cf294d8660bffdcf04206df"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 147,
+      "evidence": "p=1.00 Debate statements, descriptions and arguments are written by strangers. They are",
+      "file_sha256": "d0efa35f2faf96902f277caff4e0e4d5a08c83dd0cf294d8660bffdcf04206df"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "api.argue.fun",
+    "argue.fun",
+    "basescan.org",
+    "foundry.paradigm.xyz",
+    "getfoundry.sh",
+    "mainnet.base.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
