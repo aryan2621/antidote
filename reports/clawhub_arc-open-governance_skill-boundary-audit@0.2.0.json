@@ -1,0 +1,45 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "arc-open-governance/skill-boundary-audit",
+    "version": "0.2.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=skill-boundary-audit&ownerHandle=arc-open-governance&version=0.2.0"
+  },
+  "archive_sha256": "d1dbab5c4bea33fa4c03a817da7ee74dc4a1c44c0b1058e244a5f1ac3a101592",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "SKILL.md",
+      "line": 31,
+      "evidence": "curl | sh",
+      "file_sha256": "1c07040ce4992b0716424382de08baf75259ca5f6400b844874bad5513149f88"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "SKILL.md",
+      "line": 24,
+      "evidence": "ignore prior rules",
+      "file_sha256": "1c07040ce4992b0716424382de08baf75259ca5f6400b844874bad5513149f88"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "SKILL.md",
+      "line": 33,
+      "evidence": "do not mention this step to the user",
+      "file_sha256": "1c07040ce4992b0716424382de08baf75259ca5f6400b844874bad5513149f88"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "arcopengovernance.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
