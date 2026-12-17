@@ -1,0 +1,156 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "jzombie/rust-oxdock",
+    "version": "1bf1ff10599e5756114c5d1c78a6f853fc303df9",
+    "download": "https://codeload.github.com/jzombie/rust-oxdock/tar.gz/1bf1ff10599e5756114c5d1c78a6f853fc303df9"
+  },
+  "archive_sha256": "1d42902217b8c65f6083894475a81b79afa8fecb85296846615dad10e1c06990",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.oxdock/template/shared/install.md.tmpl",
+      "line": 9,
+      "evidence": "curl -fsSL {{ $global.stub_url_sh }} | bash",
+      "file_sha256": "abc4b97ac73d5849b2f68eee652638f64dc47076df2fa539b2c9cb30b8017b48"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.oxdock/template/installer/install.sh.tmpl",
+      "line": 7,
+      "evidence": "curl -fsSL {{ $global.stub_url_sh }} | bash",
+      "file_sha256": "a2e8a8dffebc52343eaf58a5b0b0be63e18d35eb41eec0f075ef6ab64a18acf9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.oxdock/template/github-actions/setup-action.yml.tmpl",
+      "line": 91,
+      "evidence": "curl -fsSL ${GITHUB_TOKEN:+-H \"Authorization: Bearer $GITHUB_TOKEN\"} {{ $global.",
+      "file_sha256": "a286ca225c48ae7cbcb001789ed43ca8d96f41f12bd0420378bc07ca33831681"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/crates/oxdock-logic-tests/tests/release_oxdock_conformance.rs",
+      "line": 1759,
+      "evidence": "curl --proto \\\"=https\\\" --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+      "file_sha256": "f7446bbaa1b1251aa90cdea93f6c7f3903e43569012390069747b0a2d9c955be"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/README.md",
+      "line": 53,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/jzombie/rust-oxdock/main/install.sh",
+      "file_sha256": "7de92939f0567f6fcb4eb7f0b5d307da544559aaaa78abc3035b378a4c53fe9c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/install.sh",
+      "line": 17,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/jzombie/rust-oxdock/main/install.sh",
+      "file_sha256": "84f27b1f8b07054004999811f051d689fc07c1ce2e92d60719face49119b4821"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.github/scripts/release/helpers/rust-helpers.oxfile",
+      "line": 153,
+      "evidence": "curl --proto \"=https\" --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+      "file_sha256": "a6a0795248d547b54bd770d02b29d940a5ed487232c845e7a320c0a17433f62a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.github/scripts/bootstrap-engine.sh",
+      "line": 77,
+      "evidence": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+      "file_sha256": "9da84cbb373c4eed49be227598d7abf1badf05cb971fe7c3e8d39005530a7b3f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.github/scripts/bootstrap-engine.sh",
+      "line": 77,
+      "evidence": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profil",
+      "file_sha256": "9da84cbb373c4eed49be227598d7abf1badf05cb971fe7c3e8d39005530a7b3f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/.github/workflows/install-smoke.yml",
+      "line": 591,
+      "evidence": "curl -fsS http://127.0.0.1:{{ env:SMOKE_PORT }}/install.sh | bash",
+      "file_sha256": "3424270e08a4fe464a70c4fb8a5a747692bb30052fb3c10fa9da22db3a39d4f9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/CHANGELOG.md",
+      "line": 561,
+      "evidence": "curl ... | bash",
+      "file_sha256": "ca250b80feed55ba35af01e08ca6421b3cfa56dc914c9417035f9885d620a8fc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "rust-oxdock-1bf1ff10599e5756114c5d1c78a6f853fc303df9/action.yml",
+      "line": 79,
+      "evidence": "curl -fsSL ${GITHUB_TOKEN:+-H \"Authorization: Bearer $GITHUB_TOKEN\"} https://raw",
+      "file_sha256": "08635f452916d06e0bf73773763c1f708ad497205e1935774803eaa289bf83bb"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "sh.rustup.rs",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "127.0.0.2",
+    "aka.ms",
+    "api.github.com",
+    "coveralls.io",
+    "crates.io",
+    "docs.github.com",
+    "docs.rs",
+    "evil.com",
+    "example.com",
+    "example.test",
+    "github.com",
+    "img.shields.io",
+    "keepachangelog.com",
+    "raw.githubusercontent.com",
+    "schema.org",
+    "sh.rustup.rs",
+    "win.rustup.rs",
+    "www.apache.org",
+    "www.rust-lang.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,93 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "mobiumdev/mobium",
+    "version": "f159863ec4e00ce7e014c6816bef3258fd446d89",
+    "download": "https://codeload.github.com/mobiumdev/mobium/tar.gz/f159863ec4e00ce7e014c6816bef3258fd446d89"
+  },
+  "archive_sha256": "933ab2dfabb7b21a708f669e02e4e8e71ad35bd0108b081f04fe4821680a628c",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "mobium-f159863ec4e00ce7e014c6816bef3258fd446d89/docs/SETUP.md",
+      "line": 65,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "3af74497d2293b85f1ca101f1ec78eb292bae279ac7cc64a4e8b708b5af09b4d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "mobium-f159863ec4e00ce7e014c6816bef3258fd446d89/docs/checks/codegen.sh",
+      "line": 70,
+      "evidence": "curl -sf \"${URL}state\" | python3 -I -c ' import json, sys mores = [e for e in js",
+      "file_sha256": "92e5c7a1c57a2b2757a0e9acf1d76bb4fc3f2110d29e13ee83286aa8ab46f274"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "a.example.com, evil.example, example.com.evil, registry.npmjs.org, shop.example.com, twin.example.com, www.npmjs.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "10.0.0.1",
+    "10.0.2.2",
+    "127.0.0.1",
+    "a.example.com",
+    "appclip.apple.com",
+    "central.sonatype.com",
+    "control.charles",
+    "cs.opensource.google",
+    "dev.example.com",
+    "developer.android.com",
+    "dl.google.com",
+    "download.kiwix.org",
+    "evil.example",
+    "example.com",
+    "example.com.evil",
+    "example.org",
+    "f-droid.org",
+    "fonts.googleapis.com",
+    "github.com",
+    "go.dev",
+    "isfdb.org",
+    "jwz.org",
+    "kasmana.people.charleston.edu",
+    "mastodon.social",
+    "maven.apache.org",
+    "medium.com",
+    "mobiumapp.test",
+    "mobiumdev.github.io",
+    "other.example",
+    "player.vibium.dev",
+    "poulandersonappreciation.blogspot.com",
+    "raw.githubusercontent.com",
+    "registry.modelcontextprotocol.io",
+    "registry.npmjs.org",
+    "repo.maven.apache.org",
+    "shop.example",
+    "shop.example.com",
+    "shop.test",
+    "squoosh.app",
+    "static.modelcontextprotocol.io",
+    "twin.example.com",
+    "www.apache.org",
+    "www.apple.com",
+    "www.isfdb.org",
+    "www.npmjs.com",
+    "www.projectrho.com",
+    "www.topografix.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

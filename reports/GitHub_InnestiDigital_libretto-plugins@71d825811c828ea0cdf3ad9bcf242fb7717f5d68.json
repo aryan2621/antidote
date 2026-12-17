@@ -1,0 +1,51 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "InnestiDigital/libretto-plugins",
+    "version": "71d825811c828ea0cdf3ad9bcf242fb7717f5d68",
+    "download": "https://codeload.github.com/InnestiDigital/libretto-plugins/tar.gz/71d825811c828ea0cdf3ad9bcf242fb7717f5d68"
+  },
+  "archive_sha256": "5fa018459ecbb5023376700f3623301911dd901b0139db8a0f61a35885223f15",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "libretto-plugins-71d825811c828ea0cdf3ad9bcf242fb7717f5d68/plugins/libretto/skills/libretto-visual-check/SKILL.md",
+      "line": 73,
+      "evidence": "p=0.94 For each thing the user asked: matches or does not, with what you saw (\"lo sfond",
+      "file_sha256": "7a9cc7719402c5c70fbe27070392f59aeae5649b1bd35eb4416cef7e6bb0c6d8"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "libretto-plugins-71d825811c828ea0cdf3ad9bcf242fb7717f5d68/plugins/libretto/skills/libretto-editing/SKILL.md",
+      "line": 188,
+      "evidence": "p=0.98 Everything a tool answers stays in the conversation. Keep answers small:",
+      "file_sha256": "93b11f272fb260969090c0928726d68091679cd5966e19d1c03ae486e2cc174d"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "code.claude.com",
+    "docs.librettocms.com",
+    "example.com",
+    "example.org",
+    "github.com",
+    "glama.ai",
+    "json-schema.org",
+    "librettocms.com",
+    "nodejs.org",
+    "plausible.io",
+    "registry.modelcontextprotocol.io",
+    "static.modelcontextprotocol.io",
+    "www.atelier.example",
+    "www.color.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
