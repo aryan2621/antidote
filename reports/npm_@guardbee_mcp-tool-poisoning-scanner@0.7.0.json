@@ -1,0 +1,52 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@guardbee/mcp-tool-poisoning-scanner",
+    "version": "0.7.0",
+    "download": null
+  },
+  "archive_sha256": "88df3a261024e6619658480adb29e95b39995c4d7b5954fc92156db1ba298837",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/README.md",
+      "line": 93,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "b487e75a28fbdb5284bc4cb7d4d564d39c38a2e7831b5e4bab787b3691bbf277"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/README.md",
+      "line": 34,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "b487e75a28fbdb5284bc4cb7d4d564d39c38a2e7831b5e4bab787b3691bbf277"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "127.0.0.1, img.shields.io, www.npmjs.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "github.com",
+    "guardbee.ai",
+    "img.shields.io",
+    "invariantlabs.ai",
+    "raw.githubusercontent.com",
+    "www.npmjs.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

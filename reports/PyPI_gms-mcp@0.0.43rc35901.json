@@ -1,0 +1,47 @@
+{
+  "item": {
+    "source": "pypi",
+    "ecosystem": "PyPI",
+    "name": "gms-mcp",
+    "version": "0.0.43rc35901",
+    "download": null
+  },
+  "archive_sha256": "03f6631e352a2e19ee67d86a4253b41dec717a54a7d1da1ebb350df862c2a6ea",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "gms_mcp-0.0.43rc35901/src/gms_helpers/runner_process.py",
+      "line": 46,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "c438443261f60d8ba5a7db0863c1c70903d5d233b00cf03c4e4925fca38e8d46"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "git-lfs.github.com, raw.githubusercontent.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "api.github.com",
+    "developers.openai.com",
+    "docs.astral.sh",
+    "git-lfs.github.com",
+    "github.com",
+    "gms-mcp-telemetry.ampersandgamestudios.com",
+    "img.shields.io",
+    "manual.gamemaker.io",
+    "pipx.pypa.io",
+    "pypi.org",
+    "raw.githubusercontent.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

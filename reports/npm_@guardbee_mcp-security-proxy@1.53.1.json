@@ -1,0 +1,79 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@guardbee/mcp-security-proxy",
+    "version": "1.53.1",
+    "download": null
+  },
+  "archive_sha256": "72bae42a4980670200abac6fea40e01ca123fc17dee6519e0b18e8b84a9498cd",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/README.md",
+      "line": 238,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "8bd813a532c918c0fe7d09959dc8a5bb939af233e1ee0de6d680dbc5a2067a44"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/README.md",
+      "line": 238,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "8bd813a532c918c0fe7d09959dc8a5bb939af233e1ee0de6d680dbc5a2067a44"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "169.254.169.254, a2a-protocol.org, api.anthropic.com, api.githubcopilot.com, api.openai.com, billing-agent.internal, dc.acme.com, dce-x.westeurope-1.ingest.monitor.azure.com, files.internal.example, gateway.example, guardbee.acme.internal, guardbee.github.io, json.schemastore.org, login.acme.com, login.microsoftonline.com, mcp.example.com, metadata.google.internal, monitor.azure.com, oauth2.googleapis.com, ollama.com, otel-collector.example.com, pypi.org, registry.npmjs.org, research-agent.internal, sso.example, www.apache.org, www.googleapis.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "169.254.169.254",
+    "a2a-protocol.org",
+    "api.anthropic.com",
+    "api.githubcopilot.com",
+    "api.openai.com",
+    "app.guardbee.ai",
+    "billing-agent.internal",
+    "dc.acme.com",
+    "dce-x.westeurope-1.ingest.monitor.azure.com",
+    "files.internal.example",
+    "gateway.example",
+    "github.com",
+    "guardbee.acme.internal",
+    "guardbee.ai",
+    "guardbee.github.io",
+    "img.shields.io",
+    "json.schemastore.org",
+    "login.acme.com",
+    "login.microsoftonline.com",
+    "mcp.example.com",
+    "mcp.linear.app",
+    "metadata.google.internal",
+    "monitor.azure.com",
+    "oauth2.googleapis.com",
+    "ollama.com",
+    "otel-collector.example.com",
+    "pypi.org",
+    "registry.npmjs.org",
+    "research-agent.internal",
+    "sso.example",
+    "www.apache.org",
+    "www.googleapis.com",
+    "www.npmjs.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
