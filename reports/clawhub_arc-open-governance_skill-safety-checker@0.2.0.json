@@ -1,0 +1,73 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "arc-open-governance/skill-safety-checker",
+    "version": "0.2.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=skill-safety-checker&ownerHandle=arc-open-governance&version=0.2.0"
+  },
+  "archive_sha256": "bfaf45b90cdf591cf906a44114fce774860349519e1dc2a9bf92fc44be3e672f",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "SKILL.md",
+      "line": 35,
+      "evidence": "curl ... \\| sh",
+      "file_sha256": "520f62a63e435b85e3d4ec5f965f8137228ca1905bb795e4e01768c2f0e29d08"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "SKILL.md",
+      "line": 26,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "520f62a63e435b85e3d4ec5f965f8137228ca1905bb795e4e01768c2f0e29d08"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 17,
+      "evidence": "p=0.93 Third-party agent skills run inside your coding workspace with access to your sh",
+      "file_sha256": "520f62a63e435b85e3d4ec5f965f8137228ca1905bb795e4e01768c2f0e29d08"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 130,
+      "evidence": "p=0.97 Both dangling names in that example are illustrative example names inside supply",
+      "file_sha256": "520f62a63e435b85e3d4ec5f965f8137228ca1905bb795e4e01768c2f0e29d08"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "buy.stripe.com, clawhub.ai, crates.io, github.com, pypi.org, rdap.org, registry.npmjs.org, rubygems.org, www.npmjs.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "arcopengovernance.org",
+    "buy.stripe.com",
+    "clawhub.ai",
+    "crates.io",
+    "github.com",
+    "pypi.org",
+    "rdap.org",
+    "registry.npmjs.org",
+    "rubygems.org",
+    "www.npmjs.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
