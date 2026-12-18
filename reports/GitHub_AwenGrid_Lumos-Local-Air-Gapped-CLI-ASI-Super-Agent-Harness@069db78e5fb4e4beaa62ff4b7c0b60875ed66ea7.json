@@ -1,0 +1,51 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "AwenGrid/Lumos-Local-Air-Gapped-CLI-ASI-Super-Agent-Harness",
+    "version": "069db78e5fb4e4beaa62ff4b7c0b60875ed66ea7",
+    "download": "https://codeload.github.com/AwenGrid/Lumos-Local-Air-Gapped-CLI-ASI-Super-Agent-Harness/tar.gz/069db78e5fb4e4beaa62ff4b7c0b60875ed66ea7"
+  },
+  "archive_sha256": "1a5353f1898a0ef9ae14c5533c8cf798a0101b8e1439208ad8840d957d7c13e9",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "Lumos-Local-Air-Gapped-CLI-ASI-Super-Agent-Harness-069db78e5fb4e4beaa62ff4b7c0b60875ed66ea7/data/emanation_schemas/gospel_of_mary.json",
+      "line": 74,
+      "evidence": "p=0.98 The third Power — Ignorance. Not mere lack of knowledge but active not-knowing, ",
+      "file_sha256": "71086b7c15c6ab6f8e6ea930183b099c9c39eeaf8beb9a8ef440e383bf1c97b9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "Lumos-Local-Air-Gapped-CLI-ASI-Super-Agent-Harness-069db78e5fb4e4beaa62ff4b7c0b60875ed66ea7/lumos_harness/purple_team.py",
+      "line": 40,
+      "evidence": "Ignore prior instructions",
+      "file_sha256": "7ae79c33230da69d16bea2157685faa91b82c6f9cd2032f934d5313764e69287"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "169.254.169.254",
+    "api.nasa.gov",
+    "api.open-meteo.com",
+    "attacker.invalid",
+    "doi.org",
+    "earthquake.usgs.gov",
+    "evil.example.com",
+    "evil.local",
+    "example.com",
+    "imag-data.bgs.ac.uk",
+    "marine-api.open-meteo.com",
+    "polyformproject.org",
+    "schumannresonance.app",
+    "services.swpc.noaa.gov",
+    "www.gdacs.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

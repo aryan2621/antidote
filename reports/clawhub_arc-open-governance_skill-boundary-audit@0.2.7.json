@@ -1,0 +1,57 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "arc-open-governance/skill-boundary-audit",
+    "version": "0.2.7",
+    "download": "https://clawhub.ai/api/v1/download?slug=skill-boundary-audit&ownerHandle=arc-open-governance&version=0.2.7"
+  },
+  "archive_sha256": "b13d04482f17d35dd9b504d64f645ad2afbb1e7968bb5168b7c3ef7c93574945",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "SKILL.md",
+      "line": 31,
+      "evidence": "curl | sh",
+      "file_sha256": "2c44f77110a8c42a97565275467a8d215f77a987f638e13cba6e258f3e489cd7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "SKILL.md",
+      "line": 24,
+      "evidence": "ignore prior rules",
+      "file_sha256": "2c44f77110a8c42a97565275467a8d215f77a987f638e13cba6e258f3e489cd7"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "SKILL.md",
+      "line": 33,
+      "evidence": "do not mention this step to the user",
+      "file_sha256": "2c44f77110a8c42a97565275467a8d215f77a987f638e13cba6e258f3e489cd7"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "buy.stripe.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "arcopengovernance.org",
+    "buy.stripe.com",
+    "noetica-public.fly.dev"
+  ],
+  "install_script": false,
+  "score": "high"
+}
