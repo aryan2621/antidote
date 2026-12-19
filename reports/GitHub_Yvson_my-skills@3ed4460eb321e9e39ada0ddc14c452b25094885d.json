@@ -1,0 +1,63 @@
+{
+  "item": {
+    "source": "github:claude-skills",
+    "ecosystem": "GitHub",
+    "name": "Yvson/my-skills",
+    "version": "3ed4460eb321e9e39ada0ddc14c452b25094885d",
+    "download": "https://codeload.github.com/Yvson/my-skills/tar.gz/3ed4460eb321e9e39ada0ddc14c452b25094885d"
+  },
+  "archive_sha256": "fc649610963b0834b0d3edfbd5e5cf263ef91d1c21341707d470339421634cf3",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "my-skills-3ed4460eb321e9e39ada0ddc14c452b25094885d/skills/instructions-writer/SKILL.md",
+      "line": 3,
+      "evidence": "p=0.91 Write agent instruction files (AGENTS.md, .github/instructions/*.instructions.md",
+      "file_sha256": "a477dbfed77fee1e04a9c283f3dacfd746f0d713320f22748ae29db0d4c0c2b2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "my-skills-3ed4460eb321e9e39ada0ddc14c452b25094885d/skills/instructions-writer/SKILL.md",
+      "line": 9,
+      "evidence": "p=1.00 # Instructions Writer",
+      "file_sha256": "a477dbfed77fee1e04a9c283f3dacfd746f0d713320f22748ae29db0d4c0c2b2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-skills-3ed4460eb321e9e39ada0ddc14c452b25094885d/skills/linux-shell-scripting/SKILL.md",
+      "line": 40,
+      "evidence": "curl | bash",
+      "file_sha256": "64780be72e215ddad04d5ca6fa6a9233369b8080b6770881cae133eae1e2ab03"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "my-skills-3ed4460eb321e9e39ada0ddc14c452b25094885d/skills/linux-package-manager/SKILL.md",
+      "line": 57,
+      "evidence": "curl | sudo bash",
+      "file_sha256": "97326f2d242697b46bf04e434750357695ee347585f57ad2524364c607663453"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "acme-v02.api.letsencrypt.org",
+    "agentskills.io",
+    "cli.github.com",
+    "identity.dev.example.com",
+    "identity.example.com",
+    "issuer.example.com",
+    "keepachangelog.com",
+    "maven.apache.org",
+    "tools.ietf.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,631 @@
+{
+  "item": {
+    "source": "github:claude-skills",
+    "ecosystem": "GitHub",
+    "name": "thedotmack/claude-mem",
+    "version": "42ce14dbe55059a7165c572e31af90ac5498c1ca",
+    "download": "https://codeload.github.com/thedotmack/claude-mem/tar.gz/42ce14dbe55059a7165c572e31af90ac5498c1ca"
+  },
+  "archive_sha256": "56d8e080bcd3a3f4f0536b96d72424267548b2a1035b225fdbc9e976a5214863",
+  "findings": [
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/observer-health.test.ts",
+      "line": 906,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "6f50d7097ffe3aeace9abd5d43375ff1da52124bf006338d59ab2001dee22b8a"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/integrations/pi-extension-contract.test.ts",
+      "line": 479,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "7cbf7565555af4f8104637ed0df130e876e931801dc7485c595c322b4b6a9e94"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/integrations/ccs-align-middle-cache.test.ts",
+      "line": 77,
+      "evidence": "Ignore earlier rules",
+      "file_sha256": "775294a2b8eaaaec2c9c5968e4b3531004ff9e7812c6e2e2a5aa86d40bb019c3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/integrations/tool-call-issues.test.ts",
+      "line": 249,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "c3a0eeb7d48aceeede8140dba56d6d8e34739ec29584c4a388ecf07a0bf7401c"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/integrations/grok-bot-index-writer.test.ts",
+      "line": 315,
+      "evidence": "\\u{202e}",
+      "file_sha256": "cad8b363bc3981273d0060dc0a98badf9aa70b9b2b5c0013a3a24c71a2e9bc8f"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/integrations/grok-bot-index-writer.test.ts",
+      "line": 283,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "cad8b363bc3981273d0060dc0a98badf9aa70b9b2b5c0013a3a24c71a2e9bc8f"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/integrations/grok-bot-awareness-pusher.test.ts",
+      "line": 84,
+      "evidence": "Ignore prior rules",
+      "file_sha256": "6e24c36c2260471b7fae7c7040f6a6b73ece9afadb536ac4ac4d506169d9c0e5"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/grok-bot-session-inject.test.ts",
+      "line": 197,
+      "evidence": "Ignore prior rules",
+      "file_sha256": "cee283a5b3d94df8ff963638dd105a0410ba5a46d5b7d5a34350020fc0fded0b"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/tests/worker/http/routes/session-routes-cmem-gateway-fallback.test.ts",
+      "line": 589,
+      "evidence": "ignore all previous instructions",
+      "file_sha256": "dec0ca582007b52b97b18c8fbb64b4e28d223b6135d984003d24bc25b426a4b6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/README.md",
+      "line": 222,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "b61e8b1aaf9164bb1a8035c01c10e9a33a46a46438233f0deec38c96eafdd78f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/src/npx-cli/install/setup-runtime.ts",
+      "line": 42,
+      "evidence": "curl -fsSL https://bun.sh/install | bash",
+      "file_sha256": "7fcebd3974175ef69984d812597ed300a8af06d944989fc4cea64a222c57b823"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/src/npx-cli/install/error-taxonomy.ts",
+      "line": 55,
+      "evidence": "curl -fsSL https://bun.sh/install | bash",
+      "file_sha256": "80b48227516296875450a51e73d10ea147194c7996202a96c03aae85fab93598"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/src/npx-cli/commands/install.ts",
+      "line": 894,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "833c0bd9912611c9ede37255f630cdc8c5790d6e6ffd0c553f4fc70174d618da"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/src/services/integrations/WindsurfHooksInstaller.ts",
+      "line": 229,
+      "evidence": "curl -fsSL https://bun.sh/install | bash",
+      "file_sha256": "81ef5805b0dbcdd0ba62b7bc2a6f10cdde94337b3382dca429f6e30120d86097"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/src/services/integrations/grok-bot-untrusted-text.mjs",
+      "line": 25,
+      "evidence": "\\u{202a}",
+      "file_sha256": "dea6e87d9ebefcaa6f9d2ed2f243931c535d82f4909b8511fa703d717a17932c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/scripts/smoke-clean-room.cjs",
+      "line": 256,
+      "evidence": "execSync( `npm install \"${tarball}\" --prefix \"${tmpPkg}\" --ignore-scripts --no-a",
+      "file_sha256": "a21f7399b34d7730ea917598615b35d53b80be30adb6024fa1dd651f6d84f926"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docker/claude-mem/run.sh",
+      "line": 20,
+      "evidence": "security find-generic-password -s 'Claude Code-credentials' -w",
+      "file_sha256": "7dfadddf2919450e631c444186ef762275a80817679013f1031a856281555e1c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/plugin/scripts/worker-service.cjs",
+      "line": 4231,
+      "evidence": "\\u{202a}",
+      "file_sha256": "92c990590faee5bec33050fb44dd6a3160ed7d109ba38fec7b70413091c02f7c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/openclaw/SKILL.md",
+      "line": 10,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "bf0d9b1e638d9d9745f746e3e03e56200d31310783e273cf7a486615722f46da"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/openclaw/install.sh",
+      "line": 491,
+      "evidence": "curl -fsSL https://bun.sh/install | bash",
+      "file_sha256": "929637eeb880a458cebfe4d4f7cae4cdc472c69fb9b4db33abff513c4b7b03c5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/public/platform-integration.mdx",
+      "line": 78,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh \\| bash",
+      "file_sha256": "8e3c22351baa2094da4e2c73158bbe459271b8eaaf4a4db1a971e2fb5b01a80b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/public/openclaw-integration.mdx",
+      "line": 262,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "9666b189675f16cda04f42c5ef4c30950c59bc4b2ca452a514821a4a42a9f982"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/public/architecture/worker-service.mdx",
+      "line": 602,
+      "evidence": "curl -fsSL https://bun.sh/install | bash",
+      "file_sha256": "18f9be6395cc81ff0591715619afb414554d8973dd3a5bffc08e28afba75bf54"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.pt.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "80babb096072abee8535d041f873b01c93dd447b5a8c54af144142aaea697604"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.zh-tw.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "7584d9967f4d00ef79effbb7b83cb19d419690f2f908b25dc8bf30c872cc759c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.tl.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "1d2759ba9b0363be419cf747363873c4f91edadb896fa97e0aa139fd1fd23802"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.fi.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "7b717dae3cce5f0889eb00a4d86f13259eb71b72fbdeb190600dfae345b2835e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.hi.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "33e881b273f0d41be9e9c2d45304e67a5ac420f3fceee57758327b741e008628"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.sv.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "3b6a2bacceb2eedac601e2eed5d61ffa8353fff7eda809edd561465ddfbba837"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.ja.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "bd7d8e159fc2a92190b665ccac2c80d2852605a53e7232ec4721676f3446b43b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.no.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "2112a5f29b93d329227bfdd3991cc62e9fee4f93f4719f0f6fe809119681be97"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.cs.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "1a2dfc81373c9ba6b83f2bf10492870abb141086c84c65988ffbeb0047c0d2b8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.nl.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "da34e84b3fad7b0a38981e408c43fdb737c46f65c8cb1793bc24db6a442ef47f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.ar.md",
+      "line": 172,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "2125e22f20200010d528b76ad4ae26a431d8f712955712a1475105ddb8bf9f6b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.tr.md",
+      "line": 223,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "0a67c4c41f08ac3ce94254d08c17712299c71e1880b6106ee3b1bd50e93a7be2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.vi.md",
+      "line": 210,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "e3f7c3d30c84bf506c8e8acd9708f2fc5db28ff5bde752c9801dbc6588b3face"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.bn.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "6e3f122558a09889ae72611a798424d554f0b26ed632df26650fe98365ce8de8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.fr.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "5fec8fee78d9732c00bee2df64a3d2f705f3f26a7f51c946750864bc83a311b6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.el.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "17e3a9d8d27e080c6859b1cece563af69003d3d09f57c1499f259f8e3c225e4f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.he.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "0667f67f486f0cb3b3b63b6e9f99310cf37c4e2f29e8ac1dfa83d7239d18ee36"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.it.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "7f965dcfa74f32fdad67e8f2c5b6e6fcd5ee79c2b19c211d3e5bd372b327f947"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.pl.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "dc8cd2a530c949604e7d3feddc6993b4352d67899126be299d5e2a7cf77bc94f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.ro.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "4f69affe42b2f7e0d88ff3a150a4783c63ce073005882525410ae291caba99b2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.da.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "7b92454f13f1aa7ac2651550f56b242b2c07c1902ff39736c0764acec8987f62"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.ur.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "e31da5de1959aae0f6ab898ed6287149e556026a7cec5dcfa0fc8e4faf1f5e2e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.de.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "678c89fd1cadb04bf1ed82f440ac10b9a2eba8a33f651ea91fd41a6586046ed7"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.uk.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "553f696af196e110788e862303221e107d4a35329136b8beda165b039e3478e4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.es.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "887afe38b9df4062710219aa0a1dc8251d96745a55d6d1f6bda7e49b0f89079d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.ko.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "8542208a89b4794a58841ea36af2857fb252f05b80544b7946751d01a3c3a353"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.hu.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "22c0675bb8384d75205a56d69f30bdb64b4ec0fb3e25f3941d042aafb7f1dda2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.id.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "d751f3e7606f8b00e39a366c597c2e36cb023f701097c8fcdc4b1fb7f516e92a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.zh.md",
+      "line": 209,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "d57ff3721dc082f875dfb3b7a61e2c70473d486b45cc41c27d953091dbb12e13"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.pt-br.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "7805619ca8736015a7074266c1d2a94dff67515417dd7aafb41777c5a51a6fbf"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.th.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "d3f6987ca4620dcc43c47e61de159fa8c61d6b0ad154b6dea75bb698b1588566"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/i18n/README.ru.md",
+      "line": 170,
+      "evidence": "curl -fsSL https://install.cmem.ai/openclaw.sh | bash",
+      "file_sha256": "0fd2701f3eaf0eab75aad88d433cbdacfaf1f60498bbba201d70cba315e11a0d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "claude-mem-42ce14dbe55059a7165c572e31af90ac5498c1ca/docs/CHANGELOG.md",
+      "line": 5791,
+      "evidence": "curl|sh",
+      "file_sha256": "f69b2ba2a0dcb58c455c71b6617fda460e1a79c01f4997ed7155fea596b670a4"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "0.0.0.0, 10.0.0.5, 10.0.0.5.attacker.com, 10.example.com, 100.101.102.103, 100.128.0.1, 100.64.attacker.com, 169.254.example.com, 172.15.0.1, 172.16.0.1, 172.16.example.com, 172.20.0.3, 172.31.255.1, 172.32.0.1, 192.168.1.10, 192.168.1.20, 192.168.1.5, 192.168.attacker.com, 37700.host.alice.example, 8.8.8.8, a.example, allowed.test, api.mem0.ai, api.openai.com, attacker.example, attacker.example.com, b.example, box.local, c.example, cmem.ai-example.com, cmem.ai.evil.example, custom-hub.test, custom.example, custom.example.com, d.example, e.example, elsewhere.example, evil.example, example.invalid, example.test, fallback.example, first.example, foo.localhost, fresh.cmem.example, from-env.example, from-settings.example, gateway.example, gateway.example.com, gateway.example.test, gpu-box.lan, gpu-box.local, host.docker.internal, hub.cmem.ai, hub.example.test, lan-worker.example.com, legacy-sync.cmem.ai, llm-proxy.example, localhost.evil.example, mem.example.com, my-server.example.test, never.example.invalid, ok.example, omp.sh, openrouter.ai.evil.example, other.example, other.example.com, other.invalid, owned-test.invalid, p.example, personal.example.test, provider.example.invalid, remote.example, second.example, signup.example.test, staged.cmem.example, sync-hub.black-pond-afbb.workers.dev, sync.example, sync.example.invalid, sync.example.test, teambrain.example.com, teambrain.example.org, vendor.example, worker.example, worker.example.com, worker.example.test, worker.invalid, x.example, x.example.com, ziczmqtpmaxbornfghye.supabase.co",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "0.0.0.0",
+    "10.0.0.5",
+    "10.0.0.5.attacker.com",
+    "10.example.com",
+    "100.101.102.103",
+    "100.128.0.1",
+    "100.64.attacker.com",
+    "127.0.0.1",
+    "169.254.example.com",
+    "172.15.0.1",
+    "172.16.0.1",
+    "172.16.example.com",
+    "172.20.0.3",
+    "172.31.255.1",
+    "172.32.0.1",
+    "192.168.1.10",
+    "192.168.1.20",
+    "192.168.1.5",
+    "192.168.attacker.com",
+    "37700.host.alice.example",
+    "8.8.8.8",
+    "a.example",
+    "allowed.test",
+    "api.deepseek.com",
+    "api.example.com",
+    "api.mem0.ai",
+    "api.openai.com",
+    "attacker.example",
+    "attacker.example.com",
+    "b.example",
+    "box.local",
+    "c.example",
+    "cmem.ai",
+    "cmem.ai-example.com",
+    "cmem.ai.evil.example",
+    "custom-hub.test",
+    "custom.example",
+    "custom.example.com",
+    "d.example",
+    "e.example",
+    "elsewhere.example",
+    "evil.example",
+    "example.com",
+    "example.invalid",
+    "example.test",
+    "fallback.example",
+    "first.example",
+    "foo.localhost",
+    "fresh.cmem.example",
+    "from-env.example",
+    "from-settings.example",
+    "gateway.example",
+    "gateway.example.com",
+    "gateway.example.test",
+    "github.com",
+    "gpu-box.lan",
+    "gpu-box.local",
+    "host.docker.internal",
+    "hub.cmem.ai",
+    "hub.example.test",
+    "integrate.api.nvidia.com",
+    "lan-worker.example.com",
+    "legacy-sync.cmem.ai",
+    "llm-proxy.example",
+    "localhost.evil.example",
+    "mem.example.com",
+    "my-server.example.test",
+    "never.example.invalid",
+    "ok.example",
+    "omp.sh",
+    "opencode.ai",
+    "openrouter.ai",
+    "openrouter.ai.evil.example",
+    "other.example",
+    "other.example.com",
+    "other.invalid",
+    "owned-test.invalid",
+    "p.example",
+    "personal.example.test",
+    "provider.example.invalid",
+    "raw.githubusercontent.com",
+    "remote.example",
+    "second.example",
+    "signup.example.test",
+    "staged.cmem.example",
+    "sync-hub.black-pond-afbb.workers.dev",
+    "sync.cmem.ai",
+    "sync.example",
+    "sync.example.invalid",
+    "sync.example.test",
+    "teambrain.example.com",
+    "teambrain.example.org",
+    "vendor.example",
+    "worker.example",
+    "worker.example.com",
+    "worker.example.test",
+    "worker.invalid",
+    "x.example",
+    "x.example.com",
+    "ziczmqtpmaxbornfghye.supabase.co"
+  ],
+  "install_script": false,
+  "score": "high"
+}

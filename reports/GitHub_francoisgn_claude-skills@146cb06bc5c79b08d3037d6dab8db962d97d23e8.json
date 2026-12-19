@@ -1,0 +1,66 @@
+{
+  "item": {
+    "source": "github:claude-skills",
+    "ecosystem": "GitHub",
+    "name": "francoisgn/claude-skills",
+    "version": "146cb06bc5c79b08d3037d6dab8db962d97d23e8",
+    "download": "https://codeload.github.com/francoisgn/claude-skills/tar.gz/146cb06bc5c79b08d3037d6dab8db962d97d23e8"
+  },
+  "archive_sha256": "91b00af96229d6f3bd2c41d8a52753db797ce63a79f12dce9d8fa69de5529b0d",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "claude-skills-146cb06bc5c79b08d3037d6dab8db962d97d23e8/plugins/secrets/skills/secret-store/secret-store.sh",
+      "line": 49,
+      "evidence": "security find-generic-password -s \"$1\" -a \"$2\" -w",
+      "file_sha256": "78143dd4fb9fd6c665d5a30127ffd905c93b39429fab4aa002ff0c6592e901ce"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "claude-skills-146cb06bc5c79b08d3037d6dab8db962d97d23e8/plugins/secrets/skills/secret-store/secret-store.sh",
+      "line": 51,
+      "evidence": "security find-generic-password -s \"$1\" -w",
+      "file_sha256": "78143dd4fb9fd6c665d5a30127ffd905c93b39429fab4aa002ff0c6592e901ce"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "claude-skills-146cb06bc5c79b08d3037d6dab8db962d97d23e8/.claude-plugin/marketplace.json",
+      "line": 48,
+      "evidence": "p=0.97 Store a key or password in the macOS login keychain and hand it off as a passwor",
+      "file_sha256": "8fb72470bf28dc70e58d6ac0266765d8818ad9782a14c1af98539e155142ad47"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "ads.apple.com",
+    "agentskills.io",
+    "api.appstoreconnect.apple.com",
+    "api.star-history.com",
+    "appstoreconnect.apple.com",
+    "buymeacoffee.com",
+    "code.claude.com",
+    "dev.to",
+    "developer.apple.com",
+    "example.com",
+    "example.org",
+    "excalidraw.com",
+    "francois-g.com",
+    "github.com",
+    "img.shields.io",
+    "iphonesoft.fr",
+    "other.example",
+    "snapmonk.com",
+    "splitmetrics.com",
+    "www.francois-g.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
