@@ -1,0 +1,50 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "phenomenoner/ai-agent-thinkroom",
+    "version": "73142eaccf2635c62ac990489cb985c0299cef35",
+    "download": "https://codeload.github.com/phenomenoner/ai-agent-thinkroom/tar.gz/73142eaccf2635c62ac990489cb985c0299cef35"
+  },
+  "archive_sha256": "5bb82f776f1a916dea3df24e0e4f2b4387fb611acec5f75926c5c89dc3b3d1df",
+  "findings": [
+    {
+      "severity": "low",
+      "id": "AGT-T-0002",
+      "summary": "Reads SSH keys, cloud credentials, keychains or browser profiles",
+      "path": "ai-agent-thinkroom-73142eaccf2635c62ac990489cb985c0299cef35/tests/test_remediation.py",
+      "line": 3130,
+      "evidence": "(root / \".dockerignore\").read_text()",
+      "file_sha256": "d84a8fd708446c01883c79afc7d9fe63dc85de1f00038429f191e81c72fc3e03"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "ai-agent-thinkroom-73142eaccf2635c62ac990489cb985c0299cef35/AGENTS.md",
+      "line": 1,
+      "evidence": "p=0.99 # Repository instructions",
+      "file_sha256": "6ef3cb3a98e3bf75c6f330b4e62bceaf9102e1c45c7424f9cd4df5c057bb28b6"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.openai.com",
+    "arxiv.org",
+    "attacker-controlled.example",
+    "developers.openai.com",
+    "example.invalid",
+    "example.test",
+    "files.pythonhosted.org",
+    "github.com",
+    "learn.chatgpt.com",
+    "provider.example",
+    "pypi.org",
+    "scikit-learn.org",
+    "sqlite.org",
+    "www.anthropic.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
