@@ -1,0 +1,88 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "PyPI",
+    "name": "dbabrain",
+    "version": "2.6.0",
+    "download": null
+  },
+  "archive_sha256": "e4f2b8e1d204d01da787aa0b7af5fff9a270dc8d22c508d9535d616d65f8e9ab",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "dbabrain-2.6.0/dbabrain/sre/automation/powershell/vmware-common.ps1",
+      "line": 1225,
+      "evidence": "base64 -d | bash",
+      "file_sha256": "99b54b2dc0d63b2d44cdcdf1a249fe2b17774aacc2c8773b78625f715f5e5f67"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "dbabrain-2.6.0/dbabrain/common/docker_db/remote_host.py",
+      "line": 245,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "873801ada800aaf51a404e2acc0f1895aca46852e33e8ee467c8e4eb6d8b344d"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "ctldl.windowsupdate.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "172.30.240.2",
+    "192.0.2.10",
+    "192.0.2.15",
+    "192.0.2.20",
+    "192.0.2.249",
+    "192.0.2.93",
+    "age-encryption.org",
+    "api.telegram.org",
+    "apt.grafana.com",
+    "archive.ubuntu.com",
+    "ctldl.windowsupdate.com",
+    "dbabrain.dev",
+    "dev.mysql.com",
+    "docs.oracle.com",
+    "get.docker.com",
+    "github.com",
+    "glama.ai",
+    "keepachangelog.com",
+    "learn.microsoft.com",
+    "mcp.dbabrain.dev",
+    "mcpservers.org",
+    "mcr.microsoft.com",
+    "packages.microsoft.com",
+    "pypi.org",
+    "pypistats.org",
+    "raw.githubusercontent.com",
+    "repo.mysql.com",
+    "schemas.openxmlformats.org",
+    "scripts.sil.org",
+    "security.ubuntu.com",
+    "semver.org",
+    "sqlite.org",
+    "t.me",
+    "tabler.io",
+    "vn.archive.ubuntu.com",
+    "www.apache.org",
+    "www.fortra.com",
+    "www.postgresql.org",
+    "www.secureauth.com",
+    "www.w3.org",
+    "www.youtube-nocookie.com",
+    "www.youtube.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
