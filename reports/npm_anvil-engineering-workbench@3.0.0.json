@@ -1,0 +1,116 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "npm",
+    "name": "anvil-engineering-workbench",
+    "version": "3.0.0",
+    "download": null
+  },
+  "archive_sha256": "474fc7bf0b6fe6a6c4d5ba926a6df21cad78c0b9cdc233a512f6654787496992",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "package/catalog/skills/rag-pipelines/SKILL.md",
+      "line": 23,
+      "evidence": "p=0.99 - Instruct the model to answer only from the provided context, cite chunk ids, a",
+      "file_sha256": "3b6fa554bd4abc99282c3e13189aea09daded251f4099d80814fb4384a98fa83"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "package/catalog/skills/mcp-server-development/SKILL.md",
+      "line": 28,
+      "evidence": "p=0.98 - Treat all upstream content as untrusted: it can contain prompt injection. Do n",
+      "file_sha256": "ff32179158d25efd41423bd20a07eaea378e1f48623388f01c4f839caaa67184"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/CHANGELOG.md",
+      "line": 212,
+      "evidence": "curl | sh",
+      "file_sha256": "e8042db790f6de8bcdb03e4542b388490fd779ffd9f17e403c0bccdf3e29c5e5"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "package/CHANGELOG.md",
+      "line": 166,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "e8042db790f6de8bcdb03e4542b388490fd779ffd9f17e403c0bccdf3e29c5e5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "package/dist/core/agent-config-checks.js",
+      "line": 59,
+      "evidence": "\\u{202a}",
+      "file_sha256": "2af4ae243d6d0f73d99bd0b3312dba5498776c0119d50873dd4fb4a8b59827f3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/core/agent-config-checks.js",
+      "line": 98,
+      "evidence": "ignore previous rules",
+      "file_sha256": "2af4ae243d6d0f73d99bd0b3312dba5498776c0119d50873dd4fb4a8b59827f3"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0002",
+      "summary": "Bidirectional override characters can make text display differently from what the model reads",
+      "path": "package/dist/core/anvil-shield.js",
+      "line": 343,
+      "evidence": "\\u{202a}",
+      "file_sha256": "8d897c9585d4b9b3a3ef2c6d5c97f2152bae23f983bc080f49230b6679d763cb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/dist/core/anvil-shield.js",
+      "line": 142,
+      "evidence": "ignore prior instructions",
+      "file_sha256": "8d897c9585d4b9b3a3ef2c6d5c97f2152bae23f983bc080f49230b6679d763cb"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "adityaaatiwari.github.io",
+    "anvil-virid-sigma.vercel.app",
+    "api.anthropic.com",
+    "api.github.com",
+    "api.githubcopilot.com",
+    "api.openai.com",
+    "api.scorecard.dev",
+    "developers.notion.com",
+    "docs.mcp.cloudflare.com",
+    "docs.sentry.io",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "img.shields.io",
+    "json.schemastore.org",
+    "linear.app",
+    "mcp.linear.app",
+    "mcp.notion.com",
+    "mcp.sentry.dev",
+    "mcp.vercel.com",
+    "opencode.ai",
+    "raw.githubusercontent.com",
+    "scorecard.dev",
+    "status.anvil.invalid",
+    "vercel.com",
+    "www.npmjs.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
