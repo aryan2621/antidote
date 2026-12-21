@@ -1,0 +1,37 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "chrischall/iaqualink-curl",
+    "version": "0.6.0",
+    "download": "https://clawhub.ai/api/v1/download?slug=iaqualink-curl&ownerHandle=chrischall&version=0.6.0"
+  },
+  "archive_sha256": "89faa6fda1f8b978ff2f46306fb7e74e9492675cc63abfdb0d58988d2749621a",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "references/iaqualink.sh",
+      "line": 27,
+      "evidence": "security find-generic-password -s iaqualink",
+      "file_sha256": "9c573d6161ea808fdb526d9ecc151519c2ff50c268cbc0b9a2c067c02cace18f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "references/iaqualink.sh",
+      "line": 32,
+      "evidence": "security find-generic-password -s iaqualink -w",
+      "file_sha256": "9c573d6161ea808fdb526d9ecc151519c2ff50c268cbc0b9a2c067c02cace18f"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "prod.zodiac-io.com",
+    "r-api.iaqualink.net"
+  ],
+  "install_script": false,
+  "score": "high"
+}
