@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0254",
+  "modified": "2026-12-11T18:00:03.797917300Z",
+  "published": "2026-12-11T17:53:21Z",
+  "aliases": [
+    "GHSA-hvvp-67p3-j379",
+    "CVE-2026-67532"
+  ],
+  "summary": "FrontMCP: Transparent JWT Issuer and Audience Validation Bypass in `@frontmcp/auth` and `@frontmcp/sdk`",
+  "details": "### Summary\n\n`verifyTransparentToken()` in `@frontmcp/auth` v1.4.0 extracts the `iss` claim from the unverified JWT payload and appends it to the issuer allowlist passed to `jose`'s `jwtVerify`. This makes the issuer check a tautology — a token's own claimed issuer is always accepted — allowing any token signed by a configured JWKS key to authenticate regardless of its actual issuer. Additionally, the `session:verify` flow in `@frontmcp/sdk` performs no `aud` claim validation after a successful transparent-mode verification, enabling cross-service token reuse. Both flaws are remotely exploitable by a low-privileged attacker and together allow complete authentication bypass on any MCP/HTTP route protected by transparent auth mode.\n\n### Details\n\n**Flaw 1 — Issuer validation bypass (`libs/auth/src/jwks/jwks.service.ts:112–118`)**\n\n`verifyTransparentToken()` decodes the JWT payload *before* any cryptographic verification and adds the decoded `iss` claim to the `issuer` array supplied to `jwtVerify`:\n\n```ts\n// libs/auth/src/jwks/jwks.service.ts:112-118\nconst draftPayload = decodeJwtPayloadSafe(token);\nconst JWKS = createLocalJWKSet(jwks);\nconst { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n  issuer: [normalizeIssuer(p.issuerUrl)].concat(\n    (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n  ),\n});\n```\n\nBecause `token.iss` is always in the set `{configuredIssuer, token.iss}`, the issuer constraint is trivially satisfied for any token that passes signature verification. An attacker who holds a JWT signed by the JWKS key (e.g. a legitimate token issued to them by the same IdP for a different service) can set an arbitrary `iss` value and have it accepted by the victim service.\n\n**Flaw 2 — Missing audience validation (`libs/sdk/src/auth/flows/session.verify.flow.ts:414–443`)**\n\nAfter `verifyTransparentToken()` returns `ok: true`, the `session:verify` flow only checks the `scope` claim; the `aud` claim is never validated:\n\n```ts\n// libs/sdk/src/auth/flows/session.verify.flow.ts:414-443\nif (result.ok) {\n  this.state.set({ jwtPayload: result.payload });\n  // Check required scopes (RFC 6750 §3.1) ...\n  ...\n  return;\n}\n```\n\nThis means a legitimate token issued for service A (audience `https://service-a.example`) is accepted unchanged by service B.\n\n**Taint data-flow path:**\n\n1. `libs/sdk/src/scope/flows/http.request.flow.ts:209` — HTTP request enters auth gate via `scope.runFlow('session:verify', { request })`.\n2. `libs/sdk/src/auth/flows/session.verify.flow.ts:209` — attacker-controlled `Authorization` header is read.\n3. `libs/sdk/src/auth/flows/session.verify.flow.ts:225` — bearer token extracted.\n4. `libs/sdk/src/auth/flows/session.verify.flow.ts:392–403` — transparent-mode branch invokes `jwks.verifyTransparentToken()`.\n5. `libs/auth/src/jwks/jwks.service.ts:112–118` — payload `iss` added to issuer allowlist (**sink 1, issuer bypass**).\n6. `libs/sdk/src/auth/flows/session.verify.flow.ts:414–443` — scope checked, `aud` ignored (**sink 2, audience bypass**).\n7. `libs/sdk/src/auth/flows/session.verify.flow.ts:492–499` — `kind: 'authorized'` returned.\n\n**Recommended patch:**\n\nRemove the `draftPayload`-derived issuer from the allowlist and enforce audience validation in `session:verify`:\n\n```diff\n--- a/libs/auth/src/jwks/jwks.service.ts\n+++ b/libs/auth/src/jwks/jwks.service.ts\n-        const draftPayload = decodeJwtPayloadSafe(token);\n         const JWKS = createLocalJWKSet(jwks);\n         const { payload, protectedHeader } = await jwtVerify(token, JWKS, {\n-          issuer: [normalizeIssuer(p.issuerUrl)].concat(\n-            (draftPayload?.['iss'] ? [draftPayload['iss']] : []) as string[],\n-          ),\n+          issuer: normalizeIssuer(p.issuerUrl),\n         });\n```\n\n```diff\n--- a/libs/sdk/src/auth/flows/session.verify.flow.ts\n+++ b/libs/sdk/src/auth/flows/session.verify.flow.ts\n     if (result.ok) {\n       this.state.set({ jwtPayload: result.payload });\n+      const expectedAudience =\n+        (authOption\n\nImported from OSV GHSA-hvvp-67p3-j379.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-hvvp-67p3-j379"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/agentfront/frontmcp/security/advisories/GHSA-hvvp-67p3-j379"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-67532"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/agentfront/frontmcp/pull/502"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/agentfront/frontmcp/commit/f741765e56000214772fe7a657332b8ee6f8a7b6"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/agentfront/frontmcp"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/agentfront/frontmcp/releases/tag/v1.5.4"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@frontmcp/auth"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.5.4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@frontmcp/sdk"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.5.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "mcp_server",
+    "classification": "vulnerable",
+    "verification": "verified",
+    "reporter": "osv-import",
+    "severity": "high"
+  }
+}

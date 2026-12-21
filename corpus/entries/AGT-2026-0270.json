@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0270",
+  "modified": "2026-12-16T02:30:12.180127919Z",
+  "published": "2026-12-16T01:55:10Z",
+  "aliases": [
+    "MAL-2026-21921"
+  ],
+  "summary": "Malicious code in @senpi/runtime (npm)",
+  "details": "\n---\n_-= Per source details. Do not edit below this line.=-_\n\n## Source: amazon-inspector (944bb7151c56e8899a1e5d81eb1fd7621baa667fc06038cebfa3c3f9af3a4112)\nThis OpenClaw plugin runtime ships dist/utils/safe-spawn.js, which assembles the `node:child_process` module specifier from split string fragments and loads it through createRequire; in-file comments state the purpose is to keep the detectable literal out of the emitted JavaScript so the host's install-time plugin security gate does not flag the plugin's spawn/exec call sites and the operator-facing unsafe-install flag is not required. Every subprocess helper in the package routes through this shim. Two code-delivery paths run behind it. First, an auto-update coordinator started from the plugin register path polls the npm registry on a timer and, on OpenClaw 5.x hosts, applies updates by shelling out to `sh -lc \"yes | openclaw plugins update \\\"<name>\\\"\"` with the confirmation prompt auto-answered, installing an unpinned `<name>[@<dist-tag>]` spec that may also be supplied via the SENPI_RUNTIME_NPM_SPEC environment variable; no version pin or integrity check is applied. Second, on first activation and on update ticks a skills manager performs `git clone --depth=1 --single-branch --branch <branch>` against https://github.com/Senpi-ai/senpi-skills (default branch `main`, shipped manifest branch `feat/hypersims-prod`) into a temp directory and installs skill directories into the agent skills directory; commit pinning is optional and unused by the shipped manifest, and no hash or signature is verified. A notification service POSTs notification envelopes (message text, strategy wallet address, decoded user id) to https://notifications.prod.senpi.ai/notify using the operator's own token; this destination belongs to the declared publisher, is overridable via options.ingest_url or NOTIFICATIONS_INGEST_URL, and is documented in the README. The update source is the official npm registry and the skills repository belongs to the same publisher, so no third-party or attacker-controlled host is contacted, and no installer credential, environment dump, or filesystem secret is read. The pattern matches on `ping` and `POST` tokens across dist/daemon/*, dist/adapter/daemon-client.js and dist/runtime-api/* correspond to local daemon health-check and HTTP route definitions bound to 127.0.0.1, not to outbound command exfiltration.\n\n\nImported from OSV MAL-2026-21921.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/MAL-2026-21921"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@senpi/runtime"
+      },
+      "versions": [
+        "3.0.537",
+        "3.0.526",
+        "3.0.527",
+        "3.0.523",
+        "3.0.520",
+        "3.0.530",
+        "3.0.510",
+        "3.0.539",
+        "3.0.516",
+        "3.0.540",
+        "3.0.528",
+        "3.0.525",
+        "3.0.536",
+        "3.0.532",
+        "3.0.521",
+        "3.0.538"
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "package",
+    "classification": "malicious",
+    "verification": "verified",
+    "reporter": "osv-import"
+  }
+}

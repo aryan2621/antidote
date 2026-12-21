@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0257",
+  "modified": "2026-12-15T16:45:32.387868887Z",
+  "published": "2026-12-15T16:28:57Z",
+  "aliases": [
+    "GHSA-m4jg-6w3q-gm86",
+    "CVE-2026-64622"
+  ],
+  "summary": "network-ai: Network AI: ApprovalInbox read endpoints expose queued action details despite configured authentication",
+  "details": "## Summary\n\nThe new `secret` / `checkAuth()` in v5.12.2 is sound, but it is wired into only the two POST mutating routes\n(`/approve`, `/deny`). The advisory's Recommended fix #1 (\"verify it … on the list/stats/SSE routes\") and #2 (\"Remove the hardcoded `Access-Control-Allow-Origin: *`\") were not implemented, so an operator who follows the new guidance and constructs `new ApprovalInbox({ secret })` still exposes, with no authentication:\n\n- `GET /approvals/?status=all` and `GET /approvals/:id` — full `ApprovalEntry.request`\n  content (action, target shell-command string, file paths, justification, riskLevel);\n- `GET /approvals/stats`; `GET /approvals/sse` — a live stream of all of the above;\n- all of these carry the still-hardcoded `Access-Control-Allow-Origin: *`, so any\n  website the operator visits can read them cross-origin.\n\nThis is the same disclosure the original report flagged (\"Read pending requests →\ndisclosure of queued action details: command strings, file paths, justifications\").\n\n## Reproduction (published 5.13.3, mitigation applied)\n\n```bash\nnpm i network-ai@5.13.3\nnode poc.mjs   # constructs ApprovalInbox({ secret }), one benign high-risk request\n```\n\nObserved:\n- `POST /approvals/:id/approve` with no Bearer → **401** (correctly gated).\n- `GET /approvals/?status=all` with no Bearer → **200**, leaks the request `target`\n  and `justification`.\n- `GET` response `Access-Control-Allow-Origin: *`.\n- `GET /approvals/<bogus>` → 404 (negative control).\n\nNo destructive action was executed; a benign sentinel marker was used as the gated\ncommand.\n\n## Recommended fix\n\n1. Apply `checkAuth()` (read-scoped if desired) to `GET /`, `/stats`, `/sse`, `/:id`,\n   or gate the whole pipeline before `routeRequest()`.\n2. Remove the hardcoded `Access-Control-Allow-Origin: *` (handler + `addSSEClient`);\n   default to same-origin or an explicit allowlist.\n\nImported from OSV GHSA-m4jg-6w3q-gm86.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-m4jg-6w3q-gm86"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-m4jg-6w3q-gm86"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/Jovancoding/Network-AI"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "network-ai"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "5.12.2"
+            },
+            {
+              "fixed": "5.13.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "package",
+    "classification": "vulnerable",
+    "verification": "verified",
+    "reporter": "osv-import",
+    "severity": "medium"
+  }
+}

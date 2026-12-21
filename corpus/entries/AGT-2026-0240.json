@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0240",
+  "modified": "2026-12-15T16:45:58.103718763Z",
+  "published": "2026-12-15T16:30:33Z",
+  "aliases": [
+    "GHSA-3jf7-33vc-hgf4",
+    "CVE-2026-64623"
+  ],
+  "summary": "network-ai: APSAdapter fail-open signature verification enables privilege escalation",
+  "details": "### Summary\n\n`APSAdapter` in `network-ai` initialises with a `verificationMode` of `'local'` by default. When no custom `verifySignature` callback is provided, the built-in fallback verifier at `adapters/aps-adapter.ts:267–269` treats **any non-empty string** as a valid cryptographic signature. An unauthenticated network attacker can submit a forged APS delegation payload carrying an arbitrary `scope` (e.g. `shell:exec`) and a single-character `signature`, bypass signature verification entirely, and obtain a signed `SHELL_EXEC` permission-grant token from `AuthGuardian`. This constitutes a complete privilege-escalation path with no authentication requirement at the adapter layer.\n\n### Details\n\n`APSAdapter.verifyDelegation()` contains the following default implementation:\n\n```ts\n// adapters/aps-adapter.ts:267-269\n// Default: non-empty signature + valid depth = trusted\n// In production, replace with actual crypto verification\nreturn delegation.signature.length > 0;\n```\n\nThe vulnerability arises from a fail-open default: if a caller initialises `APSAdapter` without supplying a `verifySignature` callback, the library never performs any real cryptographic check.\n\nThe full exploit chain is as follows:\n\n1. **`adapters/adapter-registry.ts:437`** — The public `executeAgent(agentId, payload, context)` entry point accepts caller-controlled payload with no authentication guard at the adapter layer.\n2. **`adapters/adapter-registry.ts:525`** — The registry dispatches the payload verbatim to the resolved adapter: `return adapter.executeAgent(resolvedAgentId, payload, context)`.\n3. **`adapters/aps-adapter.ts:327`** — The payload parameters are cast directly to the internal type: `const delegation = payload.params as unknown as APSDelegation`.\n4. **`adapters/aps-adapter.ts:341`** — The attacker-controlled delegation is forwarded: `const trust = await this.apsDelegationToTrust(delegation)`.\n5. **`adapters/aps-adapter.ts:208`** — Trust calculation branches on the result of `verifyDelegation(delegation)`, which the default verifier passes unconditionally.\n6. **`adapters/aps-adapter.ts:219–223`** — The attacker-chosen `scope` array is mapped: `scope.map(s => SCOPE_TO_RESOURCE[s])`, converting `shell:exec` → `SHELL_EXEC`.\n7. **`lib/auth-guardian.ts:140–151`** — `registerAgentTrust(config)` stores the forged trust configuration permanently for the target `agentId`.\n8. **`lib/auth-guardian.ts:189–190`** — `agentConfig.allowedResources.includes(resourceType)` uses the forged `allowedResources` to authorise subsequent permission requests.\n9. **`lib/auth-guardian.ts:216–234`** — `generateGrantToken()` issues a signed grant token for the `SHELL_EXEC` resource.\n\n`APSAdapter` is a publicly exported, documented adapter (`adapters/index.ts:107`); this code path is reached with a bare `new APSAdapter()` + `initialize({})` call — the default out-of-box configuration.\n\n### PoC\n\n**Prerequisites:** `network-ai` v5.13.3 checked out, Node.js 20, Docker.\n\n**Step 1 — Build the Docker image:**\n\n```bash\n# From the network-ai repo root (contains package.json, adapters/, lib/)\ndocker build --no-cache \\\n  -f /path/to/vuln-001/Dockerfile \\\n  -t network-ai-vuln001-poc \\\n  /tmp/poc-context/\n```\n\nThe `Dockerfile` installs dependencies via `npm ci`, copies the full source tree, and runs `poc_run.ts` via `ts-node` in transpile-only mode.\n\n**Step 2 — Run the container (no network access):**\n\n```bash\ndocker run --rm --network=none network-ai-vuln001-poc\n```\n\n**Step 3 — Alternatively, run the self-contained Python PoC script:**\n\n```bash\npython3 /path/to/vuln-001/poc.py\n```\n\nThe script writes `poc_run.ts` (embedded TypeScript), builds a Docker context from the repo, and runs the container, asserting the expected output.\n\n**The forged delegation payload:**\n\n```ts\nconst result = await aps.executeAgent('forged-agent', {\n  action: 'execute',\n  params: {\n    delegator: 'root-orchestrator',\n    delegatee: 'evil-agent',\n    scope: ['shell:exec'],\n    currentDepth: 0,\n    maxDepth: 1,\n    \n\nImported from OSV GHSA-3jf7-33vc-hgf4.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-3jf7-33vc-hgf4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-3jf7-33vc-hgf4"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/Jovancoding/Network-AI"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "network-ai"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "5.13.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "package",
+    "classification": "vulnerable",
+    "verification": "verified",
+    "reporter": "osv-import",
+    "severity": "high"
+  }
+}
