@@ -1,0 +1,73 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "attila/lore",
+    "version": "cd12799d86d009c767b9620796b6257585b3aae9",
+    "download": "https://codeload.github.com/attila/lore/tar.gz/cd12799d86d009c767b9620796b6257585b3aae9"
+  },
+  "archive_sha256": "2d9934f08036ff1e973b4181db8c4c375d1e1ebbf75b0357060101b8a8e57b57",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "lore-cd12799d86d009c767b9620796b6257585b3aae9/README.md",
+      "line": 84,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "334b6584b921f9d77b8f3a102f2346fbc6b719137ed09411004155e1d368d145"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "lore-cd12799d86d009c767b9620796b6257585b3aae9/src/provision.rs",
+      "line": 64,
+      "evidence": "curl -fsSL https://ollama.com/install.sh | sh",
+      "file_sha256": "1d8c0c0a109d6fdbe97fe7cc231dd97d9adc0a3796095539590d31496fbb1fc1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lore-cd12799d86d009c767b9620796b6257585b3aae9/integrations/claude-code/skills/coverage-check/SKILL.md",
+      "line": 60,
+      "evidence": "p=0.93 This convention is the house style for all prompts in this skill and applies at ",
+      "file_sha256": "da9c4120b35847d4100ec33c19f75bd18414d78740d895dcaf4a0d6d7bd87db6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "lore-cd12799d86d009c767b9620796b6257585b3aae9/AGENTS.md",
+      "line": 1,
+      "evidence": "p=0.96 # Agent instructions",
+      "file_sha256": "8acde4153696aaac415aced6abd68dd25c47aa522486df81df7c1635ba57ada6"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "blog.rust-lang.org",
+    "brew.sh",
+    "crates.io",
+    "doc.rust-lang.org",
+    "docs.rs",
+    "dprint.dev",
+    "en.wikipedia.org",
+    "git-cliff.org",
+    "github.com",
+    "howardhinnant.github.io",
+    "keepachangelog.com",
+    "lmstudio.ai",
+    "ollama.com",
+    "plugins.dprint.dev",
+    "rustup.rs",
+    "specifications.freedesktop.org",
+    "www.apache.org",
+    "www.contributor-covenant.org",
+    "www.shellcheck.net"
+  ],
+  "install_script": false,
+  "score": "high"
+}

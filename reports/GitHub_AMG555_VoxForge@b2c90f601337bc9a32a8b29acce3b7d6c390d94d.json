@@ -1,0 +1,573 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "AMG555/VoxForge",
+    "version": "b2c90f601337bc9a32a8b29acce3b7d6c390d94d",
+    "download": "https://codeload.github.com/AMG555/VoxForge/tar.gz/b2c90f601337bc9a32a8b29acce3b7d6c390d94d"
+  },
+  "archive_sha256": "29cef76cf02c932cbdc60a552cc53701562e2d0bfffae18a0a52ec0dadb8ae2a",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/README.md",
+      "line": 96,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/AMG555/VoxForge/main/scripts/instal",
+      "file_sha256": "cf7a832d29478af023a75cb2e08dcbe5a976b4f2ec09009859bb9addd15cf04b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/scripts/uninstall.sh",
+      "line": 3,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/AMG555/VoxForge/main/scripts/uninst",
+      "file_sha256": "05d8215050680c85ce92091082c5d384cb8998b09d240607d691f77f3adb0fff"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/scripts/install.sh",
+      "line": 3,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/AMG555/VoxForge/main/scripts/instal",
+      "file_sha256": "23b91882fd15c01dbf19025f5a89893f39f164045e0235ea092cfaaeb1ba4b73"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/scripts/install.sh",
+      "line": 120,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "23b91882fd15c01dbf19025f5a89893f39f164045e0235ea092cfaaeb1ba4b73"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 480,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 552,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 480,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 588,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 660,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 834,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 480,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 1164,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 1674,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 2148,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 2310,
+      "evidence": "p=0.97 Enables the ask command without any pre-configured scope. (**DEPRECATED**: This ",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 2316,
+      "evidence": "p=0.95 Enables the confirm command without any pre-configured scope. (**DEPRECATED**: T",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 2322,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 2340,
+      "evidence": "p=0.96 Denies the ask command without any pre-configured scope. (**DEPRECATED**: This i",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/desktop-schema.json",
+      "line": 2346,
+      "evidence": "p=0.93 Denies the confirm command without any pre-configured scope. (**DEPRECATED**: Th",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.97 Enables the ask command without any pre-configured scope. (**DEPRECATED**: This ",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.95 Enables the confirm command without any pre-configured scope. (**DEPRECATED**: T",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.96 Denies the ask command without any pre-configured scope. (**DEPRECATED**: This i",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/acl-manifests.json",
+      "line": 1,
+      "evidence": "p=0.93 Denies the confirm command without any pre-configured scope. (**DEPRECATED**: Th",
+      "file_sha256": "ddb6764636dbbee5723bfacfbf2c97702987000f9f947235397f58c6800d052a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 480,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 552,
+      "evidence": "p=0.91 Enables the insert command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 480,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 588,
+      "evidence": "p=0.93 Enables the prepend command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 660,
+      "evidence": "p=0.91 Enables the text command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 834,
+      "evidence": "p=0.91 Enables the normalize command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 480,
+      "evidence": "p=0.91 Enables the new command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 1164,
+      "evidence": "p=0.91 Enables the print command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 1674,
+      "evidence": "p=0.98 Enables the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 2148,
+      "evidence": "p=0.96 Denies the set_ignore_cursor_events command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 2310,
+      "evidence": "p=0.97 Enables the ask command without any pre-configured scope. (**DEPRECATED**: This ",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 2316,
+      "evidence": "p=0.95 Enables the confirm command without any pre-configured scope. (**DEPRECATED**: T",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 2322,
+      "evidence": "p=0.92 Enables the message command without any pre-configured scope.",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 2340,
+      "evidence": "p=0.96 Denies the ask command without any pre-configured scope. (**DEPRECATED**: This i",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-desktop/gen/schemas/windows-schema.json",
+      "line": 2346,
+      "evidence": "p=0.93 Denies the confirm command without any pre-configured scope. (**DEPRECATED**: Th",
+      "file_sha256": "e75979dc17f6ac1deabf0c023e1d871b4a5af6287c2d51d385435edc2980276d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/crates/voxforge-api/src/routes/setup.rs",
+      "line": 1007,
+      "evidence": "curl | sh",
+      "file_sha256": "7ebffae714fd0edcce7fefcf8cda34ffa2e60142ee48014e7e1680242f187518"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/packages/voxforge/bin/voxforge.js",
+      "line": 265,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "46b14889a5181c8f81ffea3bdece74f62de3b63c8f3367fdab4ed88be796471d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/packages/voxforge/bin/voxforge.js",
+      "line": 265,
+      "evidence": "execSync(`xattr -d com.apple.quarantine \"${binaryPath}\"`, { stdio: 'ignore' })",
+      "file_sha256": "46b14889a5181c8f81ffea3bdece74f62de3b63c8f3367fdab4ed88be796471d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/docs/architecture.md",
+      "line": 380,
+      "evidence": "curl | sh",
+      "file_sha256": "0a49a549378a36d9a26c7ff6f648b62140ecd4e8f0f25048edd606139a125023"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "VoxForge-b2c90f601337bc9a32a8b29acce3b7d6c390d94d/docs/installation.md",
+      "line": 48,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/AMG555/VoxForge/main/scripts/instal",
+      "file_sha256": "240edf2767088ed0b63f4e97bd9c2a28b53e2997a93a706bdc617a68e263580e"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "10.0.0.1",
+    "10.0.0.12",
+    "10.0.0.2",
+    "127.0.0.1",
+    "127.0.0.1.evil.com",
+    "169.254.169.254",
+    "192.168.1.50",
+    "about.signpath.io",
+    "aka.ms",
+    "api.github.com",
+    "api.openai.com",
+    "astral.sh",
+    "bit.ly",
+    "cdn.jsdelivr.net",
+    "cdn.voxforge.org",
+    "crates.io",
+    "download.pytorch.org",
+    "evil.example.com",
+    "example.com",
+    "feross.org",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "fonts.scalar.com",
+    "fsf.org",
+    "github.com",
+    "glama.ai",
+    "hf-mirror.com",
+    "huggingface.co",
+    "img.shields.io",
+    "invalid.local",
+    "jrsoftware.org",
+    "json-schema.org",
+    "keepachangelog.com",
+    "learn.microsoft.com",
+    "localhost.evil.com",
+    "malicious-attacker-site.com",
+    "metadata.google.internal",
+    "mydomain.dev",
+    "n8n.io",
+    "objects.githubusercontent.com",
+    "opencollective.com",
+    "paulmillr.com",
+    "platform.openai.com",
+    "raw.githubusercontent.com",
+    "react.dev",
+    "redux-toolkit.js.org",
+    "redux.js.org",
+    "registry.modelcontextprotocol.io",
+    "registry.npmjs.org",
+    "rustup.rs",
+    "schema.org",
+    "schema.tauri.app",
+    "semver.org",
+    "sh.rustup.rs",
+    "smithery.ai",
+    "static.modelcontextprotocol.io",
+    "tauri.localhost",
+    "tidelift.com",
+    "timestamp.digicert.com",
+    "urlpattern.spec.whatwg.org",
+    "v2.tauri.app",
+    "visualstudio.microsoft.com",
+    "voxforge.org",
+    "www.gnu.org",
+    "www.patreon.com",
+    "www.pulsemcp.com",
+    "www.rust-lang.org",
+    "www.sitemaps.org",
+    "www.voxforge.run.place",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
