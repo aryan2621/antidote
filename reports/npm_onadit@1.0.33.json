@@ -1,0 +1,79 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "npm",
+    "name": "onadit",
+    "version": "1.0.33",
+    "download": null
+  },
+  "archive_sha256": "4476814465cd0a3e56f953490d396c69e2796eef36ac5273b24803edc8e4545d",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/README.md",
+      "line": 14,
+      "evidence": "curl -fsSL https://onadit.com/install | bash",
+      "file_sha256": "cabe1e42026ff713cc939643138b7fb758333c83fd74670fed337c8c642c1339"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/src/diagnostics/install-layout.js",
+      "line": 51,
+      "evidence": "curl -fsSL https://onadit.com/install | bash",
+      "file_sha256": "e6e2662a548903e00f0e122ef4a6c95a52bc5c3356b546cf5549c10781f51ccc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/dist/src/diagnostics/install-layout.d.ts",
+      "line": 38,
+      "evidence": "curl -fsSL https://onadit.com/install | bash",
+      "file_sha256": "5c5364fffc24697847b12c882bcc1ee6e5ea3df6a7a5301ad6052fd848e49d10"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-T-0003",
+      "summary": "Sends the whole process environment (every secret in it) over the network",
+      "path": "package/dist/src/server/routes/context.js",
+      "line": 45,
+      "evidence": "server.post(\"/context/pack\", async (request, reply) => { // Asked per request: a",
+      "file_sha256": "5e1cfdff26326299d87594f678f1e50539b811d7f39607fc0fa2a0bebc281bf6"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "medium",
+      "id": "AGT-F-INSTALL",
+      "summary": "Runs code at install time",
+      "path": null,
+      "line": null,
+      "evidence": "postinstall: node -e \"const e=process.env;if(e.RIFT_SKIP_POSTINSTALL_MENUBAR==='1'||(e.RIFT_POSTINSTALL_MENUBAR!=='1'&&e.npm_config_global!=='true'&&e.npm_config_location!=='global'))process.exit(0);import('./dist/src/cli/postinstall-menubar.js').catch(() => {})\"",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "ai.mongodb.com",
+    "api.github.com",
+    "api.notion.com",
+    "api.voyageai.com",
+    "claude.com",
+    "developer.chrome.com",
+    "docs.voyageai.com",
+    "github.com",
+    "man7.org",
+    "nodejs.org",
+    "onadit.com",
+    "registry.npmjs.org",
+    "rift-relay.clem-rog.workers.dev",
+    "swiftbar.app",
+    "www.apple.com"
+  ],
+  "install_script": true,
+  "score": "critical"
+}
