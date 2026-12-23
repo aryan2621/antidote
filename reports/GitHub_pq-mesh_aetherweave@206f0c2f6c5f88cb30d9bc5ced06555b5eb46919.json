@@ -1,0 +1,51 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "pq-mesh/aetherweave",
+    "version": "206f0c2f6c5f88cb30d9bc5ced06555b5eb46919",
+    "download": "https://codeload.github.com/pq-mesh/aetherweave/tar.gz/206f0c2f6c5f88cb30d9bc5ced06555b5eb46919"
+  },
+  "archive_sha256": "ed117297a8062bc2f73dd39249590068f5e8acf82dc56a72a24db4694871745a",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "aetherweave-206f0c2f6c5f88cb30d9bc5ced06555b5eb46919/deploy_vps.sh",
+      "line": 4,
+      "evidence": "curl -sSL https://raw.githubusercontent.com/pq-mesh/aetherweave/main/deploy_vps.",
+      "file_sha256": "bbd9c589bae071495a915a9fafb0e7225bc12721be2011d27bad6fbae68d4a85"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "aetherweave-206f0c2f6c5f88cb30d9bc5ced06555b5eb46919/deploy_vps.sh",
+      "line": 22,
+      "evidence": "curl -fsSL https://get.docker.com | sh",
+      "file_sha256": "bbd9c589bae071495a915a9fafb0e7225bc12721be2011d27bad6fbae68d4a85"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "43.156.0.138",
+    "api.ipify.org",
+    "get.docker.com",
+    "github.com",
+    "img.shields.io",
+    "news.ycombinator.com",
+    "opensource.org",
+    "pq-mesh.github.io",
+    "raw.githubusercontent.com",
+    "schema.org",
+    "twitter.com",
+    "www.python.org",
+    "www.reddit.com",
+    "www.sitemaps.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,105 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "backtomyfuture/agy-bus",
+    "version": "2f8f31ac4247053427b07fb9d9458facc0655201",
+    "download": "https://codeload.github.com/backtomyfuture/agy-bus/tar.gz/2f8f31ac4247053427b07fb9d9458facc0655201"
+  },
+  "archive_sha256": "7791ee6bb64f27a744b0aef912ede0f859272e4894df8a1b7e3002112d039c4b",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/README.md",
+      "line": 79,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/backtomyfuture/agy-bus/main/install",
+      "file_sha256": "cf24b9d5c62b782ed23344aa0e32f392c8fbad34200259cefe026ca28a3febde"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/install.sh",
+      "line": 25,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/backtomyfuture/agy-bus/main/install",
+      "file_sha256": "7111469cb0c70182baa1be59327b2c965962b327c71a624c4cd0af7d5e6049dc"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/install.sh",
+      "line": 79,
+      "evidence": "curl -LsSf \"$UV_INSTALL_URL\" | sh",
+      "file_sha256": "7111469cb0c70182baa1be59327b2c965962b327c71a624c4cd0af7d5e6049dc"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/install.sh",
+      "line": 81,
+      "evidence": "wget -qO- \"$UV_INSTALL_URL\" | sh",
+      "file_sha256": "7111469cb0c70182baa1be59327b2c965962b327c71a624c4cd0af7d5e6049dc"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/tests/test_mcp_cli.py",
+      "line": 2048,
+      "evidence": "curl|bash",
+      "file_sha256": "6826f79a82abd512018924e7e13f6cc87d453f92a208c572b6f0c89f54e8c5b5"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/README.zh-CN.md",
+      "line": 77,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/backtomyfuture/agy-bus/main/install",
+      "file_sha256": "3c9ef9b0e89b83f9662eb57178db9ecc19aec651dfbeb795231eb54fa4339eea"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/src/agy_bus/cli.py",
+      "line": 775,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/backtomyfuture/agy-bus/main/install",
+      "file_sha256": "f3fd557eafbd20fb785ce14beabf599c80a9b0cb6eb6eef5bd8364da3583b611"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "agy-bus-2f8f31ac4247053427b07fb9d9458facc0655201/docs/workflow.md",
+      "line": 65,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/backtomyfuture/agy-bus/main/install",
+      "file_sha256": "7ef2a22504787d85ef0ee17c0371d7d62c12435364b8f2172e60bef8133db659"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "astral.sh",
+    "docs.astral.sh",
+    "evil.example",
+    "files.pythonhosted.org",
+    "github.com",
+    "glama.ai",
+    "img.shields.io",
+    "keepachangelog.com",
+    "modelcontextprotocol.io",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "semver.org",
+    "static.modelcontextprotocol.io",
+    "www.apple.com",
+    "www.python.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

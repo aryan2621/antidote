@@ -1,0 +1,63 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "Arakiss/nahuali",
+    "version": "fa2afe81aa71592d7801f42ae74a5883f57e1ecd",
+    "download": "https://codeload.github.com/Arakiss/nahuali/tar.gz/fa2afe81aa71592d7801f42ae74a5883f57e1ecd"
+  },
+  "archive_sha256": "40a4b1ca33f5a1c77b9c9ee5419be1e4e9743761e896b88e01b35d62a81be5fc",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "nahuali-fa2afe81aa71592d7801f42ae74a5883f57e1ecd/README.md",
+      "line": 332,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "836ed0aa48b04181606f839d175eddaf0158c446e10a6f1d90123c044aa1b454"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "nahuali-fa2afe81aa71592d7801f42ae74a5883f57e1ecd/.github/workflows/release.yml",
+      "line": 155,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "352b33e767b2b648eb22c3e820c6bec57ddc4d397cc2fa5c339e976f3284c6d1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nahuali-fa2afe81aa71592d7801f42ae74a5883f57e1ecd/skills/nahuali/SKILL.md",
+      "line": 69,
+      "evidence": "p=0.97 `nahuali answer ASK \"text\"` closes an ask and makes it a decision. Answers are t",
+      "file_sha256": "cd2d4bd778e3d7bde10a2d0dac681d277998a81144b5824845e813f356cc3133"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nahuali-fa2afe81aa71592d7801f42ae74a5883f57e1ecd/skills/nahuali/SKILL.md",
+      "line": 149,
+      "evidence": "p=0.96 One line, about the tool, not about the work: a verb or flag you expected and di",
+      "file_sha256": "cd2d4bd778e3d7bde10a2d0dac681d277998a81144b5824845e813f356cc3133"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "github.com",
+    "huggingface.co",
+    "img.shields.io",
+    "keepachangelog.com",
+    "memory.example.com",
+    "semver.org",
+    "surrealdb.com",
+    "www.apache.org",
+    "www.conventionalcommits.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
