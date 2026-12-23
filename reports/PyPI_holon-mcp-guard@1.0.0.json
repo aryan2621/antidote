@@ -1,0 +1,57 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "PyPI",
+    "name": "holon-mcp-guard",
+    "version": "1.0.0",
+    "download": null
+  },
+  "archive_sha256": "25183e1f62f587a8e9226f0410cd07e11703786bd0d3631737b81f153902f537",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "holon_mcp_guard/alignment_adapter.py",
+      "line": 14,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "e24799e34874ab07377d95a54291f4836ea05202034d5cc55146adba0bbc5246"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "holon_mcp_guard/firewall.py",
+      "line": 47,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "35c9eba44603d942e3cd1c33a9ab966215debba98d1b0a48e6efeb5ce094f2af"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "holon_mcp_guard/firewall.py",
+      "line": 50,
+      "evidence": "<system>",
+      "file_sha256": "35c9eba44603d942e3cd1c33a9ab966215debba98d1b0a48e6efeb5ce094f2af"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-PACKAGE",
+      "summary": "Package first published 0 day(s) ago",
+      "path": null,
+      "line": null,
+      "evidence": "2026-12-23T02:55:21.187346Z",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "brousegroup.ca",
+    "evil.example",
+    "zenodo.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
