@@ -1,0 +1,64 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "codeofaxel/kiln",
+    "version": "1.6.3",
+    "download": "https://clawhub.ai/api/v1/download?slug=kiln&ownerHandle=codeofaxel&version=1.6.3"
+  },
+  "archive_sha256": "8ed1b4526c19446af12cc319be97afa9573cba8c8b4b411ae2a71ece96c19ff6",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "README.md",
+      "line": 35,
+      "evidence": "curl -fsSL https://www.kiln3d.com/install.sh | sh",
+      "file_sha256": "7687629c73d4acb36c6da11db6a54cc21cb2184e0ab4f4e4279cf31833185985"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "SKILL.md",
+      "line": 95,
+      "evidence": "p=0.97 Make them without being asked, and say what you did in one sentence.",
+      "file_sha256": "2b1528e6d3b10c57e996be56eaa084d8fc633721530e7331292dbf32d33662be"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "chatgpt.com, claude.ai",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "api.kiln3d.com",
+    "chatgpt.com",
+    "claude.ai",
+    "docs.astral.sh",
+    "fsf.org",
+    "github.com",
+    "glama.ai",
+    "img.shields.io",
+    "kiln3d.com",
+    "lobehub.com",
+    "mcptoplist.com",
+    "octoprint.org",
+    "pepy.tech",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "smithery.ai",
+    "static.modelcontextprotocol.io",
+    "www.gnu.org",
+    "www.kiln3d.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

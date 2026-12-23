@@ -1,0 +1,71 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "marginsystems/mergestorm-mcp",
+    "version": "d711da9e565e3a8bdf12aa86c694d87d36fb2a14",
+    "download": "https://codeload.github.com/marginsystems/mergestorm-mcp/tar.gz/d711da9e565e3a8bdf12aa86c694d87d36fb2a14"
+  },
+  "archive_sha256": "be0af217f55aac6ab116b3a066794f5914fb7af781362b2f159db151989d95e0",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mergestorm-mcp-d711da9e565e3a8bdf12aa86c694d87d36fb2a14/skills/mergestorm-pr-loop/SKILL.md",
+      "line": 12,
+      "evidence": "p=0.99 The account ignore list and check colors live on Settings; manage the list with ",
+      "file_sha256": "c66852ba77d3736bd13416b75259c06de328c1d95240aed5c5fcd5b12bec8912"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "mergestorm-mcp-d711da9e565e3a8bdf12aa86c694d87d36fb2a14/skills/mergestorm-review/SKILL.md",
+      "line": 35,
+      "evidence": "curl -fsSL https://mergestorm.ai/install.sh | bash",
+      "file_sha256": "692bb32dca1caefd7107e47992bb83d6de0b81418d7da12295d171ebad71b617"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "mergestorm-mcp-d711da9e565e3a8bdf12aa86c694d87d36fb2a14/skills/mergestorm-review/SKILL.md",
+      "line": 58,
+      "evidence": "p=0.91 Ignored bot authors live in Settings → Vortex (\"Ignore bot PR authors\"), not Age",
+      "file_sha256": "692bb32dca1caefd7107e47992bb83d6de0b81418d7da12295d171ebad71b617"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "lobehub.com, public.example.test",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "api.example.test",
+    "api.mergestorm.ai",
+    "code.claude.com",
+    "cursor.com",
+    "github.com",
+    "glama.ai",
+    "learn.chatgpt.com",
+    "lobehub.com",
+    "mcp.test",
+    "mergestorm.ai",
+    "nodejs.org",
+    "opencollective.com",
+    "public.example.test",
+    "registry.npmjs.org",
+    "static.modelcontextprotocol.io",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
