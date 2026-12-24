@@ -1,0 +1,39 @@
+{
+  "item": {
+    "source": "clawhub",
+    "ecosystem": "clawhub",
+    "name": "dennisrongo/maestro-mobile-test",
+    "version": "1.0.2",
+    "download": "https://clawhub.ai/api/v1/download?slug=maestro-mobile-test&ownerHandle=dennisrongo&version=1.0.2"
+  },
+  "archive_sha256": "c7eb557c6e6ad1388c8033f9f36e805313fe9ca41ecaf95558024ae92c88b73b",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "scripts/setup.sh",
+      "line": 154,
+      "evidence": "curl -Ls \"https://get.maestro.mobile.dev\" | bash",
+      "file_sha256": "b269746a211e1f81f6282e77b4d9d0e9dd960aebfb86656df9298f24860cfc95"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "scripts/setup.sh",
+      "line": 154,
+      "evidence": "curl -Ls \"https://get.maestro.mobile.dev\" | bash",
+      "file_sha256": "b269746a211e1f81f6282e77b4d9d0e9dd960aebfb86656df9298f24860cfc95"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "adoptium.net",
+    "docs.maestro.dev",
+    "get.maestro.mobile.dev",
+    "learn.microsoft.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
