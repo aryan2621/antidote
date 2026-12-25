@@ -1,0 +1,79 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "PyPI",
+    "name": "nauro",
+    "version": "1.24.0",
+    "download": null
+  },
+  "archive_sha256": "8c86a2acb18caa7cdff0bb3a012e9e89967f1bd2676df4c0587c0106f01a3da3",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "nauro-1.24.0/README.md",
+      "line": 26,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "e9840fb2c69b8cebfb6102e8501865dda78447056d88da690f65ae628ee48f38"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "nauro-1.24.0/PKG-INFO",
+      "line": 63,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "4563763b0363dd812b16338c52430b59f229caadc7848759fefc8f648efcc381"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nauro-1.24.0/src/nauro/agents/nauro-tech-lead.md",
+      "line": 85,
+      "evidence": "p=0.96 You SURFACE without a store write:",
+      "file_sha256": "2d848c8c913ae19c72a9a6a8ac43e85d17f04014847317db6e498612baf27ef8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nauro-1.24.0/src/nauro/agents/nauro-reviewer.md",
+      "line": 39,
+      "evidence": "p=0.93 - Meaningfully impacts accuracy, performance, security, or maintainability - Dis",
+      "file_sha256": "27dbb89c1935f6aac81ee79857ad0f2c200db3bb2c329eabd6b013474b3d3560"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nauro-1.24.0/src/nauro/skills/qa-check/SKILL.md",
+      "line": 136,
+      "evidence": "p=0.97 Before you send the answer, do a final check: could a reader with a fresh checko",
+      "file_sha256": "ea7c7293914bc1de80548b3ffa6f541112d0a5faa4eb8b1d0a05903742d3f41f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "nauro-1.24.0/src/nauro/skills/qa-check/SKILL.md",
+      "line": 157,
+      "evidence": "p=0.97 Without both, propose only and name what is missing. The exact check you propose",
+      "file_sha256": "ea7c7293914bc1de80548b3ffa6f541112d0a5faa4eb8b1d0a05903742d3f41f"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "astral.sh",
+    "cursor.com",
+    "developers.openai.com",
+    "docs.astral.sh",
+    "github.com",
+    "mcp.nauro.ai",
+    "nauro.ai",
+    "www.apache.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
