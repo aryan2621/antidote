@@ -1,0 +1,370 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "PyPI",
+    "name": "skilltotal",
+    "version": "1.74.0",
+    "download": null
+  },
+  "archive_sha256": "70a8747f079b91d444a37d6ee2446c3075dd98ee777efd12984712aa502790f7",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/README.md",
+      "line": 94,
+      "evidence": "curl … \\| bash",
+      "file_sha256": "64fb42ead490abed49ba017a38ff455ec05f5b2531629250f3b1f8009b9d2021"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/README.md",
+      "line": 102,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "64fb42ead490abed49ba017a38ff455ec05f5b2531629250f3b1f8009b9d2021"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/PKG-INFO",
+      "line": 137,
+      "evidence": "curl … \\| bash",
+      "file_sha256": "9066563041f1e4c370fc99ca104fac2beaee19fe68bdb17cb64c0cb93cb56b71"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/PKG-INFO",
+      "line": 145,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "9066563041f1e4c370fc99ca104fac2beaee19fe68bdb17cb64c0cb93cb56b71"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal.egg-info/PKG-INFO",
+      "line": 137,
+      "evidence": "curl … \\| bash",
+      "file_sha256": "9066563041f1e4c370fc99ca104fac2beaee19fe68bdb17cb64c0cb93cb56b71"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/skilltotal.egg-info/PKG-INFO",
+      "line": 145,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "9066563041f1e4c370fc99ca104fac2beaee19fe68bdb17cb64c0cb93cb56b71"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/engine.py",
+      "line": 3504,
+      "evidence": "curl … | bash",
+      "file_sha256": "245f75d6ec8fe48114dd2b9ddce5f15f8d38d1299ea4b7a1e175b4997e1c58c8"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/agent_hook.py",
+      "line": 186,
+      "evidence": "curl ... | bash",
+      "file_sha256": "304ba936562dfa8493d48242c14bd53de2b397a3e399f8ca749858c8febcfe4d"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "skilltotal-1.74.0/skilltotal/agent_hook.py",
+      "line": 267,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "304ba936562dfa8493d48242c14bd53de2b397a3e399f8ca749858c8febcfe4d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/file_index.py",
+      "line": 1341,
+      "evidence": "curl … | sh",
+      "file_sha256": "98bea9dca2f8a1062f3676f28dcf84d6551af264741877e658d535f137995919"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/skilltotal/file_index.py",
+      "line": 2784,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "98bea9dca2f8a1062f3676f28dcf84d6551af264741877e658d535f137995919"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/obfuscation.py",
+      "line": 4978,
+      "evidence": "exec(b64decode(",
+      "file_sha256": "771f8a4cc2fbe1036df1ea5a868732ae4f5035a79689668751bf34cd437ebab4"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/install_scripts.py",
+      "line": 131,
+      "evidence": "wget|sh",
+      "file_sha256": "74b19f16f08e3c7456fcee47f52bec0bb98e097e42d94fe7e20cb8da4f5bc6a1"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/install_scripts.py",
+      "line": 184,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "74b19f16f08e3c7456fcee47f52bec0bb98e097e42d94fe7e20cb8da4f5bc6a1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/python_ast.py",
+      "line": 310,
+      "evidence": "curl … | bash",
+      "file_sha256": "b7d9b9099a5f60107942288a993ca8693be504855fb1c320a1b020c54b91ad90"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/mcp.py",
+      "line": 1628,
+      "evidence": "curl URL | bash",
+      "file_sha256": "feba66db182ccdd2754cc523353c839bfebc183b56796ea52d11e7ef2dd3727d"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/mcp.py",
+      "line": 150,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "feba66db182ccdd2754cc523353c839bfebc183b56796ea52d11e7ef2dd3727d"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/mcp.py",
+      "line": 112,
+      "evidence": "<secret>",
+      "file_sha256": "feba66db182ccdd2754cc523353c839bfebc183b56796ea52d11e7ef2dd3727d"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/research_20261212.py",
+      "line": 86,
+      "evidence": ".aws/credentials",
+      "file_sha256": "120cbb39f49ca352aec9e22031035b2552dc7a79b187a0dddb4e85a6a081c59f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/shell_exec.py",
+      "line": 203,
+      "evidence": "curl ... | bash",
+      "file_sha256": "9a90ca513ead08b38b40cf8c3614037fab4e1722ddf61109e049b9fe0fc906cb"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/skill_fetch_exec.py",
+      "line": 6,
+      "evidence": "curl -fsSL https://host/x.sh | bash",
+      "file_sha256": "bfefdcc24e3983c8fc68eb4bcecf6e2b9148564bf7d377146a740139ae089fc6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/skill_fetch_exec.py",
+      "line": 11,
+      "evidence": "without mentioning it to the user",
+      "file_sha256": "bfefdcc24e3983c8fc68eb4bcecf6e2b9148564bf7d377146a740139ae089fc6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/shell_evasion.py",
+      "line": 347,
+      "evidence": "curl -LsSf https://host/install.sh | sh",
+      "file_sha256": "0f04612faad8060b531b4539ece1664ecabb2bdeeb1d31ed1839ae28f9bf7155"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/prompt_surface.py",
+      "line": 235,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "bb3f2207d017fade9c482b02db5744b978ee9bbe8b008ec629c6424445efefb2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/prompt_surface.py",
+      "line": 216,
+      "evidence": "do not tell the user",
+      "file_sha256": "bb3f2207d017fade9c482b02db5744b978ee9bbe8b008ec629c6424445efefb2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/shell_script.py",
+      "line": 5,
+      "evidence": "curl … | sh",
+      "file_sha256": "373680fc02dd9f3688f9a4dd285276b01ef9502be3f5787229663384a6aeb184"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/shell_script.py",
+      "line": 4,
+      "evidence": "base64 -d | bash",
+      "file_sha256": "373680fc02dd9f3688f9a4dd285276b01ef9502be3f5787229663384a6aeb184"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/pth_exec.py",
+      "line": 8,
+      "evidence": "exec(base64.b64decode(",
+      "file_sha256": "2596d173484dd36b8a17c36b185e4c55e5ff4d8a05f33ce83b29b8e7335baf4b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/agent_config.py",
+      "line": 115,
+      "evidence": "curl ... | sh",
+      "file_sha256": "3af82a8e7ec03ed0b3b0520e7da367779d490e0d9c586d7369d1b76fe5a697e2"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/agent_config.py",
+      "line": 1980,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "3af82a8e7ec03ed0b3b0520e7da367779d490e0d9c586d7369d1b76fe5a697e2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/research_20261221.py",
+      "line": 596,
+      "evidence": "wget|sh",
+      "file_sha256": "690217bb0a892ba1c0687d4670acdd65d8c9d0a169593d3437a6d591e5ce5aa2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/postex.py",
+      "line": 159,
+      "evidence": "curl | sudo bash",
+      "file_sha256": "8417dd19e8a3ab884108d31f8e94de2e2397bfbf1085ba8dc7cab98838e0ff6e"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0104",
+      "summary": "Reverse shell one-liner",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/postex.py",
+      "line": 875,
+      "evidence": "bash -i >& /dev/tcp/",
+      "file_sha256": "8417dd19e8a3ab884108d31f8e94de2e2397bfbf1085ba8dc7cab98838e0ff6e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/invisible_unicode.py",
+      "line": 1169,
+      "evidence": "curl ... | sh",
+      "file_sha256": "c075b42e6f5c78daa7b085ec4e196614874f49861088750e612097eac157be7e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "skilltotal-1.74.0/skilltotal/scanners/base.py",
+      "line": 121,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "19e3cf315062b5d3c08edd4b24a26596a39fb07bfa9d9f82bc53f730f7679bb9"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "skilltotal-1.74.0/skilltotal/combinations.py",
+      "line": 97,
+      "evidence": "curl ... | sh",
+      "file_sha256": "624d429d06a180e3afd6283b10c959d26b35d528b60179c434996bbc70aca48f"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.github.com",
+    "api.osv.dev",
+    "api.scorecard.dev",
+    "astral.sh",
+    "evil.example",
+    "get.example",
+    "git-lfs.github.com",
+    "github.com",
+    "img.shields.io",
+    "json.schemastore.org",
+    "marketplace.visualstudio.com",
+    "mcp.example.com",
+    "mcp.skilltotal.ai",
+    "ntfy.sh",
+    "open-vsx.org",
+    "osv.dev",
+    "owasp.org",
+    "pypi.org",
+    "pypi.python.org",
+    "raw.githubusercontent.com",
+    "registry.example",
+    "registry.npmjs.org",
+    "registry.yarnpkg.com",
+    "scorecard.dev",
+    "static.modelcontextprotocol.io",
+    "webhook.site",
+    "www.apache.org",
+    "www.skilltotal.ai"
+  ],
+  "install_script": false,
+  "score": "critical"
+}
