@@ -1,0 +1,93 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "npm",
+    "name": "tokensafe",
+    "version": "5.26.2",
+    "download": null
+  },
+  "archive_sha256": "fd85aac619e8e7848ee7f382fb47548cf610c1d8ebc57b50891f2b5e66773c55",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/README.md",
+      "line": 209,
+      "evidence": "curl -fsSL https://tokensafe.dev/install.sh | bash",
+      "file_sha256": "d05cdc9f49c4974801e55763e87c8d3839e43677636e1e02f7491149e15ca259"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/tokensafe/guard.py",
+      "line": 591,
+      "evidence": "curl|sh",
+      "file_sha256": "09086ab6c3b47bf6192dbf0c05e570f2c16e6b3b3bfd62e80760aa169ae62d5a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/tokensafe/install/repair.py",
+      "line": 246,
+      "evidence": "curl | bash",
+      "file_sha256": "6a2a4ebba2b6e43d04db19c4bd3f126cf68e40d11c484cbe24187bcdf60547d7"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "package/tokensafe/content_screen.py",
+      "line": 84,
+      "evidence": "id_rsa",
+      "file_sha256": "44134ac0085c4734de1df5a2034a90125ef8682e734f9a660c8a5114e0a5564a"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "package/tokensafe/content_screen.py",
+      "line": 9,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "44134ac0085c4734de1df5a2034a90125ef8682e734f9a660c8a5114e0a5564a"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.anthropic.com",
+    "api.deepseek.com",
+    "api.github.com",
+    "api.openai.com",
+    "api.runcomputer.id",
+    "api.tokensafe.dev",
+    "api.z.ai",
+    "discord.com",
+    "docs.example.com",
+    "evil.invalid",
+    "fonts.google.com",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "gitlab.com",
+    "hooks.slack.com",
+    "img.shields.io",
+    "localhost.evil.com",
+    "openrouter.ai",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "scripts.sil.org",
+    "static.modelcontextprotocol.io",
+    "tokensafe.dev",
+    "www.apache.org",
+    "www.apple.com",
+    "www.npmjs.com",
+    "www.python.org",
+    "www.tokensafe.dev",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

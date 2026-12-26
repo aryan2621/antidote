@@ -1,0 +1,83 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "chinacxm/linengdive",
+    "version": "a6534f972951a6a2f81d0e48850413b6b966f74b",
+    "download": "https://codeload.github.com/chinacxm/linengdive/tar.gz/a6534f972951a6a2f81d0e48850413b6b966f74b"
+  },
+  "archive_sha256": "79af7e739cae991c058403f90f0b95201b01dbb48992cc6e73aa837fe1459182",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "linengdive-a6534f972951a6a2f81d0e48850413b6b966f74b/llms.txt",
+      "line": 12,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/chinacxm/linengdive/main/scripts/in",
+      "file_sha256": "8cf263a74713273256e86ec8b7b53564b70565f03b952c371e78eda5af01ff43"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "linengdive-a6534f972951a6a2f81d0e48850413b6b966f74b/README.md",
+      "line": 179,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/chinacxm/linengdive/main/scripts/in",
+      "file_sha256": "1cc727e01ad076014fe9b20e88c60b56a48d07463f3b15ab401238ff84f14d33"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "linengdive-a6534f972951a6a2f81d0e48850413b6b966f74b/README.zh-CN.md",
+      "line": 179,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/chinacxm/linengdive/main/scripts/in",
+      "file_sha256": "d6455413d965f0119324c1e6f6f283d737562564caa93b94ce342e8c9bcaa7e2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "linengdive-a6534f972951a6a2f81d0e48850413b6b966f74b/scripts/install.sh",
+      "line": 6,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/chinacxm/linengdive/main/scripts/in",
+      "file_sha256": "dcbdb6758cf86624ddf15b8dfac0c91121e3e7926d7e4e3f121d778853b569ba"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "linengdive-a6534f972951a6a2f81d0e48850413b6b966f74b/scripts/install.sh",
+      "line": 155,
+      "evidence": "xattr -dr com.apple.quarantine",
+      "file_sha256": "dcbdb6758cf86624ddf15b8dfac0c91121e3e7926d7e4e3f121d778853b569ba"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "10.0.0.5",
+    "127.0.0.1",
+    "api.anthropic.com",
+    "api.anthropic.example",
+    "api.github.com",
+    "api.openai.com",
+    "evil.example",
+    "evil.example.com",
+    "example.com",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "img.shields.io",
+    "nodejs.org",
+    "proxy.example.com",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "remote-stt.example.com",
+    "www.apple.com",
+    "www.conventionalcommits.org",
+    "www.swift.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
