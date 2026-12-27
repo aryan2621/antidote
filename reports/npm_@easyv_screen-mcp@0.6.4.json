@@ -1,0 +1,39 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@easyv/screen-mcp",
+    "version": "0.6.4",
+    "download": null
+  },
+  "archive_sha256": "91df1183912ee1cf05edb1495fce34e6ca71ce872bb2819cfeaedd3fdc3633e9",
+  "findings": [],
+  "flags": [
+    {
+      "severity": "high",
+      "id": "AGT-F-INSTALL-ADDED",
+      "summary": "Install script added in this version (previous version had none)",
+      "path": null,
+      "line": null,
+      "evidence": "postinstall: node -e \"const fs=require('node:fs');if(process.env.npm_config_global!=='true'||process.env.EASYV_MCP_DISABLE_POSTINSTALL==='1'||!fs.existsSync('./dist/index.js'))process.exit(0);try{require('node:child_process').execFileSync(process.execPath,['./dist/index.js','init'],{stdio:'inherit'})}catch(e){console.warn('[easyv-screen-mcp] postinstall init finished with warnings:',e&&e.message||e)}\"",
+      "file_sha256": null
+    },
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "example.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "0.0.0.0",
+    "dt-easyv-test.oss-cn-hangzhou.aliyuncs.com",
+    "example.com",
+    "registry.npmjs.org"
+  ],
+  "install_script": true,
+  "score": "high"
+}

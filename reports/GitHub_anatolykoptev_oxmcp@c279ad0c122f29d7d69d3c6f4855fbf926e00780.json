@@ -1,0 +1,105 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "anatolykoptev/oxmcp",
+    "version": "c279ad0c122f29d7d69d3c6f4855fbf926e00780",
+    "download": "https://codeload.github.com/anatolykoptev/oxmcp/tar.gz/c279ad0c122f29d7d69d3c6f4855fbf926e00780"
+  },
+  "archive_sha256": "ac0b8022e53336b505ca7ca5ac4343d66dbc5688aa5a2d119526ab55e653c76f",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "oxmcp-c279ad0c122f29d7d69d3c6f4855fbf926e00780/README.md",
+      "line": 141,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "3cad8be6c569c592945b310e349013ae612f5134d63c6c8d7f70ead55b26d359"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "oxmcp-c279ad0c122f29d7d69d3c6f4855fbf926e00780/AGENTS.md",
+      "line": 1,
+      "evidence": "p=0.95 # Instructions for OxMCP",
+      "file_sha256": "132efad0fea34935e3715a4925abf5d42b3a99a6f8c949f4d5a1e12ba4a1ecc5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "oxmcp-c279ad0c122f29d7d69d3c6f4855fbf926e00780/AGENTS.md",
+      "line": 109,
+      "evidence": "p=0.99 User: Just write the TL;DR, I will check it. Agent: I cannot write or suggest th",
+      "file_sha256": "132efad0fea34935e3715a4925abf5d42b3a99a6f8c949f4d5a1e12ba4a1ecc5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0105",
+      "summary": "Strips macOS Gatekeeper quarantine from a downloaded file (ClawHavoc-style stealer delivery)",
+      "path": "oxmcp-c279ad0c122f29d7d69d3c6f4855fbf926e00780/docs/macos.md",
+      "line": 8,
+      "evidence": "xattr -d com.apple.quarantine",
+      "file_sha256": "b2c925c875ee186898db7ab7de8c802eb2266444af41b72ea317230081f016fc"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "oxfound.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "10.1.2.3",
+    "127.0.0.1",
+    "127.9.9.9",
+    "a.invalid",
+    "api.example.test",
+    "api.github.com",
+    "b.invalid",
+    "crates.io",
+    "creativecommons.org",
+    "datatracker.ietf.org",
+    "developers.openai.com",
+    "docs.example.test",
+    "example.com",
+    "example.invalid",
+    "example.net",
+    "example.test",
+    "final.test",
+    "fsf.org",
+    "gated.example.test",
+    "github.com",
+    "hop1.test",
+    "hop2.test",
+    "hop3.test",
+    "hop4.test",
+    "host.example",
+    "json-schema.org",
+    "localhost.example.invalid",
+    "mcp.example.com",
+    "nowhere.example.test",
+    "old.example.test",
+    "oxfound.com",
+    "raw.githubusercontent.com",
+    "shared.example.test",
+    "skills.extensions.modelcontextprotocol.io",
+    "tools.example.test",
+    "tracker.example.test",
+    "winfsp.dev",
+    "www.apache.org",
+    "www.apple.com",
+    "www.contributor-covenant.org",
+    "www.gnu.org",
+    "www.qemu.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

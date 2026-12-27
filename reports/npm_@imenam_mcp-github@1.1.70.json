@@ -1,0 +1,61 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@imenam/mcp-github",
+    "version": "1.1.70",
+    "download": null
+  },
+  "archive_sha256": "825c1c78778566bf1d4698a52c846101c1ef22ceee6932b3b8652982ff788c34",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-T-0003",
+      "summary": "Sends the whole process environment (every secret in it) over the network",
+      "path": "package/dist/config-server.js",
+      "line": 125,
+      "evidence": "app.post(\"/api/delete-working-dir\", async (req, res) => { logToFile(\"[GUI] POST ",
+      "file_sha256": "de29cdc447a9d8a3905b5352cce535992acaa5d826166fb581945154a7910c38"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-T-0003",
+      "summary": "Sends the whole process environment (every secret in it) over the network",
+      "path": "package/dist/config-server.js",
+      "line": 326,
+      "evidence": "app.post(\"/api/config\", async (req, res) => { logToFile(\"[GUI] POST /api/config ",
+      "file_sha256": "de29cdc447a9d8a3905b5352cce535992acaa5d826166fb581945154a7910c38"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/dist/utils/git.js",
+      "line": 77,
+      "evidence": "execSync(`chown -R ${owner} \"${repoPath}\"`)",
+      "file_sha256": "18e7c3e5e19ffdeacc096550d8a61b262e1fea575e1a4a92e95091459bd7b3ce"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/dist/utils/git.js",
+      "line": 78,
+      "evidence": "execSync(`chmod -R g+rwX \"${repoPath}\"`)",
+      "file_sha256": "18e7c3e5e19ffdeacc096550d8a61b262e1fea575e1a4a92e95091459bd7b3ce"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "attacker.example",
+    "gateway.example.com",
+    "github.com",
+    "github.local",
+    "proxy.lan",
+    "proxy.local",
+    "www.npmjs.com"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

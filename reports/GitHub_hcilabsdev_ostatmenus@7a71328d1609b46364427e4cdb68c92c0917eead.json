@@ -1,0 +1,68 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "hcilabsdev/ostatmenus",
+    "version": "7a71328d1609b46364427e4cdb68c92c0917eead",
+    "download": "https://codeload.github.com/hcilabsdev/ostatmenus/tar.gz/7a71328d1609b46364427e4cdb68c92c0917eead"
+  },
+  "archive_sha256": "e7965e066bd4ffa459d8de38855e2427494b521a1c018e7d3cbc8ae2ef7ed234",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "ostatmenus-7a71328d1609b46364427e4cdb68c92c0917eead/scripts/install_gnome.sh",
+      "line": 31,
+      "evidence": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+      "file_sha256": "c35032fa42df39656c3522aacb870a92da93746bb5ac3e7759da27cf527674f5"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "ostatmenus-7a71328d1609b46364427e4cdb68c92c0917eead/scripts/install_gnome.sh",
+      "line": 31,
+      "evidence": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
+      "file_sha256": "c35032fa42df39656c3522aacb870a92da93746bb5ac3e7759da27cf527674f5"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "192.168.2.1",
+    "api.appstoreconnect.apple.com",
+    "api.github.com",
+    "api.open-meteo.com",
+    "apps.apple.com",
+    "appstoreconnect.apple.com",
+    "cdn.jsdelivr.net",
+    "community.chocolatey.org",
+    "crates.io",
+    "extensions.gnome.org",
+    "get.scoop.sh",
+    "github.com",
+    "glama.ai",
+    "hcilabs.com",
+    "hcilabsdev.github.io",
+    "img.shields.io",
+    "ipwho.is",
+    "play.google.com",
+    "push.chocolatey.org",
+    "raw.githubusercontent.com",
+    "registry.modelcontextprotocol.io",
+    "schema.org",
+    "schemas.android.com",
+    "schemas.microsoft.com",
+    "services.gradle.org",
+    "sh.rustup.rs",
+    "shizuku.rikka.app",
+    "smithery.ai",
+    "static.modelcontextprotocol.io",
+    "www.apache.org",
+    "www.apple.com",
+    "www.sitemaps.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
