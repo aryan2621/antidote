@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1.0",
+  "id": "AGT-2026-0240",
+  "modified": "2026-12-21T23:00:04.315722593Z",
+  "published": "2026-09-24T15:31:34Z",
+  "aliases": [
+    "GHSA-4gh6-j99c-x6g2",
+    "CVE-2026-52001"
+  ],
+  "summary": "mcp-remote: SSE bearer-token origin binding claim requires validity review",
+  "details": "An issue in mcp-remote 0.1.18 through 0.1.38 allows a remote attacker to obtain sensitive information via the SSE transport eventSourceInit fetch wrapper \" src/lib/utils.ts\n\nImported from OSV GHSA-4gh6-j99c-x6g2.",
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-4gh6-j99c-x6g2"
+    },
+    {
+      "type": "ADVISORY",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52001"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/playb0t/mcp-remote-oauth-security#readme"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/playb0t/mcp-remote-oauth-security/blob/v1.0.1/advisories/F-11-sse-token-origin-scope.md"
+    },
+    {
+      "type": "PACKAGE",
+      "url": "https://github.com/punkpeye/mcp-remote"
+    }
+  ],
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "mcp-remote"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0.1.18"
+            },
+            {
+              "last_affected": "0.1.38"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "database_specific": {
+    "artifact_type": "mcp_server",
+    "classification": "vulnerable",
+    "verification": "verified",
+    "reporter": "osv-import",
+    "severity": "high"
+  }
+}
