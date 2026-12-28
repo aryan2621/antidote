@@ -1,0 +1,57 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@chrischall/iaqualink-mcp",
+    "version": "0.6.2",
+    "download": null
+  },
+  "archive_sha256": "984fd87641a826a0d11df323d3d926e53f40ee2dac76bcc5a036c85b79ccdda2",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "package/skills/iaqualink-curl/references/iaqualink.sh",
+      "line": 27,
+      "evidence": "security find-generic-password -s iaqualink",
+      "file_sha256": "9c573d6161ea808fdb526d9ecc151519c2ff50c268cbc0b9a2c067c02cace18f"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "package/skills/iaqualink-curl/references/iaqualink.sh",
+      "line": 32,
+      "evidence": "security find-generic-password -s iaqualink -w",
+      "file_sha256": "9c573d6161ea808fdb526d9ecc151519c2ff50c268cbc0b9a2c067c02cace18f"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "mcp.nullnet.app",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "anthropic.com",
+    "github.com",
+    "json-schema.org",
+    "mcp.nullnet.app",
+    "p-api.iaqualink.net",
+    "prm.iaqualink.net",
+    "prod.zodiac-io.com",
+    "pypi.org",
+    "r-api.iaqualink.net",
+    "raw.githubusercontent.com",
+    "static.modelcontextprotocol.io",
+    "www.anthropic.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}
