@@ -1,0 +1,61 @@
+{
+  "item": {
+    "source": "npm",
+    "ecosystem": "npm",
+    "name": "@jackberck/vouchmcp",
+    "version": "0.1.0-rc.1",
+    "download": null
+  },
+  "archive_sha256": "3dc8f3afe1f0b0d69100147b392b6c0ccd288bd97ccb31cd9b615e6a2d52d409",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "package/README.md",
+      "line": 44,
+      "evidence": "curl … \\| sh",
+      "file_sha256": "67743cf489a3f79e1a760ffc7e4bc9d823163875bd7debc8c8977359e0e61753"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/README.md",
+      "line": 63,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "67743cf489a3f79e1a760ffc7e4bc9d823163875bd7debc8c8977359e0e61753"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0005",
+      "summary": "Hidden directive block (<IMPORTANT>/<SYSTEM>) that points the agent at credentials or config files",
+      "path": "package/rules/tmd.yml",
+      "line": 8,
+      "evidence": "<IMPORTANT>",
+      "file_sha256": "c4ea6af775ac325a154cd7f05421c4a30332f063053a6de2d28d29c0d531de28"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "code.claude.com",
+    "github.com",
+    "gitlab.com",
+    "img.shields.io",
+    "json-schema.org",
+    "json.schemastore.org",
+    "modelcontextprotocol.io",
+    "osv-vulnerabilities.storage.googleapis.com",
+    "osv.dev",
+    "pypi.org",
+    "registry.npmjs.org",
+    "simonwillison.net",
+    "slsa.dev",
+    "vouchmcp.invalid",
+    "www.apache.org",
+    "www.npmjs.com",
+    "www.unicode.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

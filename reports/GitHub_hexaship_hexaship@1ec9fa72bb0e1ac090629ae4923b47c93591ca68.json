@@ -1,0 +1,186 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "hexaship/hexaship",
+    "version": "1ec9fa72bb0e1ac090629ae4923b47c93591ca68",
+    "download": "https://codeload.github.com/hexaship/hexaship/tar.gz/1ec9fa72bb0e1ac090629ae4923b47c93591ca68"
+  },
+  "archive_sha256": "337730c13adf096be8ef7f2b8c21ade777c77d91d7b74b0d8a8f756ba277a20e",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/README.md",
+      "line": 55,
+      "evidence": "curl -fsSL https://hexaship.dev/install.sh | bash",
+      "file_sha256": "26984a69b66af23e4aaeed77d83ed9ead682fa9f07d8d48bd40b0b052eab5dbd"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/scripts/test-install-release.sh",
+      "line": 87,
+      "evidence": "curl | bash",
+      "file_sha256": "48b7fe90fa54deeabcfea0f0d1aac0f32f45a204abf1cfd85144a932060392f1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/scripts/install-macos.sh",
+      "line": 498,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "929393f28d88d3d91df3c1d101c4f098688f4ac80f384b0944a2c1b8aa1b9cc6"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/scripts/install-macos.sh",
+      "line": 498,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "929393f28d88d3d91df3c1d101c4f098688f4ac80f384b0944a2c1b8aa1b9cc6"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/scripts/ci-install.sh",
+      "line": 2,
+      "evidence": "curl | bash",
+      "file_sha256": "bfb248220fdc68f8493d4e32f7f08a20cd4813c3e791e8d0a9cd03b2a3c7b442"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/scripts/install.sh",
+      "line": 206,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "68ce2885a84ec78670f7da168ff19a1d860bf5b3222840bbbe568a37293d51ae"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/scripts/test-install-mac.sh",
+      "line": 47,
+      "evidence": "curl | bash",
+      "file_sha256": "fb57475e255ccfc265ebf85e56222b7bc87ee6f8cfa469c57c05427c9d1834de"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/docs/macos.md",
+      "line": 27,
+      "evidence": "curl -fsSL https://hexaship.dev/install.sh | bash",
+      "file_sha256": "66e4bc1a7ab29593ca477076835e2a075ef43781aa72ceb4ae7917118e323084"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/docs/agents.md",
+      "line": 26,
+      "evidence": "curl -fsSL https://hexaship.dev/install.sh | bash",
+      "file_sha256": "646957c8cd8f794c1515bf4cee76d1cb1161eb240e401e941b43247415c3bb86"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/docs/update-and-uninstall.md",
+      "line": 10,
+      "evidence": "curl -fsSL https://hexaship.dev/install.sh | bash",
+      "file_sha256": "b5b4ed36ed1fbbbda588e9403edd9ced1aa083c6605fd1bae008605f54e4110c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/docs/quickstart.md",
+      "line": 24,
+      "evidence": "curl -fsSL https://hexaship.dev/install.sh | bash",
+      "file_sha256": "c9354db1d4182a44eebde6fcfdd2a226aa0bc3b47be2fbcb5fb7539debbc38ca"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/install.sh",
+      "line": 3,
+      "evidence": "curl -fsSL https://hexaship.dev/install.sh | bash",
+      "file_sha256": "c2be9db4cf4f6ec52ca95ec2d3ee9cc50b0644b06b586abfed2f2fee328149d2"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/install.sh",
+      "line": 657,
+      "evidence": "curl -fsSL https://claude.ai/install.sh | bash",
+      "file_sha256": "c2be9db4cf4f6ec52ca95ec2d3ee9cc50b0644b06b586abfed2f2fee328149d2"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "hexaship-1ec9fa72bb0e1ac090629ae4923b47c93591ca68/cmd/hexaship/install_test.go",
+      "line": 153,
+      "evidence": "curl | bash",
+      "file_sha256": "b2c9dfe888b16f07771dad60292ccb8c32c6d53466b39792c339d2290060884e"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "169.254.169.254",
+    "192.168.1.1",
+    "api.anthropic.com",
+    "api.github.com",
+    "api.openai.com",
+    "auth.openai.com",
+    "binaries.prisma.sh",
+    "brew.sh",
+    "chatgpt.com",
+    "claude.ai",
+    "claude.test",
+    "cli.github.com",
+    "crates.io",
+    "developers.openai.com",
+    "dora.dev",
+    "evil.example",
+    "example.com",
+    "example.invalid",
+    "example.test",
+    "files.pythonhosted.org",
+    "ghcr.io",
+    "gist.github.com",
+    "github.com",
+    "github.com.helper",
+    "github.test",
+    "gitlab.com",
+    "go.dev",
+    "hexaship.dev",
+    "index.crates.io",
+    "mcp-proxy.anthropic.com",
+    "proxy.golang.org",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "registry.yarnpkg.com",
+    "sign-in.example",
+    "static.crates.io",
+    "storage.googleapis.com",
+    "upload.pypi.org",
+    "uploads.github.com",
+    "www.apache.org",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}
