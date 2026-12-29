@@ -1,0 +1,79 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "npm",
+    "name": "counterparts",
+    "version": "0.4.14",
+    "download": null
+  },
+  "archive_sha256": "a7653f00ebf0f23f982a88dbfd5927edcba103b74d843bce42b8a6d319b87386",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/src/core/store/db.ts",
+      "line": 543,
+      "evidence": "exec(`ROLLBACK TO ${name}`)",
+      "file_sha256": "84183b622bf98445ae41cb2f1557b77c0c9e233b45a271a656bcf08dae64bb89"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/src/core/store/db.ts",
+      "line": 544,
+      "evidence": "exec(`RELEASE ${name}`)",
+      "file_sha256": "84183b622bf98445ae41cb2f1557b77c0c9e233b45a271a656bcf08dae64bb89"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/src/core/store/db.ts",
+      "line": 571,
+      "evidence": "exec(`PRAGMA busy_timeout = ${String(opts.busyTimeoutMs ?? BUSY_TIMEOUT_MS)}`)",
+      "file_sha256": "84183b622bf98445ae41cb2f1557b77c0c9e233b45a271a656bcf08dae64bb89"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "high",
+      "id": "AGT-F-INSTALL-ADDED",
+      "summary": "Install script added in this version (previous version had none)",
+      "path": null,
+      "line": null,
+      "evidence": "postinstall: node src/adapters/windows-shims.mjs || exit 0",
+      "file_sha256": null
+    },
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "chatgpt.com, claude.ai, gemini.google.com",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "app.counterparts.ai",
+    "bun.sh",
+    "chatgpt.com",
+    "claude.ai",
+    "code.claude.com",
+    "counterparts.ai",
+    "gemini.google.com",
+    "github.com",
+    "no-color.org",
+    "nodejs.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "scripts.sil.org",
+    "www.npmjs.com",
+    "www.w3.org"
+  ],
+  "install_script": true,
+  "score": "high"
+}
