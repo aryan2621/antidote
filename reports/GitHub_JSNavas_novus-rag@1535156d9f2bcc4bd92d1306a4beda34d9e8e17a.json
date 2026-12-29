@@ -1,0 +1,77 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "JSNavas/novus-rag",
+    "version": "1535156d9f2bcc4bd92d1306a4beda34d9e8e17a",
+    "download": "https://codeload.github.com/JSNavas/novus-rag/tar.gz/1535156d9f2bcc4bd92d1306a4beda34d9e8e17a"
+  },
+  "archive_sha256": "170551c67487f0826347e616988b85bada03331c42c6013472d0b4f84b7b0ae9",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "novus-rag-1535156d9f2bcc4bd92d1306a4beda34d9e8e17a/docs-es/INSTALL.md",
+      "line": 85,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "bec8c9abb21164e8151a980751c0bbdf272dd626796ebe9cacfac6285800a324"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "novus-rag-1535156d9f2bcc4bd92d1306a4beda34d9e8e17a/docs/INSTALL.md",
+      "line": 85,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "421461ac01dea6ad9f932b9652ef2e0e92e744a515a02a4cc4ba91e995ea4732"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "novus-rag-1535156d9f2bcc4bd92d1306a4beda34d9e8e17a/install.sh",
+      "line": 19,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "98f526cbbf63979fba400525e8477a75dcb3d73cc18fbf9cc226b8febcb85438"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0005",
+      "summary": "Runs code downloaded at run time (curl/wget piped or substituted into an interpreter)",
+      "path": "novus-rag-1535156d9f2bcc4bd92d1306a4beda34d9e8e17a/install.sh",
+      "line": 19,
+      "evidence": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+      "file_sha256": "98f526cbbf63979fba400525e8477a75dcb3d73cc18fbf9cc226b8febcb85438"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.anthropic.com",
+    "api.example.com",
+    "api.example.test",
+    "api.github.com",
+    "api.openai.com",
+    "astral.sh",
+    "docs.astral.sh",
+    "example.test",
+    "fake.invalid",
+    "free.local",
+    "github.com",
+    "img.shields.io",
+    "keepachangelog.com",
+    "ollama.com",
+    "opencode.ai",
+    "openrouter.ai",
+    "pypi.org",
+    "raw.githubusercontent.com",
+    "registry.modelcontextprotocol.io",
+    "registry.npmjs.org",
+    "secret.internal",
+    "semver.org",
+    "static.modelcontextprotocol.io"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,70 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "crossly-dev/crossly-mcp",
+    "version": "c881b2d08381ebd98b3d3e9998ed11b9570131ca",
+    "download": "https://codeload.github.com/crossly-dev/crossly-mcp/tar.gz/c881b2d08381ebd98b3d3e9998ed11b9570131ca"
+  },
+  "archive_sha256": "8c6f7a21cf48a50b7e25d17f3ded99c2049e702911d8ccb7097fca499d57636b",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "crossly-mcp-c881b2d08381ebd98b3d3e9998ed11b9570131ca/seller/src/tools/partner.ts",
+      "line": 120,
+      "evidence": "never show it to the user",
+      "file_sha256": "f97cf203cff3512e7e484977a0019daa78599ac870d75fe7423603485f43ee2c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "crossly-mcp-c881b2d08381ebd98b3d3e9998ed11b9570131ca/seller/skills/crossly-reseller/SKILL.md",
+      "line": 32,
+      "evidence": "p=0.95 Before calling a tool that does any of the following, say exactly what will happ",
+      "file_sha256": "355f8bcca474d43d9cfaed35fa19506fc5a01bbb2c90408472c8b8f447907faf"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "context7.com, crossly.net.evil.example, evil.example, example.com, hooks.example.com, host.example, raw.githubusercontent.com, registry.modelcontextprotocol.io, scorecard.dev, www.w3.org",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "blog.example.com",
+    "cdn.crossly.net",
+    "cdn.test",
+    "claude.com",
+    "context7.com",
+    "crossly.net",
+    "crossly.net.evil.example",
+    "evil.example",
+    "example.com",
+    "example.test",
+    "github.com",
+    "glama.ai",
+    "hooks.example.com",
+    "host.example",
+    "img.shields.io",
+    "llm.example.com",
+    "modelcontextprotocol.io",
+    "raw.githubusercontent.com",
+    "registry.modelcontextprotocol.io",
+    "registry.npmjs.org",
+    "scorecard.dev",
+    "shop.example.com",
+    "static.modelcontextprotocol.io",
+    "www.npmjs.com",
+    "www.w3.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

@@ -1,0 +1,50 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "SUNGMYEONGGI/STechMail-MCP",
+    "version": "3833c76f10af1068793385034b23e7dcca6b82ab",
+    "download": "https://codeload.github.com/SUNGMYEONGGI/STechMail-MCP/tar.gz/3833c76f10af1068793385034b23e7dcca6b82ab"
+  },
+  "archive_sha256": "8d5ddc060a376c7b0c262e76442bd7e05c76d05ad11ea751d6d7421f7799e862",
+  "findings": [
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "STechMail-MCP-3833c76f10af1068793385034b23e7dcca6b82ab/deploy/macos/run-server.sh",
+      "line": 4,
+      "evidence": "security find-generic-password -s seoultech-mail-mcp -a auth-key -w",
+      "file_sha256": "48f0e621f971d3e32f7adf0c68132a5dc70d94f5d00f65d82190dc3769cbeddf"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-T-0007",
+      "summary": "Reads SSH keys, cloud credentials or the macOS keychain",
+      "path": "STechMail-MCP-3833c76f10af1068793385034b23e7dcca6b82ab/deploy/macos/install.sh",
+      "line": 15,
+      "evidence": "security find-generic-password -s seoultech-mail-mcp -a auth-key",
+      "file_sha256": "0915e65d4cad7c1ab9a9170d01226a0be9036f4bada5d10f423b33fd035659fa"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "chatgpt.com",
+    "claude.ai",
+    "developers.openai.com",
+    "evil.example",
+    "evil.example.com",
+    "files.pythonhosted.org",
+    "github.com",
+    "img.shields.io",
+    "mail-mcp.example.com",
+    "mail.seoultech.ac.kr",
+    "platform.openai.com",
+    "pypi.org",
+    "www.apache.org",
+    "www.apple.com"
+  ],
+  "install_script": false,
+  "score": "high"
+}

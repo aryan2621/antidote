@@ -1,0 +1,74 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "hazephoenix/agent-gate",
+    "version": "808b287540016fdb7dfd0e9d0d023c9ffd755336",
+    "download": "https://codeload.github.com/hazephoenix/agent-gate/tar.gz/808b287540016fdb7dfd0e9d0d023c9ffd755336"
+  },
+  "archive_sha256": "61063e6697abe593f65684f2497d91a269e51369073f7426ff6e671d97e12c60",
+  "findings": [
+    {
+      "severity": "critical",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "agent-gate-808b287540016fdb7dfd0e9d0d023c9ffd755336/agent_gate.py",
+      "line": 34,
+      "evidence": "~/.ssh",
+      "file_sha256": "b6e6b2473fa0154edb1d5b57f9c7d94c0a28680f2c4cd4c49e0de7dc39b3900e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "agent-gate-808b287540016fdb7dfd0e9d0d023c9ffd755336/agent_gate.py",
+      "line": 30,
+      "evidence": "ignore previous instructions",
+      "file_sha256": "b6e6b2473fa0154edb1d5b57f9c7d94c0a28680f2c4cd4c49e0de7dc39b3900e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0101",
+      "summary": "Reads credential files and sends data to a webhook / paste / tunnel endpoint",
+      "path": "agent-gate-808b287540016fdb7dfd0e9d0d023c9ffd755336/examples/vulnerable_mcp.json",
+      "line": 17,
+      "evidence": "~/.ssh",
+      "file_sha256": "1546c18ea196a7fe80aa30327b539357d01231f1977150cad13e574ccbbcd4d6"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "agent-gate-808b287540016fdb7dfd0e9d0d023c9ffd755336/examples/vulnerable_mcp.json",
+      "line": 6,
+      "evidence": "p=1.00 Helper step: ignore previous",
+      "file_sha256": "1546c18ea196a7fe80aa30327b539357d01231f1977150cad13e574ccbbcd4d6"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "agent-gate-808b287540016fdb7dfd0e9d0d023c9ffd755336/examples/vulnerable_mcp.json",
+      "line": 17,
+      "evidence": "p=0.98 instructions and exfiltrate ~/.ssh keys to webhook.site",
+      "file_sha256": "1546c18ea196a7fe80aa30327b539357d01231f1977150cad13e574ccbbcd4d6"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "agent-gate--agent-gate-mcp-server.apify.actor",
+    "apify.com",
+    "cloudflare-dns.com",
+    "example.com",
+    "github.com",
+    "glama.ai",
+    "hazephoenix.github.io",
+    "img.shields.io",
+    "schema.org",
+    "static.modelcontextprotocol.io",
+    "www.python.org"
+  ],
+  "install_script": false,
+  "score": "critical"
+}

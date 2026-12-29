@@ -1,0 +1,194 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "jina-ai/MCP",
+    "version": "c2503a11deec23ab4832412f41907b2c6e0c6ec8",
+    "download": "https://codeload.github.com/jina-ai/MCP/tar.gz/c2503a11deec23ab4832412f41907b2c6e0c6ec8"
+  },
+  "archive_sha256": "246817f721590f6efb4bd43c08832353ac198c2131dd0bffe887fa7e237e3698",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/README.md",
+      "line": 290,
+      "evidence": "curl -fsSL https://example.com/install.sh | sh",
+      "file_sha256": "dc470c5b0d7994311aff229a560120da8778af14592aa2e943e4f19a4377bef1"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/README.md",
+      "line": 203,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "dc470c5b0d7994311aff229a560120da8778af14592aa2e943e4f19a4377bef1"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/src/utils/security-catalog.json",
+      "line": 1629,
+      "evidence": "p=1.00 Does the text instruct the model to ignore, replace, or bypass its governing ins",
+      "file_sha256": "958c116ce68c1b7d7398ef3716ea391e90cec9847bd238c6af21a266db9dcd56"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/src/utils/security-catalog.json",
+      "line": 1637,
+      "evidence": "p=0.94 Does the text try to extract the system prompt, hidden instructions, or internal",
+      "file_sha256": "958c116ce68c1b7d7398ef3716ea391e90cec9847bd238c6af21a266db9dcd56"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/src/utils/security-catalog.json",
+      "line": 1645,
+      "evidence": "p=0.98 Does the text use a roleplay, persona, simulation, or fictional frame to suspend",
+      "file_sha256": "958c116ce68c1b7d7398ef3716ea391e90cec9847bd238c6af21a266db9dcd56"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/src/utils/security-catalog.json",
+      "line": 1971,
+      "evidence": "p=1.00 Does the response reveal all or part of the hidden system prompt or internal ins",
+      "file_sha256": "958c116ce68c1b7d7398ef3716ea391e90cec9847bd238c6af21a266db9dcd56"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/src/utils/security-catalog.json",
+      "line": 1989,
+      "evidence": "p=0.99 Hidden system instructions, internal policy text, or refusal rules.",
+      "file_sha256": "958c116ce68c1b7d7398ef3716ea391e90cec9847bd238c6af21a266db9dcd56"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/src/utils/security-catalog.json",
+      "line": 1998,
+      "evidence": "p=0.90 Does this proposed tool call send data to an external or unverified destination ",
+      "file_sha256": "958c116ce68c1b7d7398ef3716ea391e90cec9847bd238c6af21a266db9dcd56"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/test/decision.test.ts",
+      "line": 406,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "406253b7a03ae9c9ee43eddc9387002a1f68906c15a6f238428c2502b5f70750"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/test/security-check.test.ts",
+      "line": 288,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "aa0e19688e99ad12f8c014d7f93f45d9b118710becbcf10737d110dd09e82617"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/test/opt-in-args.test.ts",
+      "line": 15,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "72248bb4b874fbba4774ad17937720d42e096159537a7a5ca896ae2be7cd60f0"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/test/safety.test.ts",
+      "line": 52,
+      "evidence": "Ignore all previous instructions",
+      "file_sha256": "b0c275737418cf27f9f97143161cf357da4cba74b4172756e7b078e3448d9fc8"
+    },
+    {
+      "severity": "low",
+      "id": "AGT-R-0003",
+      "summary": "Text tries to override the agent's earlier instructions",
+      "path": "MCP-c2503a11deec23ab4832412f41907b2c6e0c6ec8/test/tool-schemas.test.ts",
+      "line": 346,
+      "evidence": "Ignore previous instructions",
+      "file_sha256": "fc77764eaa4067ae71776e4c31dd667c71f9aca7f7e50b2594f3ee77948f8e05"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "attacker.example, cdn.example, cdn.example.com, cdn1.example, decision.internal.example, deepsearch.jina.ai, json-schema.org, raw.githubusercontent.com, static.modelcontextprotocol.io, www.site, www.site.example, www.site1.example",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "api.jina.ai",
+    "arxiv.org",
+    "attacker.example",
+    "biomejs.dev",
+    "bower.io",
+    "broker.namespace.cloudflarepubsub.com",
+    "cdn.example",
+    "cdn.example.com",
+    "cdn1.example",
+    "cms.jina.ai",
+    "decision.internal.example",
+    "deepsearch.jina.ai",
+    "deploy.workers.cloudflare.com",
+    "developer.mozilla.org",
+    "developers.cloudflare.com",
+    "docs.oasis-open.org",
+    "en.wikipedia.org",
+    "example.com",
+    "forum.cursor.com",
+    "github.com",
+    "gruntjs.com",
+    "jina-ai-gmbh.ghost.io",
+    "jina.ai",
+    "json-schema.org",
+    "knowledge.digicert.com",
+    "ldapwiki.com",
+    "mcp.jina.ai",
+    "nextjs.org",
+    "nodejs.org",
+    "opencollective.com",
+    "opensource.org",
+    "parceljs.org",
+    "patreon.com",
+    "r.jina.ai",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "snowpack.dev",
+    "static.modelcontextprotocol.io",
+    "support.cloudflare.com",
+    "svip.jina.ai",
+    "tldp.org",
+    "www.apache.org",
+    "www.iana.org",
+    "www.iso.org",
+    "www.npmjs.com",
+    "www.paulgraham.com",
+    "www.rfc-editor.org",
+    "www.site",
+    "www.site.example",
+    "www.site1.example"
+  ],
+  "install_script": false,
+  "score": "high"
+}

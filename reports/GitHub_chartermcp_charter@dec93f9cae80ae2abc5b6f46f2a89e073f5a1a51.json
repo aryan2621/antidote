@@ -1,0 +1,140 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "chartermcp/charter",
+    "version": "dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51",
+    "download": "https://codeload.github.com/chartermcp/charter/tar.gz/dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51"
+  },
+  "archive_sha256": "bed2b24e38b9a719c4a5e9b0cf0697bd7fbcb8646344638edea6c1552fc988af",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/README.md",
+      "line": 31,
+      "evidence": "curl -fsSL https://chartermcp.com/install.sh | sh",
+      "file_sha256": "056df9cf4312e2acaac30f8c22437e4d290518414c7073537f3841983bc28d5c"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/.circleci/config.yml",
+      "line": 38,
+      "evidence": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh",
+      "file_sha256": "382ef19e9f177065475b4aa6e64bae300fbbcc3a0748810fab5fb3ca9d52904b"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/docs/install.md",
+      "line": 27,
+      "evidence": "curl -fsSL https://chartermcp.com/install.sh | sh",
+      "file_sha256": "db7224e1a51e20d0d933fba611f90479275cbf9fbf5fe571c3f3a701719c3b25"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/docs/install-on-ubuntu.md",
+      "line": 10,
+      "evidence": "curl -fsSL https://chartermcp.com/install.sh | sh",
+      "file_sha256": "6c174bf312bdc10038295732d20a6a95038489cd503ce4447e0e9d317c936f3d"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/.agents/skills/rust-skills/rules/test-doctest-examples.md",
+      "line": 116,
+      "evidence": "p=1.00 ## no_run and ignore",
+      "file_sha256": "da10cb635ca404442050a05a52b66d253ba74e122308691209793ec0fc0c3fe0"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/.agents/skills/rust-skills/rules/api-non-exhaustive.md",
+      "line": 7,
+      "evidence": "p=0.91 Adding a variant to a public enum or a field to a public struct is normally a br",
+      "file_sha256": "d8d168df3a1bd779bd693e2f5c7a4c277a5885e42da9c5e8cdcb69dc94ee38f3"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/.agents/skills/rust-skills/rules/async-fn-in-trait.md",
+      "line": 7,
+      "evidence": "p=0.96 Since Rust 1.75, you can write `async fn` directly inside trait definitions (AFI",
+      "file_sha256": "32196b3d04818325d3b04c62e850502685f5d3c004401b53fde62e8ea7b2134e"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/.agents/skills/rust-skills/rules/doc-question-mark.md",
+      "line": 7,
+      "evidence": "p=0.95 Doc examples should model best practices. Using `.unwrap()` teaches users to ign",
+      "file_sha256": "f78b43cc3a6f1232c22e7e29e895976888b11a7c64b2cb3e7693d0891bc34f96"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "charter-dec93f9cae80ae2abc5b6f46f2a89e073f5a1a51/CHANGELOG.md",
+      "line": 184,
+      "evidence": "curl | sh",
+      "file_sha256": "e5c355acb21be831192170cc0c5732c1db39b7f1b73f93d1bbb44a86f80241bf"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "agents.md",
+    "api.example.com",
+    "billing.example.com",
+    "charter.example.com",
+    "charterapp.dev",
+    "chartermcp.com",
+    "circleci.com",
+    "crates.io",
+    "doc.rust-lang.org",
+    "docs.rs",
+    "downloads.charterapp.dev",
+    "effective-rust.com",
+    "evil.example",
+    "example.com",
+    "fonts.bunny.net",
+    "github.com",
+    "hooks.example.com",
+    "img.shields.io",
+    "inertiajs.com",
+    "keepachangelog.com",
+    "laravel.com",
+    "license.test",
+    "marabos.nl",
+    "microsoft.github.io",
+    "my-awesome-crate.dev",
+    "nnethercote.github.io",
+    "oidc.circleci.com",
+    "opencollective.com",
+    "paulmillr.com",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "rust-lang.github.io",
+    "rust-unofficial.github.io",
+    "semver.org",
+    "serde.rs",
+    "sh.rustup.rs",
+    "tidelift.com",
+    "www.postgresql.org",
+    "www.w3.org",
+    "yuku.fyi",
+    "ziglang.org"
+  ],
+  "install_script": false,
+  "score": "high"
+}

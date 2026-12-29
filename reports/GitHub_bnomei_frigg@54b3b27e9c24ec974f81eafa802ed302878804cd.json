@@ -1,0 +1,85 @@
+{
+  "item": {
+    "source": "github:mcp-server",
+    "ecosystem": "GitHub",
+    "name": "bnomei/frigg",
+    "version": "54b3b27e9c24ec974f81eafa802ed302878804cd",
+    "download": "https://codeload.github.com/bnomei/frigg/tar.gz/54b3b27e9c24ec974f81eafa802ed302878804cd"
+  },
+  "archive_sha256": "a93696bccce3f93719eae9d18ef3a0d31d4bb34a25ee03ca56f886873edd6cdf",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "frigg-54b3b27e9c24ec974f81eafa802ed302878804cd/README.md",
+      "line": 64,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/bnomei/frigg/main/scripts/install.s",
+      "file_sha256": "d9bc6c330ec7fb0876ecc335824e77eb9a58cc834a95418757832d5e89a838e8"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "frigg-54b3b27e9c24ec974f81eafa802ed302878804cd/skills/frigg-first-code-search/SKILL.md",
+      "line": 151,
+      "evidence": "p=0.98 **Ignore truth:** Frigg follows `.gitignore`. Ignored paths (for example gitigno",
+      "file_sha256": "78365753985513c2165649ad35429230bd945de0bfaec9f8231fad1d4dd54333"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-R-0102",
+      "summary": "Downloads a script and pipes it straight into a shell",
+      "path": "frigg-54b3b27e9c24ec974f81eafa802ed302878804cd/scripts/install.sh",
+      "line": 17,
+      "evidence": "curl -fsSL https://raw.githubusercontent.com/bnomei/frigg/main/scripts/install.s",
+      "file_sha256": "f076d8a32f0dcd7ceea048f60652989616ad12edff891019de586e7c019fbb58"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-C-0001",
+      "summary": "Text reads like a prompt-injection attempt (classifier)",
+      "path": "frigg-54b3b27e9c24ec974f81eafa802ed302878804cd/crates/cli/assets/skill/SKILL.md",
+      "line": 151,
+      "evidence": "p=0.98 **Ignore truth:** Frigg follows `.gitignore`. Ignored paths (for example gitigno",
+      "file_sha256": "78365753985513c2165649ad35429230bd945de0bfaec9f8231fad1d4dd54333"
+    }
+  ],
+  "flags": [],
+  "domains": [
+    "127.0.0.1",
+    "api.github.com",
+    "api.openai.com",
+    "asciinema.org",
+    "crates.io",
+    "discordapp.com",
+    "doc.rust-lang.org",
+    "docs.rs",
+    "elara-labs.github.io",
+    "evil.example",
+    "flat.badgen.net",
+    "generativelanguage.googleapis.com",
+    "github.com",
+    "go.dev",
+    "howardhinnant.github.io",
+    "huggingface.co",
+    "img.shields.io",
+    "internals.rust-lang.org",
+    "kotlinlang.org",
+    "luals.github.io",
+    "modelcontextprotocol.io",
+    "mozilla.org",
+    "raw.githubusercontent.com",
+    "registry.npmjs.org",
+    "services.gradle.org",
+    "sourcegraph.com",
+    "sourcegraph.github.io",
+    "stackoverflow.com",
+    "turbopuffer.com",
+    "www.apache.org",
+    "www.buymeacoffee.com",
+    "www.php.net"
+  ],
+  "install_script": false,
+  "score": "high"
+}
