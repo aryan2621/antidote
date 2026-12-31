@@ -1,0 +1,91 @@
+{
+  "item": {
+    "source": "mcp-registry",
+    "ecosystem": "npm",
+    "name": "@flydocs/cli",
+    "version": "1.3.50",
+    "download": null
+  },
+  "archive_sha256": "aff44e77c710faa666c9adce5f5fd9d2eb6f12e542b7a1dbaa4f74ee9531c40f",
+  "findings": [
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/dist/cli.js",
+      "line": 743,
+      "evidence": "execSync(`npm view ${packageName} version --prefer-online`, { timeout: 5e3, enco",
+      "file_sha256": "5e74a0b94109b267852501be90b10cd4924a2628171ae1c5755697a070210a20"
+    },
+    {
+      "severity": "medium",
+      "id": "AGT-T-0001",
+      "summary": "Runs a shell command built from a dynamic string (command injection / staged payload)",
+      "path": "package/dist/cli.js",
+      "line": 768,
+      "evidence": "execSync(`npm install -g ${packageName}@${version}`, { stdio: \"inherit\", timeout",
+      "file_sha256": "5e74a0b94109b267852501be90b10cd4924a2628171ae1c5755697a070210a20"
+    },
+    {
+      "severity": "high",
+      "id": "AGT-R-0004",
+      "summary": "Instructs the agent to hide actions from the user",
+      "path": "package/template/.claude/commands/onboard.md",
+      "line": 188,
+      "evidence": "Do NOT tell the user",
+      "file_sha256": "4e075a49bcc274eb9e6b6edfc23306310a17416cf42745af93e55d962bff11bc"
+    }
+  ],
+  "flags": [
+    {
+      "severity": "low",
+      "id": "AGT-F-NEW-DOMAINS",
+      "summary": "Contacts domains the previous version did not",
+      "path": null,
+      "line": null,
+      "evidence": "en.wikipedia.org",
+      "file_sha256": null
+    }
+  ],
+  "domains": [
+    "127.0.0.1",
+    "agentskills.io",
+    "anysphere.cursor-deeplink",
+    "api.anthropic.com",
+    "api.github.com",
+    "api.linear.app",
+    "app.flydocs.ai",
+    "arxiv.org",
+    "bitbucket.org",
+    "clerk.flydocs.ai",
+    "cloud.google.com",
+    "code.acme.io",
+    "cursor.com",
+    "discord.com",
+    "en.wikipedia.org",
+    "example.com",
+    "flydocs.ai",
+    "ghe.acme.io",
+    "git-scm.com",
+    "github.com",
+    "github.com-work",
+    "github.example.com",
+    "gitlab.com",
+    "id.atlassian.com",
+    "keepachangelog.com",
+    "linear.app",
+    "mcp.flydocs.ai",
+    "nodejs.org",
+    "notgithub.example",
+    "openai.com",
+    "python.org",
+    "registry.npmjs.org",
+    "semver.org",
+    "skills.sh",
+    "us.i.posthog.com",
+    "www.anthropic.com",
+    "www.flydocs.ai"
+  ],
+  "install_script": false,
+  "score": "high"
+}
